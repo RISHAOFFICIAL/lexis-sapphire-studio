@@ -69,10 +69,10 @@
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--line);
   }
-  .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 66px; }
+  .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 66px; padding: 8px 0; }
   .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
   .seal { width: 42px; height: 42px; flex-shrink: 0; }
-  .brand-name { font-family: "Playfair Display", Georgia, serif; font-size: 20px; font-weight: 700; letter-spacing: 0.01em; }
+  .brand-name { font-family: "Playfair Display", Georgia, serif; font-size: 20px; font-weight: 700; letter-spacing: 0.01em; white-space: nowrap; line-height: 1.15; }
   .brand-sub { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--brass-dark); }
   .topnav { display: flex; align-items: center; gap: 22px; }
   .topnav a { text-decoration: none; font-size: 14.5px; font-weight: 700; color: var(--ink-soft); }
@@ -83,6 +83,7 @@
     white-space: nowrap;
   }
   .topbar-cta:hover { background: var(--blue-dark); }
+  .cta-short { display: none; }
 
   /* Hero */
   .hero {
@@ -285,8 +286,14 @@
     .gallery { grid-template-columns: repeat(2, 1fr); }
     .hero { padding: 52px 0 44px; }
     .brand-sub { display: none; }
+    .brand br { display: none; }
+    .brand-name { font-size: 16.5px; }
+    .seal { width: 36px; height: 36px; }
+    .wrap { padding: 0 16px; }
     .topnav { display: none; }
     .topbar-cta { padding: 9px 14px; font-size: 13px; }
+    .cta-full { display: none; }
+    .cta-short { display: inline; }
     .area-photo img { height: 240px; }
   }
 </style>
@@ -310,7 +317,7 @@
       <a href="#what-to-bring">What to Bring</a>
       <a href="#faq">FAQ</a>
     </nav>
-    <a class="topbar-cta" href="tel:+13132830669">Call (313) 283-0669</a>
+    <a class="topbar-cta" href="tel:+13132830669"><span class="cta-full">Call (313) 283-0669</span><span class="cta-short">Call Now</span></a>
   </div>
 </header>
 
