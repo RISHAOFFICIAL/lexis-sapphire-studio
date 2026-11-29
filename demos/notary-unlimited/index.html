@@ -99,8 +99,12 @@
   .hero-badges { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
   .hero-badge {
     border: 1.5px solid rgba(255,255,255,0.55); border-radius: 999px;
-    padding: 8px 18px; font-size: 13.5px; font-weight: 800; letter-spacing: 0.04em; color: #fff;
+    padding: 10px 20px; font-size: 13.5px; font-weight: 800; letter-spacing: 0.04em; color: #fff;
+    text-decoration: none; display: inline-flex; align-items: center; gap: 7px;
+    transition: transform 0.15s ease, background 0.15s ease;
   }
+  .hero-badge::after { content: "\2192"; font-size: 14px; opacity: 0.85; }
+  .hero-badge:hover, .hero-badge:active { transform: translateY(-2px); }
   .hero-badge:nth-child(1) { background: rgba(124,58,237,0.55); }
   .hero-badge:nth-child(2) { background: rgba(15,181,168,0.45); }
   .hero-badge:nth-child(3) { background: rgba(255,90,118,0.45); }
@@ -338,10 +342,10 @@
     <p class="hero-caption">Your documents, signed and sealed with care.</p>
     <p class="hero-area">Serving Detroit and the surrounding area</p>
     <div class="hero-badges">
-      <span class="hero-badge">We Come to You</span>
-      <span class="hero-badge">Online by Video</span>
-      <span class="hero-badge">Loan Signings</span>
-      <span class="hero-badge">Metro Detroit</span>
+      <a class="hero-badge" href="#how">We Come to You</a>
+      <a class="hero-badge" href="#online-notary">Online by Video</a>
+      <a class="hero-badge" href="#services">Loan Signings</a>
+      <a class="hero-badge" href="#service-area">Metro Detroit</a>
     </div>
   </div>
 </section>
