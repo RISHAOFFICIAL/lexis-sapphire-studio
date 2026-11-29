@@ -446,20 +446,28 @@ document.addEventListener("DOMContentLoaded", function () {
   if (!btn || !win || !messages || !form || !input) return;
 
   var INTAKE = "https://lexissapphirestudio.com/intake/";
+  var EMAIL = "hello@lexissapphirestudio.com";
+  var PHONE_DISPLAY = "(248) 722-8198";
+  var PHONE_LINK = "tel:+12487228198";
   var welcomed = false;
   var leadStep = null; // null, "name", "email", "service", "details"
   var lead = { name: "", email: "", service: "", details: "" };
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Black Friday pricing on the homepage ends Nov 29, 2026 at midnight ET.
+  var SALE_END = new Date("2026-11-30T05:00:00Z").getTime();
+  function saleActive() { return Date.now() < SALE_END; }
 
   var DEFAULT_QUICK = [
     "What services do you offer?",
     "How much does a website cost?",
     "How much does an app cost?",
+    "Get a free website audit",
     "Do you offer payment plans?",
-    "How long does a project take?",
     "I want to start a project",
     "Talk to a human"
   ];
-  var SERVICE_QUICK = ["Website", "iOS App", "PopOut Video", "Social Media"];
+  var SERVICE_QUICK = ["Website", "iOS App", "PopOut Video", "Social Media", "Care Plan"];
 
   function scrollBottom() {
     messages.scrollTop = messages.scrollHeight;
@@ -479,9 +487,11 @@ document.addEventListener("DOMContentLoaded", function () {
     scrollBottom();
   }
   function showTyping() {
+    hideTyping();
     var div = document.createElement("div");
     div.className = "bella-msg bella-msg-bot bella-typing";
     div.id = "bella-typing";
+    div.setAttribute("aria-hidden", "true");
     div.innerHTML = "<span></span><span></span><span></span>";
     messages.appendChild(div);
     scrollBottom();
@@ -490,13 +500,18 @@ document.addEventListener("DOMContentLoaded", function () {
     var t = document.getElementById("bella-typing");
     if (t) t.remove();
   }
+  function typingDelay(html) {
+    if (reduceMotion) return 60;
+    var text = html.replace(/<[^>]*>/g, "");
+    return Math.min(1600, 450 + text.length * 5);
+  }
   function botReply(html, chips) {
     showTyping();
     setTimeout(function () {
       hideTyping();
       addBot(html);
       renderQuick(chips === undefined ? DEFAULT_QUICK : chips);
-    }, 700);
+    }, typingDelay(html));
   }
   function renderQuick(items) {
     quick.innerHTML = "";
@@ -511,66 +526,213 @@ document.addEventListener("DOMContentLoaded", function () {
       });
       quick.appendChild(chip);
     });
+    quick.scrollLeft = 0;
   }
   function intakeLink(text) {
     return '<a href="' + INTAKE + '" target="_blank" rel="noopener">' + (text || "intake form") + "</a>";
   }
+  function emailLink() {
+    return '<a href="mailto:' + EMAIL + '">' + EMAIL + "</a>";
+  }
+  function phoneLink() {
+    return '<a href="' + PHONE_LINK + '">' + PHONE_DISPLAY + "</a>";
+  }
 
-  function answerFor(text) {
-    var t = text.toLowerCase();
-    var has = function () {
-      for (var i = 0; i < arguments.length; i++) {
-        if (t.indexOf(arguments[i]) !== -1) return true;
-      }
-      return false;
-    };
-    if (has("start a project", "start my project", "get started", "i want to start", "begin a project", "hire you", "work with you", "book a project", "quote")) return "lead";
-    if (has("human", "real person", "talk to someone", "contact", "phone", "call you", "email")) {
-      return "You can reach Risha directly at <a href=\"mailto:hello@lexissapphirestudio.com\">hello@lexissapphirestudio.com</a> or (248) 722-8198. Every serious inquiry gets a reply. You can also tell us about your project on the " + intakeLink() + ".";
+  // Normalize: lowercase, punctuation to spaces, padded for phrase matching.
+  function normalize(text) {
+    return " " + text.toLowerCase().replace(/[^a-z0-9$ ]+/g, " ").replace(/\s+/g, " ").trim() + " ";
+  }
+
+  // Each intent: phrases to match, answer builder, follow-up chips.
+  // Longer phrase matches score higher, so specific questions win.
+  var INTENTS = [
+    {
+      id: "lead",
+      phrases: ["start a project", "start my project", "i want to start", "get started", "begin a project", "hire you", "hire", "work with you", "book a project", "book", "quote", "sign up", "order", "buy", "start over"],
+      answer: function () { return "__LEAD__"; }
+    },
+    {
+      id: "contact",
+      phrases: ["talk to a human", "human", "real person", "talk to someone", "contact", "phone number", "phone", "call you", "call", "email address", "email", "reach you", "reach risha", "speak to"],
+      answer: function () {
+        return "You can reach Risha directly at " + emailLink() + " or " + phoneLink() + ". Every serious inquiry gets a reply. You can also tell us about your project on the " + intakeLink() + ".";
+      },
+      chips: ["I want to start a project", "Get a free website audit", "What services do you offer?"]
+    },
+    {
+      id: "payment",
+      phrases: ["payment plan", "payment plans", "payment options", "pay over time", "pay monthly", "monthly payments", "klarna", "afterpay", "financing", "installment", "installments", "pay in parts", "buy now pay later", "apple pay", "google pay", "credit card", "debit card"],
+      answer: function () {
+        return "Yes! Payment plans are available on every service through Klarna and Afterpay, so you can split your project into smaller payments. We also accept Apple Pay, Google Pay, and all major credit and debit cards.";
+      },
+      chips: ["How much does a website cost?", "How much does an app cost?", "I want to start a project"]
+    },
+    {
+      id: "sale",
+      phrases: ["black friday", "sale", "deal", "deals", "discount", "promo", "coupon", "special offer", "save money"],
+      answer: function () {
+        if (saleActive()) {
+          return "Our Black Friday sale ends tonight, Sunday, November 29 at midnight ET. Lock in 20% off any website or app with a $150 deposit (websites $1,200, apps $2,400), or get 3 PopOut Videos for $150. Payment plans are available at checkout through Klarna or Afterpay. Want me to help you start?";
+        }
+        return "The Black Friday sale has ended, but our Holiday Landing Page is $100 through December 31, and payment plans are available on every service. Want the details on the landing page?";
+      },
+      chips: ["Holiday landing page", "How much does a website cost?", "I want to start a project"]
+    },
+    {
+      id: "landing",
+      phrases: ["holiday landing", "landing page", "one page", "one pager", "single page"],
+      answer: function () {
+        return "Our Holiday Landing Page is $100 through December 31. It is a one page website for your business, built to turn visitors into calls and bookings. Payment plans are available. Tell us about your business on the " + intakeLink() + ".";
+      },
+      chips: ["How much does a full website cost?", "I want to start a project", "Talk to a human"]
+    },
+    {
+      id: "audit",
+      phrases: ["free website audit", "website audit", "audit", "review my website", "review my site", "check my website", "fix my website", "fix my site"],
+      answer: function () {
+        return "Our website audit is free. Risha reviews your current site, or your Google listing if you do not have a site yet, and sends back what to fix first in plain English. No charge, no obligation. Start yours on the " + intakeLink() + ".";
+      },
+      chips: ["I want to start a project", "How much does a website cost?", "What is the care plan?"]
+    },
+    {
+      id: "careplan",
+      phrases: ["care plan", "maintenance", "maintain my website", "maintain my site", "hosting", "updates", "backups", "security checks", "look after my site", "look after my website"],
+      answer: function () {
+        return "The Website Care Plan is $129 per month, cancel anytime. It covers hosting setup, security checks, backups, and small updates, plus up to 30 minutes of small edits each month. Add it to any website build, or bring a site you already have. Add it on the " + intakeLink() + ".";
+      },
+      chips: ["How much does a website cost?", "Get a free website audit", "I want to start a project"]
+    },
+    {
+      id: "website_cost",
+      phrases: ["website cost", "website price", "cost of a website", "price of a website", "how much is a website", "how much for a website", "website", "web site", "redesign", "new website", "build a website", "build my website"],
+      answer: function () {
+        var sale = saleActive() ? " Right now our Black Friday price is $1,200 with a $150 deposit, locked in until tonight at midnight ET." : "";
+        return "Websites start at $1,500 and are ready in 2 to 4 weeks, built mobile first with booking, ordering, and contact built in." + sale + " Payment plans are available. Want to start one? Tell us about your project on the " + intakeLink() + ".";
+      },
+      chips: ["How long does a website take?", "What is the care plan?", "I want to start a project"]
+    },
+    {
+      id: "app_cost",
+      phrases: ["app cost", "app price", "cost of an app", "price of an app", "how much is an app", "how much for an app", "ios app", "iphone app", "mobile app", "app"],
+      answer: function () {
+        var sale = saleActive() ? " Right now our Black Friday price is $2,400 with a $150 deposit, locked in until tonight at midnight ET." : "";
+        return "iOS apps start at $3,000 and are ready in 5 to 8 weeks, following our eight stage process from plan to launch." + sale + " Payment plans are available. Tell us about your app idea on the " + intakeLink() + ".";
+      },
+      chips: ["How long does an app take?", "How does the process work?", "I want to start a project"]
+    },
+    {
+      id: "popout",
+      phrases: ["popout", "pop out", "video", "videos", "reel", "reels"],
+      answer: function () {
+        var sale = saleActive() ? " Black Friday special: 3 PopOut Videos for $150 until tonight at midnight ET." : "";
+        return "PopOut Videos are $75 for one or $110 for two. Your product breaks right out of the post, made from your real photos, delivered in 48 hours." + sale + " Want one? Tell us about it on the " + intakeLink() + ".";
+      },
+      chips: ["I want to start a project", "What services do you offer?", "Talk to a human"]
+    },
+    {
+      id: "social",
+      phrases: ["social media", "content pack", "posting", "manage my instagram", "manage my social", "instagram", "facebook", "tiktok", "captions", "content"],
+      answer: function () {
+        return "Social media management starts with a Content Pack from $45, and monthly management starts at $300 per month. Payment plans are available. Tell us about your business on the " + intakeLink() + ".";
+      },
+      chips: ["I want to start a project", "What services do you offer?", "Talk to a human"]
+    },
+    {
+      id: "timeline",
+      phrases: ["how long", "timeline", "how fast", "turnaround", "take to build", "delivery time", "when will it be ready", "how soon", "weeks", "deadline"],
+      answer: function () {
+        return "Websites are ready in 2 to 4 weeks, iOS apps in 5 to 8 weeks, and PopOut Videos are delivered in 48 hours.";
+      },
+      chips: ["How much does a website cost?", "How much does an app cost?", "I want to start a project"]
+    },
+    {
+      id: "services",
+      phrases: ["what services do you offer", "what do you offer", "what do you do", "services", "offerings", "help with", "what can you build", "what can you do"],
+      answer: function () {
+        return "We build custom websites (from $1,500, ready in 2 to 4 weeks), iOS apps (from $3,000, ready in 5 to 8 weeks), PopOut Videos ($75), and social media management (from $300 per month), plus a Website Care Plan at $129 per month. Payment plans are available on everything. What are you looking for?";
+      },
+      chips: ["How much does a website cost?", "How much does an app cost?", "Get a free website audit", "I want to start a project"]
+    },
+    {
+      id: "process",
+      phrases: ["how does it work", "how do we start", "process", "steps", "what happens", "how it works"],
+      answer: function () {
+        return "It is simple: fill out the " + intakeLink() + ", we talk through your project, then we plan, design, build, review, and launch. Websites are usually live in 2 to 4 weeks. App projects follow eight stages and run 5 to 8 weeks.";
+      },
+      chips: ["I want to start a project", "How much does a website cost?", "Talk to a human"]
+    },
+    {
+      id: "work",
+      phrases: ["your work", "portfolio", "examples", "samples", "see your sites", "past work", "clients"],
+      answer: function () {
+        return 'You can see our work right on this page in the <a href="#work">Selected Work</a> section. Every site we build is custom, designed from scratch for that client. Want something like that for your business?';
+      },
+      chips: ["I want to start a project", "How much does a website cost?", "Get a free website audit"]
+    },
+    {
+      id: "refer",
+      phrases: ["refer", "referral", "refer and earn", "earn"],
+      answer: function () {
+        return 'Yes, we have a <a href="https://lexissapphirestudio.com/refer/" target="_blank" rel="noopener">Refer and Earn</a> page. Send a business our way and earn when they become a client.';
+      },
+      chips: ["I want to start a project", "Talk to a human"]
+    },
+    {
+      id: "hiring",
+      phrases: ["hiring", "job", "jobs", "apply", "work for you", "work for", "career", "careers", "position", "positions", "opening", "openings"],
+      answer: function () {
+        return 'Yes, we are hiring contract Web Developers and Social Media Managers. See the roles on our <a href="https://lexissapphirestudio.com/careers/" target="_blank" rel="noopener">careers page</a>, and email your portfolio and resume to ' + emailLink() + " with the role in the subject line.";
+      },
+      chips: ["What services do you offer?", "Talk to a human"]
+    },
+    {
+      id: "location",
+      phrases: ["where are you", "located", "location", "detroit", "michigan", "remote", "local"],
+      answer: function () {
+        return "We are based in Detroit, Michigan and work with businesses locally and remotely.";
+      },
+      chips: ["What services do you offer?", "I want to start a project"]
+    },
+    {
+      id: "greeting",
+      phrases: ["hello", "hi", "hey", "good morning", "good afternoon", "good evening"],
+      answer: function () {
+        return "Hi there! Great to meet you. I can answer questions about our services, pricing, timelines, and payment plans, or help you start a project. What can I do for you?";
+      },
+      chips: DEFAULT_QUICK
+    },
+    {
+      id: "thanks",
+      phrases: ["thank you", "thanks", "thank"],
+      answer: function () {
+        return "You are welcome! Anything else I can help with?";
+      },
+      chips: ["I want to start a project", "Talk to a human", "What services do you offer?"]
+    },
+    {
+      id: "bye",
+      phrases: ["bye", "goodbye", "see you", "that is all", "thats all"],
+      answer: function () {
+        return "Thanks for stopping by! You can always reach us at " + EMAIL + ". Have a great day!";
+      },
+      chips: []
     }
-    if (has("payment plan", "payment options", "pay over time", "klarna", "afterpay", "financing", "installment", "pay in parts")) {
-      return "Yes! Payment plans are available on every service through Klarna and Afterpay. We also accept Apple Pay, Google Pay, and all major credit and debit cards.";
-    }
-    if (has("black friday", "sale", "deal", "discount", "promo", "gta6", "coupon")) {
-      return "Our Black Friday sale runs through Sunday, November 29 at midnight ET. Get 20% off any website or app with a $150 deposit, or 3 PopOut Videos for $150 (normally $225). Use code GTA6 at checkout for 6% more off. Payment plans available.";
-    }
-    if (has("website") && has("cost", "price", "much", "charge")) {
-      return "Websites start at $1,500 and are typically done in 2 weeks. Payment plans are available through Klarna and Afterpay. Want to start one? Tell us about your project on the " + intakeLink() + ".";
-    }
-    if ((has("app") || has("ios") || has("iphone")) && has("cost", "price", "much", "charge")) {
-      return "iOS apps start at $3,000 and typically take 4 to 6 weeks. That includes design, development, TestFlight, and App Store release. Payment plans are available. Tell us about your app idea on the " + intakeLink() + ".";
-    }
-    if (has("popout", "pop out", "video")) {
-      return "PopOut Videos are $75 for one video or $110 for two. Your product breaks right out of the post, made from your real photos, delivered in 48 hours. Want one? Tell us about it on the " + intakeLink() + ".";
-    }
-    if (has("social media", "content pack", "posting", "manage my instagram", "manage my social")) {
-      return "Social media management starts with a Content Pack from $45, and monthly management starts at $300 per month. That covers posts, reels, and captions planned around your goals. Tell us about your business on the " + intakeLink() + ".";
-    }
-    if (has("how long", "timeline", "how fast", "turnaround", "take to build", "delivery time")) {
-      return "Websites take about 2 weeks, iOS apps take 4 to 6 weeks, and PopOut Videos are delivered in 48 hours.";
-    }
-    if (has("service", "what do you offer", "what do you do", "offerings", "help with")) {
-      return "We build iOS apps (from $3,000), websites (from $1,500), PopOut Videos ($75), and social media management (from $300 per month). Payment plans are available on everything. What are you looking for?";
-    }
-    if (has("process", "how does it work", "how do we start", "steps", "what happens")) {
-      return "It is simple: fill out the " + intakeLink() + ", we talk through your project, then we design, build, and launch it. Websites are usually live in 2 weeks.";
-    }
-    if (has("hiring", "job", "apply", "work for", "career", "position", "opening")) {
-      return "Yes, we are hiring! We have 2 Web Developer roles and 2 Social Media Manager roles, both contract. Email your portfolio and resume to <a href=\"mailto:hello@lexissapphirestudio.com\">hello@lexissapphirestudio.com</a> with the role in the subject line.";
-    }
-    if (has("where", "located", "location", "detroit")) {
-      return "We are based in Detroit, Michigan and work with businesses locally and remotely.";
-    }
-    if (has("hello", "hi ", "hi!", "hey", "good morning", "good afternoon")) {
-      return "Hi there! Great to meet you. I can answer questions about our services, pricing, timelines, and payment plans, or help you start a project. What can I do for you?";
-    }
-    if (has("thank")) {
-      return "You are welcome! Anything else I can help with?";
-    }
-    if (has("bye", "goodbye", "see you")) {
-      return "Thanks for stopping by! You can always reach us at hello@lexissapphirestudio.com. Have a great day!";
-    }
-    return null;
+  ];
+
+  function matchIntent(text) {
+    var t = normalize(text);
+    var best = null;
+    var bestScore = 0;
+    INTENTS.forEach(function (intent) {
+      var score = 0;
+      intent.phrases.forEach(function (phrase) {
+        if (t.indexOf(" " + phrase + " ") !== -1 || t.indexOf(" " + phrase) !== -1) {
+          score += phrase.length;
+        }
+      });
+      if (score > bestScore) { bestScore = score; best = intent; }
+    });
+    return bestScore > 0 ? best : null;
   }
 
   function startLead() {
@@ -587,7 +749,7 @@ document.addEventListener("DOMContentLoaded", function () {
       return true;
     }
     if (leadStep === "email") {
-      if (text.indexOf("@") === -1 || text.indexOf(".") === -1) {
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(text)) {
         botReply("That email does not look quite right. Could you double check it?", []);
         return true;
       }
@@ -599,13 +761,17 @@ document.addEventListener("DOMContentLoaded", function () {
     if (leadStep === "service") {
       lead.service = text;
       leadStep = "details";
-      botReply("Got it, a " + text.toLowerCase() + ". Tell me a little about your project, your business, and anything else that would help.", []);
+      botReply("Got it, a " + text.toLowerCase() + ". Tell me a little about your project, your business, and anything else that would help. Or tap Skip and we will cover it on the intake form.", ["Skip"]);
       return true;
     }
     if (leadStep === "details") {
-      lead.details = text;
+      lead.details = text === "Skip" ? "" : text;
       leadStep = null;
-      botReply("Thank you, " + lead.name + "! Here is what I have:<br><br>Service: " + lead.service + "<br>Project: " + text + "<br><br>To finish up, please send your details through the " + intakeLink() + " or email <a href=\"mailto:hello@lexissapphirestudio.com\">hello@lexissapphirestudio.com</a> and Risha will get back to you. Every serious inquiry gets a reply.");
+      var summary = "Thank you, " + lead.name + "! Here is what I have:<br><br>Service: " + lead.service;
+      if (lead.details) summary += "<br>Project: " + lead.details;
+      var mailBody = encodeURIComponent("Name: " + lead.name + "\nEmail: " + lead.email + "\nService: " + lead.service + "\nProject: " + lead.details);
+      summary += '<br><br>To finish up, send your details through the ' + intakeLink() + ' or <a href="mailto:' + EMAIL + "?subject=" + encodeURIComponent("New project inquiry") + "&body=" + mailBody + '">email us your details</a> and Risha will get back to you. Every serious inquiry gets a reply.';
+      botReply(summary, ["Start over", "Talk to a human", "What services do you offer?"]);
       return true;
     }
     return false;
@@ -618,20 +784,20 @@ document.addEventListener("DOMContentLoaded", function () {
     renderQuick([]);
     if (leadStep) {
       showTyping();
-      setTimeout(function () { hideTyping(); handleLead(clean); }, 600);
+      setTimeout(function () { hideTyping(); handleLead(clean); }, reduceMotion ? 60 : 600);
       return;
     }
-    var answer = answerFor(clean);
-    if (answer === "lead") {
+    var intent = matchIntent(clean);
+    if (intent && intent.id === "lead") {
       showTyping();
-      setTimeout(function () { hideTyping(); startLead(); }, 600);
+      setTimeout(function () { hideTyping(); startLead(); }, reduceMotion ? 60 : 600);
       return;
     }
-    if (answer) {
-      botReply(answer);
+    if (intent) {
+      botReply(intent.answer(), intent.chips);
       return;
     }
-    botReply("Great question! Let me connect you with Risha. You can email <a href=\"mailto:hello@lexissapphirestudio.com\">hello@lexissapphirestudio.com</a>, call (248) 722-8198, or fill out our " + intakeLink() + " and she will get back to you.");
+    botReply("I do not have that answer yet, but Risha will. You can email " + emailLink() + ", call " + phoneLink() + ", or fill out our " + intakeLink() + " and she will get back to you. In the meantime, I can help with pricing, timelines, payment plans, and starting a project.", DEFAULT_QUICK);
   }
 
   function openChat() {
@@ -639,6 +805,7 @@ document.addEventListener("DOMContentLoaded", function () {
     requestAnimationFrame(function () { win.classList.add("open"); });
     btn.classList.add("open");
     btn.setAttribute("aria-expanded", "true");
+    document.body.classList.add("bella-open");
     if (!welcomed) {
       welcomed = true;
       showTyping();
@@ -646,21 +813,26 @@ document.addEventListener("DOMContentLoaded", function () {
         hideTyping();
         addBot("Hi! I am Bella, your Lexis Sapphire Studio assistant. How can I help you today?");
         renderQuick(DEFAULT_QUICK);
-      }, 700);
+      }, reduceMotion ? 60 : 700);
     }
-    setTimeout(function () { input.focus(); }, 300);
+    setTimeout(function () { input.focus(); }, reduceMotion ? 60 : 300);
   }
   function closeChat() {
     win.classList.remove("open");
     btn.classList.remove("open");
     btn.setAttribute("aria-expanded", "false");
-    setTimeout(function () { if (!win.classList.contains("open")) win.hidden = true; }, 250);
+    document.body.classList.remove("bella-open");
+    setTimeout(function () { if (!win.classList.contains("open")) win.hidden = true; }, reduceMotion ? 0 : 250);
+    btn.focus();
   }
 
   btn.addEventListener("click", function () {
     if (win.classList.contains("open")) { closeChat(); } else { openChat(); }
   });
   closeBtn.addEventListener("click", closeChat);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && win.classList.contains("open")) closeChat();
+  });
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var text = input.value;
