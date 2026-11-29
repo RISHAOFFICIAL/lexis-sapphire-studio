@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Mended Market | Handmade and Upcycled Goods in Detroit, MI</title>
+<meta name="description" content="The Mended Market is a Detroit retail shop selling handmade and upcycled goods from local makers: textiles, home goods, apparel, and gifts. Open Tuesday to Saturday 10am to 7pm, Sunday 11am to 5pm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#14532d;
+    --green-dark:#0c3a20;
+    --green-mid:#1d6b3c;
+    --cream:#faf6ee;
+    --cream-dark:#f1e9d8;
+    --red:#b91c1c;
+    --red-dark:#991b1b;
+    --blue:#2563eb;
+    --blue-dark:#1d4ed8;
+    --ink:#1f2937;
+    --muted:#5b6472;
+    --card:#ffffff;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  h1,h2,h3,.display{font-family:'Archivo',sans-serif;line-height:1.08}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+  /* Falling snow overlay: in front of everything, never blocks taps */
+  #snow{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}
+  .flake{position:absolute;top:-24px;color:#ffffff;opacity:.85;user-select:none;animation-name:fall;animation-timing-function:linear;animation-iteration-count:infinite;text-shadow:0 1px 3px rgba(12,58,32,.35)}
+  @keyframes fall{
+    0%{transform:translate3d(0,-24px,0) rotate(0deg)}
+    100%{transform:translate3d(var(--drift,30px),105vh,0) rotate(320deg)}
+  }
+
+  /* Top hours strip */
+  .topstrip{background:var(--green-dark);color:var(--cream);font-size:.82rem;font-weight:600;letter-spacing:.02em}
+  .topstrip .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:center;padding-top:8px;padding-bottom:8px;text-align:center}
+  .topstrip b{color:#fde68a}
+
+  /* Header with market awning */
+  header.site{background:var(--green);color:var(--cream)}
+  .awning{height:16px;background:repeating-linear-gradient(90deg,var(--red) 0 34px,var(--cream) 34px 68px);border-bottom:3px solid var(--green-dark)}
+  .header-in{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;padding:20px 0 18px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .brand-badge{width:52px;height:52px;border-radius:12px;background:var(--red);color:#fff;display:grid;place-items:center;font-family:'Archivo',sans-serif;font-weight:900;font-size:1.35rem;border:3px solid var(--cream);flex:none}
+  .brand-name{font-family:'Archivo',sans-serif;font-weight:900;font-size:clamp(1.5rem,4vw,2.1rem);letter-spacing:.01em;text-transform:uppercase;line-height:1}
+  .brand-tag{font-size:.82rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#fde68a;margin-top:4px}
+  nav.main{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px 20px}
+  nav.main a{color:var(--cream);text-decoration:none;font-weight:700;font-size:.92rem;letter-spacing:.04em;text-transform:uppercase;padding:6px 2px;border-bottom:3px solid transparent}
+  nav.main a:hover{border-bottom-color:#fde68a}
+
+  /* Hero */
+  .hero{background:var(--green);color:var(--cream);padding:10px 0 44px}
+  .hero-grid{display:grid;gap:28px}
+  @media(min-width:900px){.hero-grid{grid-template-columns:1.05fr .95fr;align-items:center}}
+  .hero h1{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:900;text-transform:uppercase}
+  .hero h1 .accent{color:#fde68a}
+  .hero p.lede{margin:16px 0 22px;font-size:1.06rem;color:#e7f2e4;max-width:34rem}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .btn{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:800;font-family:'Archivo',sans-serif;letter-spacing:.03em;text-transform:uppercase;font-size:.95rem;padding:15px 26px;border-radius:10px;border:0;cursor:pointer;box-shadow:0 4px 0 var(--blue-dark)}
+  .btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--blue-dark)}
+  .btn.ghost{background:transparent;box-shadow:none;border:2px solid var(--cream);color:var(--cream)}
+  .hours-card{margin-top:26px;background:rgba(255,255,255,.08);border:2px dashed rgba(250,246,238,.55);border-radius:var(--radius);padding:16px 18px;max-width:30rem}
+  .hours-card h3{font-size:.9rem;letter-spacing:.14em;text-transform:uppercase;color:#fde68a;margin-bottom:8px}
+  .hours-card ul{list-style:none;font-size:.95rem}
+  .hours-card li{display:flex;justify-content:space-between;gap:16px;padding:3px 0}
+  .hero-photo{border-radius:18px;overflow:hidden;border:4px solid var(--cream);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+  .hero-photo figcaption{background:var(--cream);color:var(--green-dark);font-size:.85rem;font-weight:600;padding:10px 14px}
+
+  /* Section shells */
+  section{padding:52px 0}
+  .section-head{display:flex;flex-wrap:wrap;align-items:end;gap:10px 24px;margin-bottom:22px}
+  .kicker{font-family:'Archivo',sans-serif;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.8rem;color:var(--red)}
+  .section-head h2{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:900;text-transform:uppercase;color:var(--green-dark)}
+  .section-head p{color:var(--muted);max-width:36rem}
+  .rule{height:4px;background:repeating-linear-gradient(90deg,var(--red) 0 26px,var(--cream-dark) 26px 52px);border-radius:2px;margin-bottom:26px}
+
+  /* Catalog */
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+  .chip{font-family:'Archivo',sans-serif;font-weight:800;letter-spacing:.05em;text-transform:uppercase;font-size:.82rem;padding:10px 18px;border-radius:999px;border:2px solid var(--green);background:#fff;color:var(--green-dark);cursor:pointer}
+  .chip.active{background:var(--green);color:var(--cream)}
+  .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+  .card{background:var(--card);border-radius:var(--radius);overflow:hidden;border:1px solid #e5dcc8;display:flex;flex-direction:column;box-shadow:0 2px 10px rgba(12,58,32,.06)}
+  .card.hide{display:none}
+  .card .ph{aspect-ratio:4/3;overflow:hidden;background:var(--cream-dark)}
+  .card .ph img{width:100%;height:100%;object-fit:cover}
+  .card .body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .card .top{display:flex;justify-content:space-between;align-items:start;gap:10px}
+  .card h3{font-size:1.06rem;font-weight:800;color:var(--green-dark)}
+  .price{font-family:'Archivo',sans-serif;font-weight:900;color:var(--red);font-size:1.12rem;white-space:nowrap}
+  .tag{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:var(--cream-dark);color:var(--green-dark);padding:4px 9px;border-radius:999px}
+  .card p{font-size:.92rem;color:var(--muted)}
+  .card .maker{margin-top:auto;font-size:.82rem;font-weight:700;color:var(--green-mid)}
+  .catalog-note{margin-top:20px;font-size:.92rem;color:var(--muted)}
+  .catalog-note b{color:var(--green-dark)}
+
+  /* Makers */
+  .makers{background:var(--green-dark);color:var(--cream)}
+  .makers .section-head h2{color:var(--cream)}
+  .makers .section-head p{color:#cfe3d2}
+  .maker-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+  .maker-card{background:#fff;color:var(--ink);border-radius:var(--radius);overflow:hidden}
+  .maker-card .ph{aspect-ratio:4/3;overflow:hidden}
+  .maker-card .ph img{width:100%;height:100%;object-fit:cover}
+  .maker-card .body{padding:16px}
+  .maker-card h3{font-size:1.12rem;font-weight:800;color:var(--green-dark)}
+  .maker-card .craft{font-size:.78rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--red);margin:4px 0 8px}
+  .maker-card p{font-size:.92rem;color:var(--muted)}
+
+  /* Events */
+  .events-banner{border-radius:18px;overflow:hidden;margin-bottom:22px;border:3px solid var(--green)}
+  .events-banner img{width:100%;aspect-ratio:16/6;object-fit:cover}
+  .event-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+  .event{background:#fff;border:1px solid #e5dcc8;border-radius:var(--radius);padding:20px;display:flex;gap:16px}
+  .date-badge{flex:none;width:74px;height:74px;border-radius:12px;background:var(--red);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Archivo',sans-serif}
+  .date-badge .mon{font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+  .date-badge .day{font-size:1.7rem;font-weight:900;line-height:1}
+  .event h3{font-size:1.08rem;font-weight:800;color:var(--green-dark);margin-bottom:6px}
+  .event p{font-size:.92rem;color:var(--muted)}
+  .event .meta{font-size:.85rem;font-weight:700;color:var(--green-mid);margin-top:8px}
+
+  /* Gift cards */
+  .giftcards{background:var(--cream-dark)}
+  .gc-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+  .gc{background:var(--green);color:var(--cream);border-radius:var(--radius);padding:22px;text-align:center;border-bottom:6px solid var(--red)}
+  .gc .amt{font-family:'Archivo',sans-serif;font-weight:900;font-size:2rem}
+  .gc p{font-size:.88rem;color:#d8ead9;margin-top:6px}
+  .gc-note{margin-top:18px;font-size:.92rem;color:var(--muted)}
+
+  /* Testimonials */
+  .quote-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+  .quote{background:#fff;border-left:6px solid var(--red);border-radius:10px;padding:20px;box-shadow:0 2px 10px rgba(12,58,32,.06)}
+  .quote p{font-size:1rem}
+  .quote .who{margin-top:12px;font-weight:800;color:var(--green-dark);font-size:.9rem}
+  .quote .who span{color:var(--muted);font-weight:600}
+
+  /* FAQ */
+  .faq details{background:#fff;border:1px solid #e5dcc8;border-radius:12px;padding:16px 18px;margin-bottom:12px}
+  .faq summary{font-family:'Archivo',sans-serif;font-weight:800;color:var(--green-dark);cursor:pointer;font-size:1rem}
+  .faq details p{margin-top:10px;color:var(--muted);font-size:.95rem}
+
+  /* Newsletter */
+  .newsletter{background:var(--green);color:var(--cream);border-radius:18px;padding:30px 24px;text-align:center}
+  .newsletter h2{font-size:clamp(1.5rem,3.5vw,2rem);font-weight:900;text-transform:uppercase}
+  .newsletter p{color:#d8ead9;margin:10px auto 20px;max-width:32rem}
+  .nl-form{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .nl-form input{flex:1 1 260px;max-width:380px;padding:15px 16px;border-radius:10px;border:0;font-size:1rem;font-family:'Inter',sans-serif}
+  .nl-thanks{display:none;font-weight:700;color:#fde68a;font-size:1.05rem;margin-top:6px}
+
+  /* Footer */
+  footer{background:var(--green-dark);color:var(--cream);padding:40px 0 30px;margin-top:52px}
+  .foot-grid{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  footer h3{font-size:.9rem;letter-spacing:.14em;text-transform:uppercase;color:#fde68a;margin-bottom:10px}
+  footer p,footer li{font-size:.92rem;color:#d8ead9}
+  footer ul{list-style:none}
+  footer li{padding:3px 0}
+  footer a{color:var(--cream)}
+  .foot-bottom{border-top:1px solid rgba(250,246,238,.25);margin-top:28px;padding-top:18px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:.88rem;color:#cfe3d2}
+  .foot-bottom a{font-weight:700}
+</style>
+</head>
+<body>
+
+<div id="snow" aria-hidden="true"></div>
+
+<div class="topstrip">
+  <div class="wrap">
+    <span><b>Open today</b> 10am to 7pm</span>
+    <span>Tue to Sat 10am to 7pm</span>
+    <span>Sun 11am to 5pm</span>
+    <span>Closed Mondays</span>
+    <span>Detroit, MI</span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="awning"></div>
+  <div class="wrap header-in">
+    <a class="brand" href="#top">
+      <span class="brand-badge">M</span>
+      <span>
+        <span class="brand-name">The Mended Market</span>
+        <span class="brand-tag">Handmade and Upcycled in Detroit</span>
+      </span>
+    </a>
+    <nav class="main">
+      <a href="#shop">Shop</a>
+      <a href="#makers">Makers</a>
+      <a href="#events">Market Days</a>
+      <a href="#giftcards">Gift Cards</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Good things, <span class="accent">made by hand</span> and made to last.</h1>
+        <p class="lede">The Mended Market is a Detroit shop filled with handmade and upcycled goods from more than 40 local makers. Every shelf tells you who made the piece, what it was made from, and where the materials came from. Nothing mass produced, nothing shipped in from a warehouse.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#shop">Shop the collection</a>
+          <a class="btn ghost" href="#events">See market days</a>
+        </div>
+        <div class="hours-card">
+          <h3>Shop hours</h3>
+          <ul>
+            <li><span>Tuesday to Friday</span><b>10am to 7pm</b></li>
+            <li><span>Saturday</span><b>10am to 7pm</b></li>
+            <li><span>Sunday</span><b>11am to 5pm</b></li>
+            <li><span>Monday</span><b>Closed for maker restock</b></li>
+          </ul>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1533900298318-6b8da08a523e?w=800&q=80" alt="A busy market stall piled with handmade goods">
+        <figcaption>Market day at The Mended Market: 40 plus Detroit makers under one roof.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- CATALOG -->
+  <section id="shop">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="kicker">The Collection</div>
+          <h2>Shop the shelves</h2>
+        </div>
+        <p>Twelve of our current favorites, stocked this week. Tap a category to filter the shelves. Every piece is one of a small batch, so when it sells, it is gone until the maker brings more.</p>
+      </div>
+      <div class="rule"></div>
+
+      <div class="chips" role="tablist" aria-label="Filter products by category">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="textiles">Textiles</button>
+        <button class="chip" data-filter="home">Home Goods</button>
+        <button class="chip" data-filter="apparel">Apparel</button>
+        <button class="chip" data-filter="gifts">Gifts</button>
+      </div>
+
+      <div class="grid" id="productGrid">
+
+        <article class="card" data-category="textiles">
+          <div class="ph"><img src="https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?w=800&q=80" alt="Patchwork throw blanket on a bed"></div>
+          <div class="body">
+            <div class="top"><h3>Patchwork Denim Throw Blanket</h3><span class="price">$85</span></div>
+            <span class="tag">Textiles</span>
+            <p>Stitched from reclaimed denim in a herringbone patchwork, backed in brushed cotton. Measures 50 by 60 inches.</p>
+            <div class="maker">By Rosa Delgado</div>
+          </div>
+        </article>
+
+        <article class="card" data-category="textiles">
+          <div class="ph"><img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?w=800&q=80" alt="Dining table set with a woven runner"></div>
+          <div class="body">
+            <div class="top"><h3>Handwoven Cotton Table Runner</h3><span class="price">$42</span></div>
+            <span class="tag">Textiles</span>
+            <p>Loom woven in natural and rust stripes with hand knotted fringe. Runs 14 by 72 inches, machine washable.</p>
+            <div class="maker">By Rosa Delgado</div>
+          </div>
+        </article>
+
+        <article class="card" data-category="textiles">
+          <div class="ph"><img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&q=80" alt="Soft bedding with layered pillows"></div>
+          <div class="body">
+            <div class="top"><h3>Upcycled Flannel Pillow Cover Set</h3><span class="price">$36</span></div>
+            <span class="tag">Textiles</span>
+            <p>Two 18 inch covers sewn from thrifted flannel shirts with hidden zipper closures. Inserts sold separately.</p>
+            <div class="maker">By Rosa Delgado</div>
+          </div>
+        </article>
+
+        <article class="card" data-category="home">
+          <div class="ph"><img src="https://images.unsplash.com/photo-1556760544-74068565f05c?w=800&q=80" alt="Handmade stoneware pottery on a shelf"></div>
+          <div class="body">
+            <div class="top"><h3>Speckled Stoneware Mug</h3><span class="price">$28</span></div>
+            <span class="tag">Home Goods</span>
+            <p>Wheel thrown 12 oz mug in a cream glaze with iron speckles. Dishwasher and microwave safe.</p>
+            <div class="maker">By June Park</div>
+          </div>
+        </article>
+
+        <article class="card" data-category="home">
+          <div class="ph"><img src="https://images.unsplash.com/photo-1606722590583-6951b5ea92ad?w=800&q=80" alt="Hand-thrown ceramic vases in neutral glazes"></div>
+          <div class="body">
+            <div class="top"><h3>Hand-Thrown Stoneware Vase</h3><span class="price">$58</span></div>
+            <span class="tag">Home Goods</span>
+            <p>Ten inch bud vase with a matte oat glaze and raw clay foot. Each one slightly different, signed on the base.</p>
+            <div class="maker">By June Park</div>
+          </div>
+        </article>
+
+        <article class="card" data-category="home">
+          <div class="ph"><img src="https://images.unsplash.com/photo-1596433809252-260c2745dfdd?w=800&q=80" alt="Hand-poured candles in amber glass jars"></div>
+          <div class="body">
+            <div class="top"><h3>Cedar and Clove Soy Candle</h3><span class="price">$24</span></div>
+            <span class="tag">Home Goods</span>
+            <p>Hand poured soy wax in amber glass with a crackling wood wick. About 45 hours of burn time.</p>
+            <div class="maker">By Theo Nguyen</div>
+          </div>
+        </article>
+
+        <article class="card" data-category="apparel">
+          <div class="ph"><img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=800&q=80" alt="Stack of folded screen-printed t-shirts"></div>
+          <div class="body">
+            <div class="top"><h3>Detroit Skyline Tee</h3><span class="price">$32</span></div>
+            <span class="tag">Apparel</span>
+            <p>Water based ink screen print on a soft unisex tee, printed in batches of 50. Sizes XS to 3XL.</p>
+            <div class="maker">By Theo Nguyen</div>
+          </div>
+        </article>
+
+        <article class="card" data-category="apparel">
+          <div class="ph"><img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=800&q=80" alt="Reworked jacket with visible mending stitches"></div>
+          <div class="body">
+            <div class="top"><h3>Patchwork Denim Jacket</h3><span class="price">$120</span></div>
+            <span class="tag">Apparel</span>
+            <p>Vintage denim jacket rebuilt with sashiko stitching, new brass snaps, and a flannel lined collar. One of one.</p>
+            <div class="maker">By Rosa Delgado</div>
+          </div>
+        </article>
+
+        <article class="card" data-category="apparel">
+          <div class="ph"><img src="https://images.unsplash.com/photo-1547949003-9792a18a2601?w=800&q=80" alt="Sturdy canvas tote bag"></div>
+          <div class="body">
+            <div class="top"><h3>Canvas Market Tote</h3><span class="price">$34</span></div>
+            <span class="tag">Apparel</span>
+            <p>Heavy 18 oz canvas with reinforced handles and an inside pocket. Carries a full grocery run, tested weekly.</p>
+            <div class="maker">By Marcus Bell</div>
+          </div>
+        </article>
+
+        <article class="card" data-category="gifts">
+          <div class="ph"><img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=800&q=80" alt="Gift box tied with ribbon"></div>
+          <div class="body">
+            <div class="top"><h3>Maker's Gift Box</h3><span class="price">$55</span></div>
+            <span class="tag">Gifts</span>
+            <p>A rotating box of small batch goods from four local makers, packed with a handwritten note card.</p>
+            <div class="maker">By The Mended Market crew</div>
+          </div>
+        </article>
+
+        <article class="card" data-category="gifts">
+          <div class="ph"><img src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=800&q=80" alt="Wrapped gifts in kraft paper and twine"></div>
+          <div class="body">
+            <div class="top"><h3>Holiday Gift Bundle</h3><span class="price">$40</span></div>
+            <span class="tag">Gifts</span>
+            <p>Candle, mug, and card set wrapped in kraft paper and twine, ready to hand over. Add a note at checkout.</p>
+            <div class="maker">By June Park and Theo Nguyen</div>
+          </div>
+        </article>
+
+        <article class="card" data-category="gifts">
+          <div class="ph"><img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=800&q=80" alt="Sterling silver stacking ring"></div>
+          <div class="body">
+            <div class="top"><h3>Sterling Silver Stacking Ring</h3><span class="price">$46</span></div>
+            <span class="tag">Gifts</span>
+            <p>Hand forged from recycled sterling silver with a hammered finish. Sizes 5 to 11, gift box included.</p>
+            <div class="maker">By June Park</div>
+          </div>
+        </article>
+
+      </div>
+
+      <p class="catalog-note"><b>Shopping from home?</b> We ship anywhere in the US for a flat $6, free on orders over $75. In-store pickup is ready in 2 hours during shop hours.</p>
+    </div>
+  </section>
+
+  <!-- MAKERS -->
+  <section class="makers" id="makers">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Featured Makers</div>
+          <h2>Meet the makers</h2>
+        </div>
+        <p>More than 40 Detroit makers stock our shelves. These four have been with us since opening day and restock every single week.</p>
+      </div>
+      <div class="maker-grid">
+
+        <article class="maker-card">
+          <div class="ph"><img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=800&q=80" alt="Hands shaping clay on a pottery wheel"></div>
+          <div class="body">
+            <h3>June Park</h3>
+            <div class="craft">Pottery and Jewelry</div>
+            <p>June throws every mug and vase on a wheel in her Corktown studio, then fires them in small batches of 40. Her speckled stoneware has been our best selling line three years running.</p>
+          </div>
+        </article>
+
+        <article class="maker-card">
+          <div class="ph"><img src="https://images.unsplash.com/photo-1584992236310-6edddc08acff?w=800&q=80" alt="Sewing machine stitching reclaimed fabric"></div>
+          <div class="body">
+            <h3>Rosa Delgado</h3>
+            <div class="craft">Textiles and Upcycled Apparel</div>
+            <p>Rosa rescues denim, flannel, and workwear from Detroit thrift stores and sews them into blankets, jackets, and pillow covers. Nothing she makes starts as new fabric.</p>
+          </div>
+        </article>
+
+        <article class="maker-card">
+          <div class="ph"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80" alt="Portrait of woodworker Marcus Bell"></div>
+          <div class="body">
+            <h3>Marcus Bell</h3>
+            <div class="craft">Woodwork and Canvas Goods</div>
+            <p>Marcus builds serving boards and market totes from salvaged Detroit lumber and heavy canvas. He stamps every piece with the street the wood came from.</p>
+          </div>
+        </article>
+
+        <article class="maker-card">
+          <div class="ph"><img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=800&q=80" alt="Printmaking tools and ink on a workbench"></div>
+          <div class="body">
+            <h3>Theo Nguyen</h3>
+            <div class="craft">Screen Printing and Candles</div>
+            <p>Theo prints our Detroit skyline tees in his garage studio and pours the cedar and clove candles that make the whole shop smell like a cabin.</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTS -->
+  <section id="events">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Market Days</div>
+          <h2>Upcoming market days</h2>
+        </div>
+        <p>Three Saturdays to circle on the calendar. All events are free to attend, held inside the shop, and kid friendly.</p>
+      </div>
+      <div class="events-banner">
+        <img src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=800&q=80" alt="Shoppers browsing stalls at an outdoor market">
+      </div>
+      <div class="event-grid">
+
+        <article class="event">
+          <div class="date-badge"><span class="mon">Dec</span><span class="day">12</span></div>
+          <div>
+            <h3>Holiday Makers Market</h3>
+            <p>Our biggest day of the year: 30 plus local makers, live pottery throwing demonstrations every hour, free gift wrap with any purchase, and hot cider at the door.</p>
+            <div class="meta">Saturday, December 12, 2026 · 10am to 6pm · Free</div>
+          </div>
+        </article>
+
+        <article class="event">
+          <div class="date-badge"><span class="mon">Dec</span><span class="day">19</span></div>
+          <div>
+            <h3>Last Call Gift Night</h3>
+            <p>Extended hours for last minute shoppers. Every gift box gets free wrapping and a handwritten card, and the candle bar lets you pour your own scent to take home.</p>
+            <div class="meta">Saturday, December 19, 2026 · 11am to 8pm · Free</div>
+          </div>
+        </article>
+
+        <article class="event">
+          <div class="date-badge"><span class="mon">Jan</span><span class="day">9</span></div>
+          <div>
+            <h3>Mending and Repair Workshop</h3>
+            <p>Bring a torn jacket, a loose button, or a favorite sweater and learn to fix it yourself. Rosa leads the session and all tools and patches are provided.</p>
+            <div class="meta">Saturday, January 9, 2027 · 12pm to 3pm · $15 materials fee</div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- GIFT CARDS -->
+  <section class="giftcards" id="giftcards">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Gift Cards</div>
+          <h2>Give the market</h2>
+        </div>
+        <p>Gift cards work on everything in the shop, online and in store. They never expire and there are no fees, ever.</p>
+      </div>
+      <div class="gc-grid">
+        <div class="gc"><div class="amt">$25</div><p>Covers a candle, a mug, or a card set with change to spare.</p></div>
+        <div class="gc"><div class="amt">$50</div><p>Our most popular pick. Perfect for the Maker's Gift Box.</p></div>
+        <div class="gc"><div class="amt">$100</div><p>Enough for a throw blanket or a full gift bundle.</p></div>
+        <div class="gc"><div class="amt">$150</div><p>For the serious shopper. Covers the patchwork denim jacket.</p></div>
+      </div>
+      <p class="gc-note">Buy in store or by email and we will send a printable card the same day. Lost card? We keep a copy of every number at the register.</p>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Kind Words</div>
+          <h2>From our shoppers</h2>
+        </div>
+      </div>
+      <div class="quote-grid">
+        <div class="quote">
+          <p>"I came in for a birthday card and left with a stoneware mug, a candle, and a list of three more gifts I need to come back for. Everything here feels like it was made by a neighbor, because it was."</p>
+          <div class="who">Alisha R. <span>· Midtown</span></div>
+        </div>
+        <div class="quote">
+          <p>"Rosa rebuilt my grandfather's denim jacket and it looks better than new. The stitching is beautiful and they told me exactly where every patch came from."</p>
+          <div class="who">Tom K. <span>· Hamtramck</span></div>
+        </div>
+        <div class="quote">
+          <p>"The Holiday Makers Market is my favorite Saturday of the year. Thirty makers, hot cider, and I finished my whole gift list in one stop."</p>
+          <div class="who">Grace M. <span>· Ferndale</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Good to Know</div>
+          <h2>Questions, answered</h2>
+        </div>
+      </div>
+
+      <details>
+        <summary>Do you ship, and how long does it take?</summary>
+        <p>Yes. We ship anywhere in the US for a flat $6, and shipping is free on orders over $75. Orders placed before 2pm ship the same business day and usually arrive in 2 to 3 business days. In-store pickup is ready within 2 hours during shop hours.</p>
+      </details>
+
+      <details>
+        <summary>What is your return policy?</summary>
+        <p>Bring any unused item back within 30 days with your receipt for a full refund or exchange. Because every piece is handmade in small batches, small variations in glaze, stitching, and wood grain are part of the charm, not defects. If something arrives damaged, we replace it free.</p>
+      </details>
+
+      <details>
+        <summary>Can I place a custom order?</summary>
+        <p>Absolutely. June takes pottery commissions, Rosa rebuilds jackets and blankets from your own fabric, and Marcus builds custom boards and totes. Custom work usually takes 3 to 6 weeks depending on the maker. Ask at the register or send us a note and we will connect you directly with the maker.</p>
+      </details>
+
+      <details>
+        <summary>How do I sell my work at The Mended Market?</summary>
+        <p>Maker applications open four times a year, in January, April, July, and October. We work on consignment: makers keep 70 percent of every sale and get paid on the first of each month. Bring three samples of your work and a short note about your process, and we will review within two weeks.</p>
+      </details>
+
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="newsletter">
+        <h2>Get the market letter</h2>
+        <p>One email a week: new maker drops, restock alerts, and first dibs on market day workshops. No spam, unsubscribe anytime.</p>
+        <form class="nl-form" id="nlForm">
+          <input type="email" id="nlEmail" placeholder="you@example.com" required aria-label="Email address">
+          <button class="btn" type="submit">Join the list</button>
+        </form>
+        <p class="nl-thanks" id="nlThanks">You are on the list. See you at the market.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h3>The Mended Market</h3>
+        <p>Handmade and upcycled goods from more than 40 Detroit makers. Textiles, home goods, apparel, and gifts, all made within 25 miles of the shop.</p>
+      </div>
+      <div>
+        <h3>Hours</h3>
+        <ul>
+          <li>Tuesday to Saturday: 10am to 7pm</li>
+          <li>Sunday: 11am to 5pm</li>
+          <li>Monday: Closed</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Visit</h3>
+        <ul>
+          <li>Detroit, MI</li>
+          <li>Free parking behind the shop</li>
+          <li>Bus stops on the corner</li>
+          <li>hello@mendedmarket.example</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Shop</h3>
+        <ul>
+          <li><a href="#shop">The collection</a></li>
+          <li><a href="#makers">Meet the makers</a></li>
+          <li><a href="#events">Market days</a></li>
+          <li><a href="#giftcards">Gift cards</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 The Mended Market · Detroit, MI</span>
+      <span>Built by <a href="https://lexissapphirestudio.com/">Lexis Sapphire Studio</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Falling snowflakes, subtle and in front of content
+  (function(){
+    var snow = document.getElementById('snow');
+    var chars = ['\u2744','\u2745','\u2746'];
+    var count = window.innerWidth < 640 ? 22 : 38;
+    for (var i = 0; i < count; i++) {
+      var f = document.createElement('span');
+      f.className = 'flake';
+      f.textContent = chars[i % chars.length];
+      var size = 9 + Math.random() * 13;
+      f.style.left = (Math.random() * 100) + 'vw';
+      f.style.fontSize = size + 'px';
+      f.style.opacity = (0.45 + Math.random() * 0.45).toFixed(2);
+      f.style.setProperty('--drift', (Math.random() * 90 - 45) + 'px');
+      f.style.animationDuration = (9 + Math.random() * 12) + 's';
+      f.style.animationDelay = (-Math.random() * 14) + 's';
+      snow.appendChild(f);
+    }
+  })();
+
+  // Category filter chips
+  (function(){
+    var chips = document.querySelectorAll('.chip');
+    var cards = document.querySelectorAll('#productGrid .card');
+    chips.forEach(function(chip){
+      chip.addEventListener('click', function(){
+        chips.forEach(function(c){ c.classList.remove('active'); });
+        chip.classList.add('active');
+        var f = chip.getAttribute('data-filter');
+        cards.forEach(function(card){
+          var show = (f === 'all') || (card.getAttribute('data-category') === f);
+          card.classList.toggle('hide', !show);
+        });
+      });
+    });
+  })();
+
+  // Newsletter thank-you
+  (function(){
+    var form = document.getElementById('nlForm');
+    var thanks = document.getElementById('nlThanks');
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      form.style.display = 'none';
+      thanks.style.display = 'block';
+    });
+  })();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clayform Studio | Pottery Classes in Detroit, MI</title>
+<meta name="description" content="Clayform Studio is a Detroit pottery studio offering wheel throwing and hand-building classes, memberships, private events, and open studio time. Book a class today.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --terra:#b4552d;
+    --terra-dark:#94431f;
+    --sand:#f5ecdc;
+    --sand-deep:#ead9bd;
+    --charcoal:#292420;
+    --charcoal-soft:#4a4239;
+    --cream:#fdf9f2;
+    --blue:#2563eb;
+    --blue-dark:#1d4ed8;
+    --line:#e2d3b8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--charcoal);line-height:1.6}
+  img{max-width:100%;display:block}
+  a{text-decoration:none;color:inherit}
+  h1,h2,h3{font-family:'Fraunces',serif;line-height:1.15;color:var(--charcoal)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+  /* Snow layer: fixed, in front of everything */
+  #snow{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}
+  .flake{position:absolute;top:-4vh;color:#fff;opacity:.85;text-shadow:0 0 4px rgba(41,36,32,.25);animation:fall linear infinite;will-change:transform}
+  @keyframes fall{to{transform:translateY(112vh) rotate(320deg)}}
+
+  /* Top bar */
+  .topbar{position:sticky;top:0;z-index:100;background:rgba(253,249,242,.96);border-bottom:1px solid var(--line)}
+  .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;max-width:1120px;margin:0 auto}
+  .wordmark{font-family:'Fraunces',serif;font-weight:700;font-size:1.35rem;color:var(--terra-dark);letter-spacing:.02em}
+  .wordmark span{color:var(--charcoal)}
+  .nav{display:none;gap:22px;font-size:.92rem;font-weight:500}
+  .nav a:hover{color:var(--terra)}
+  .btn{display:inline-block;background:var(--blue);color:#fff;font-weight:600;padding:12px 22px;border-radius:999px;font-size:.95rem;border:none;cursor:pointer;transition:background .2s}
+  .btn:hover{background:var(--blue-dark)}
+  .btn.small{padding:8px 16px;font-size:.85rem}
+  .btn.ghost{background:transparent;color:var(--charcoal);border:2px solid var(--charcoal)}
+  .btn.ghost:hover{background:var(--sand)}
+  @media(min-width:860px){.nav{display:flex}}
+
+  /* Hero */
+  .hero{background:var(--sand);padding:48px 0 40px}
+  .hero-grid{display:grid;gap:28px;align-items:center}
+  .hero h1{font-size:2.4rem;font-weight:700;margin-bottom:14px}
+  .hero h1 em{color:var(--terra);font-style:normal}
+  .hero p{font-size:1.05rem;color:var(--charcoal-soft);max-width:34rem;margin-bottom:22px}
+  .hero-ctas{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:26px}
+  .hero-stats{display:flex;gap:26px;flex-wrap:wrap}
+  .hero-stats div strong{display:block;font-family:'Fraunces',serif;font-size:1.5rem;color:var(--terra-dark)}
+  .hero-stats div span{font-size:.82rem;color:var(--charcoal-soft);text-transform:uppercase;letter-spacing:.06em}
+  .hero-img{border-radius:18px;overflow:hidden;box-shadow:0 18px 40px rgba(41,36,32,.18)}
+  .hero-img img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+  @media(min-width:860px){.hero-grid{grid-template-columns:1.05fr .95fr}.hero h1{font-size:3.1rem}}
+
+  /* Sections */
+  section{padding:56px 0}
+  .kicker{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:700;color:var(--terra);margin-bottom:8px}
+  section h2{font-size:1.9rem;margin-bottom:10px}
+  .lede{color:var(--charcoal-soft);max-width:40rem;margin-bottom:28px}
+  .alt{background:var(--sand)}
+
+  /* Schedule */
+  .table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+  table{width:100%;border-collapse:collapse;min-width:760px;font-size:.93rem}
+  th{background:var(--charcoal);color:var(--sand);text-align:left;padding:12px 14px;font-size:.78rem;text-transform:uppercase;letter-spacing:.07em}
+  td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:middle}
+  tr:nth-child(even) td{background:var(--cream)}
+  .day{font-weight:700;color:var(--terra-dark)}
+  .spots{font-weight:600;color:var(--terra-dark);white-space:nowrap}
+  .spots.low{color:#b91c1c}
+  .level{display:inline-block;background:var(--sand-deep);border-radius:999px;padding:2px 10px;font-size:.78rem;font-weight:600;white-space:nowrap}
+  .sched-note{margin-top:14px;font-size:.9rem;color:var(--charcoal-soft)}
+
+  /* Cards */
+  .cards{display:grid;gap:22px}
+  @media(min-width:640px){.cards{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:980px){.cards.four{grid-template-columns:repeat(4,1fr)}.cards.three{grid-template-columns:repeat(3,1fr)}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+  .card img{aspect-ratio:4/3;object-fit:cover;width:100%}
+  .card-body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .card h3{font-size:1.2rem}
+  .meta{font-size:.86rem;color:var(--terra-dark);font-weight:600}
+  .card p{font-size:.93rem;color:var(--charcoal-soft);flex:1}
+  .price-row{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+  .price{font-family:'Fraunces',serif;font-size:1.35rem;font-weight:700}
+  .price small{font-size:.8rem;color:var(--charcoal-soft);font-family:'Inter',sans-serif;font-weight:500}
+
+  /* Memberships */
+  .tier{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px;display:flex;flex-direction:column;gap:10px}
+  .tier.featured{border:2px solid var(--terra);box-shadow:0 14px 30px rgba(180,85,45,.15)}
+  .tier h3{font-size:1.25rem}
+  .tier .amount{font-family:'Fraunces',serif;font-size:2rem;font-weight:700}
+  .tier .amount small{font-size:.9rem;color:var(--charcoal-soft);font-family:'Inter',sans-serif}
+  .tier ul{list-style:none;font-size:.93rem;color:var(--charcoal-soft)}
+  .tier li{padding:5px 0 5px 22px;position:relative}
+  .tier li::before{content:"";position:absolute;left:0;top:13px;width:8px;height:8px;border-radius:50%;background:var(--terra)}
+  .badge{align-self:flex-start;background:var(--terra);color:#fff;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+
+  /* Events */
+  .split{display:grid;gap:28px;align-items:center}
+  @media(min-width:860px){.split{grid-template-columns:1fr 1fr}}
+  .split img{border-radius:16px;aspect-ratio:4/3;object-fit:cover;width:100%}
+  .rate-list{list-style:none;margin:16px 0 22px}
+  .rate-list li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+  .rate-list strong{color:var(--terra-dark);white-space:nowrap}
+
+  /* Instructors */
+  .person{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .person img{aspect-ratio:1/1;object-fit:cover;width:100%}
+  .person-body{padding:18px}
+  .person h3{font-size:1.15rem}
+  .person .role{font-size:.84rem;font-weight:600;color:var(--terra-dark);margin-bottom:8px}
+  .person p{font-size:.92rem;color:var(--charcoal-soft)}
+
+  /* Gallery */
+  .gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+  @media(min-width:720px){.gallery{grid-template-columns:repeat(3,1fr)}}
+  .gallery figure{border-radius:12px;overflow:hidden}
+  .gallery img{aspect-ratio:1/1;object-fit:cover;width:100%}
+  .gallery figcaption{font-size:.8rem;color:var(--charcoal-soft);padding:6px 2px 0}
+
+  /* Testimonials */
+  .quote{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+  .quote p{font-family:'Fraunces',serif;font-size:1.08rem;margin-bottom:12px}
+  .quote cite{font-style:normal;font-size:.88rem;font-weight:600;color:var(--terra-dark)}
+
+  /* FAQ */
+  .faq{max-width:760px}
+  details{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;padding:16px 18px}
+  summary{font-weight:600;cursor:pointer;font-size:1rem}
+  details p{margin-top:10px;color:var(--charcoal-soft);font-size:.94rem}
+
+  /* Visit / hours */
+  .visit-grid{display:grid;gap:22px}
+  @media(min-width:860px){.visit-grid{grid-template-columns:1fr 1fr}}
+  .hours{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+  .hours ul{list-style:none}
+  .hours li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+  .hours li:last-child{border-bottom:none}
+
+  /* Footer */
+  footer{background:var(--charcoal);color:var(--sand);padding:44px 0 30px}
+  .foot-grid{display:grid;gap:26px;margin-bottom:28px}
+  @media(min-width:760px){.foot-grid{grid-template-columns:2fr 1fr 1fr}}
+  footer h4{font-family:'Fraunces',serif;color:#fff;margin-bottom:10px;font-size:1.05rem}
+  footer p,footer li{font-size:.92rem;color:#d8cbb2}
+  footer ul{list-style:none}
+  footer li{padding:3px 0}
+  footer a:hover{color:#fff}
+  .foot-bottom{border-top:1px solid #4a4239;padding-top:18px;font-size:.85rem;color:#b8a888;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .foot-bottom a{color:var(--sand);text-decoration:underline}
+</style>
+</head>
+<body>
+
+<div id="snow" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="wordmark" href="#top">Clayform <span>Studio</span></a>
+    <nav class="nav">
+      <a href="#schedule">Schedule</a>
+      <a href="#classes">Classes</a>
+      <a href="#memberships">Memberships</a>
+      <a href="#events">Private Events</a>
+      <a href="#instructors">Instructors</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn small" href="#schedule">Book a class</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">Pottery Studio, Detroit, MI</p>
+        <h1>Get your hands in the clay. <em>Leave with something real.</em></h1>
+        <p>Clayform Studio is a working pottery studio in Detroit with 12 wheels, 4 kilns, and a class schedule built for real life. First time on a wheel or tenth year at the bench, there is a seat with your name on it.</p>
+        <div class="hero-ctas">
+          <a class="btn" href="#schedule">Book a class</a>
+          <a class="btn ghost" href="#memberships">See memberships</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>12</strong><span>Pottery wheels</span></div>
+          <div><strong>4</strong><span>Kilns on site</span></div>
+          <div><strong>10</strong><span>Classes weekly</span></div>
+          <div><strong>2019</strong><span>Studio founded</span></div>
+        </div>
+      </div>
+      <div class="hero-img">
+        <img src="https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?w=800&q=80&auto=format&fit=crop" alt="Hands shaping clay on a pottery wheel at Clayform Studio">
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEKLY SCHEDULE -->
+  <section id="schedule">
+    <div class="wrap">
+      <p class="kicker">This week at the studio</p>
+      <h2>Weekly class schedule</h2>
+      <p class="lede">Every class includes clay, tools, glazes, and both firings. Aprons are provided. Pick your day, grab your seat, and we will have a wheel or a worktable ready for you.</p>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr><th>Day</th><th>Time</th><th>Class</th><th>Instructor</th><th>Level</th><th>Price</th><th>Spots left</th><th></th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="day">Monday</td><td>6:00 PM</td><td>Intro to the Wheel</td><td>Marisol Vega</td><td><span class="level">Beginner</span></td><td>$55</td><td class="spots low">3 left</td><td><a class="btn small" href="#classes">Book</a></td></tr>
+            <tr><td class="day">Tuesday</td><td>10:00 AM</td><td>Morning Hand-Building</td><td>Dana Whitfield</td><td><span class="level">All levels</span></td><td>$48</td><td class="spots">6 left</td><td><a class="btn small" href="#classes">Book</a></td></tr>
+            <tr><td class="day">Tuesday</td><td>6:30 PM</td><td>Wheel Throwing Level 2</td><td>Theo Marchetti</td><td><span class="level">Intermediate</span></td><td>$65</td><td class="spots low">2 left</td><td><a class="btn small" href="#classes">Book</a></td></tr>
+            <tr><td class="day">Wednesday</td><td>12:00 PM</td><td>Lunchtime Clay Club</td><td>Dana Whitfield</td><td><span class="level">Beginner</span></td><td>$35</td><td class="spots">8 left</td><td><a class="btn small" href="#classes">Book</a></td></tr>
+            <tr><td class="day">Wednesday</td><td>6:00 PM</td><td>Glazing Basics</td><td>Theo Marchetti</td><td><span class="level">All levels</span></td><td>$50</td><td class="spots">5 left</td><td><a class="btn small" href="#classes">Book</a></td></tr>
+            <tr><td class="day">Thursday</td><td>6:30 PM</td><td>Date Night on the Wheel</td><td>Marisol Vega</td><td><span class="level">Beginner</span></td><td>$85 / couple</td><td class="spots">4 left</td><td><a class="btn small" href="#classes">Book</a></td></tr>
+            <tr><td class="day">Friday</td><td>5:30 PM</td><td>Kids Clay, Ages 7 to 12</td><td>Dana Whitfield</td><td><span class="level">Beginner</span></td><td>$40</td><td class="spots">7 left</td><td><a class="btn small" href="#classes">Book</a></td></tr>
+            <tr><td class="day">Saturday</td><td>10:00 AM</td><td>Saturday Wheel Intensive</td><td>Marisol Vega</td><td><span class="level">Intermediate</span></td><td>$95</td><td class="spots low">1 left</td><td><a class="btn small" href="#classes">Book</a></td></tr>
+            <tr><td class="day">Saturday</td><td>2:00 PM</td><td>Family Hand-Building</td><td>Dana Whitfield</td><td><span class="level">All levels</span></td><td>$45</td><td class="spots">9 left</td><td><a class="btn small" href="#classes">Book</a></td></tr>
+            <tr><td class="day">Sunday</td><td>11:00 AM</td><td>Slow Sunday Open Studio</td><td>Theo Marchetti</td><td><span class="level">Drop-in</span></td><td>$25</td><td class="spots">12 left</td><td><a class="btn small" href="#classes">Book</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sched-note">Classes run 2 to 3 hours unless noted. Pieces are ready for pickup 3 to 4 weeks after class, once they have been glazed and fired twice. We text you when yours come out of the kiln.</p>
+    </div>
+  </section>
+
+  <!-- FEATURED CLASSES -->
+  <section id="classes" class="alt">
+    <div class="wrap">
+      <p class="kicker">Coming up</p>
+      <h2>Featured classes, December and January</h2>
+      <p class="lede">Seasonal workshops and multi-week courses fill fast. These four are on the calendar now.</p>
+      <div class="cards four">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=800&q=80&auto=format&fit=crop" alt="Handmade ceramic cups from the Winter Mug Workshop">
+          <div class="card-body">
+            <h3>Winter Mug Workshop</h3>
+            <p class="meta">Sat, Dec 12, 2026, 10 AM to 1 PM</p>
+            <p>Throw and trim two mugs, pick your winter glaze, and add a handle that actually fits your hand. Hot cider included. Finished mugs ready before the holidays.</p>
+            <div class="price-row"><span class="price">$78</span><a class="btn small" href="#schedule">Book</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1590422749897-47036da0b0ff?w=800&q=80&auto=format&fit=crop" alt="Stacked ceramic cups made by Clayform students">
+          <div class="card-body">
+            <h3>Holiday Ornament Hand-Building</h3>
+            <p class="meta">Sun, Dec 13, 2026, 12 PM to 3 PM</p>
+            <p>Roll, cut, and stamp a set of six clay ornaments. Bring the kids or come solo. We glaze and fire everything, ready for pickup Dec 20.</p>
+            <div class="price-row"><span class="price">$62</span><a class="btn small" href="#schedule">Book</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=800&q=80&auto=format&fit=crop" alt="Stacked handmade plates and bowls in earthy glazes">
+          <div class="card-body">
+            <h3>Four Week Beginner Wheel Course</h3>
+            <p class="meta">Starts Tue, Jan 5, 2027, Tuesdays 6 to 8:30 PM</p>
+            <p>Four Tuesday evenings from centering to glazing. You will finish with 6 to 8 glazed pieces and the confidence to book open studio on your own.</p>
+            <div class="price-row"><span class="price">$240</span><a class="btn small" href="#schedule">Book</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=800&q=80&auto=format&fit=crop" alt="White ceramic bottles with crackle glaze finishes">
+          <div class="card-body">
+            <h3>Glaze and Fire: Raku Night</h3>
+            <p class="meta">Fri, Jan 15, 2027, 6 PM to 9 PM</p>
+            <p>Glaze two pre-made vessels and watch them come out of the raku kiln glowing. Crackle, copper, and smoke finishes, no two pieces alike.</p>
+            <div class="price-row"><span class="price">$110</span><a class="btn small" href="#schedule">Book</a></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- MEMBERSHIPS -->
+  <section id="memberships">
+    <div class="wrap">
+      <p class="kicker">Make it a habit</p>
+      <h2>Memberships</h2>
+      <p class="lede">Members get open studio hours, shelf space, and discounts on every class. No long-term contract. Pause or cancel with 30 days notice.</p>
+      <div class="cards three">
+        <div class="tier">
+          <h3>Studio Starter</h3>
+          <p class="amount">$95 <small>/ month</small></p>
+          <ul>
+            <li>8 open studio hours per month</li>
+            <li>10% off all classes and workshops</li>
+            <li>1 shelf space for works in progress</li>
+            <li>Firings at the member rate</li>
+            <li>Basic tool kit to borrow on site</li>
+          </ul>
+          <a class="btn small" href="#faq">Join Starter</a>
+        </div>
+        <div class="tier featured">
+          <span class="badge">Most popular</span>
+          <h3>Studio Regular</h3>
+          <p class="amount">$165 <small>/ month</small></p>
+          <ul>
+            <li>20 open studio hours per month</li>
+            <li>15% off all classes and workshops</li>
+            <li>2 shelf spaces for works in progress</li>
+            <li>5 lb of clay included every month</li>
+            <li>Guest pass for a friend, quarterly</li>
+          </ul>
+          <a class="btn small" href="#faq">Join Regular</a>
+        </div>
+        <div class="tier">
+          <h3>Studio Resident</h3>
+          <p class="amount">$260 <small>/ month</small></p>
+          <ul>
+            <li>Unlimited open studio hours</li>
+            <li>20% off all classes and workshops</li>
+            <li>Dedicated shelf and personal locker</li>
+            <li>10 lb of clay included every month</li>
+            <li>Priority kiln loading and sales shelf space</li>
+          </ul>
+          <a class="btn small" href="#faq">Join Resident</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIVATE EVENTS -->
+  <section id="events" class="alt">
+    <div class="wrap">
+      <div class="split">
+        <div>
+          <p class="kicker">Private events</p>
+          <h2>Book the studio for your crew</h2>
+          <p>Birthdays, team nights, bachelorettes, and family reunions. Two hours, your own instructor, and everyone leaves with a piece in the kiln queue. Adults 21 and up may bring wine or beer.</p>
+          <ul class="rate-list">
+            <li><span>6 to 12 guests</span><strong>$45 per person</strong></li>
+            <li><span>13 to 20 guests</span><strong>$40 per person</strong></li>
+            <li><span>21 to 30 guests</span><strong>$35 per person</strong></li>
+          </ul>
+          <p style="font-size:.93rem;color:var(--charcoal-soft);margin-bottom:20px">Every booking includes clay, tools, aprons, one finished piece per guest, and both firings. A 25% deposit holds your date. Full payment is due 7 days before your event.</p>
+          <a class="btn" href="#faq">Request a date</a>
+        </div>
+        <img src="https://images.unsplash.com/photo-1610701596061-2ecf227e85b2?w=800&q=80&auto=format&fit=crop" alt="Handmade ceramic tableware set on a wooden table">
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTRUCTORS -->
+  <section id="instructors">
+    <div class="wrap">
+      <p class="kicker">Learn from makers</p>
+      <h2>Your instructors</h2>
+      <p class="lede">Three working potters, three different ways into the clay. Every Clayform instructor still makes and sells their own work.</p>
+      <div class="cards three">
+        <article class="person">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=800&q=80&auto=format&fit=crop" alt="Portrait of Marisol Vega, founder of Clayform Studio">
+          <div class="person-body">
+            <h3>Marisol Vega</h3>
+            <p class="role">Founder, Wheel Throwing</p>
+            <p>Marisol opened Clayform in 2019 after a decade throwing production dinnerware. She teaches Intro to the Wheel and the Saturday Intensive, and she still swears the first centered ball of clay is the whole game.</p>
+          </div>
+        </article>
+        <article class="person">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=800&q=80&auto=format&fit=crop" alt="Portrait of Dana Whitfield, hand-building instructor">
+          <div class="person-body">
+            <h3>Dana Whitfield</h3>
+            <p class="role">Hand-Building and Kids Clay</p>
+            <p>Dana builds slab and coil vessels inspired by Detroit architecture. She leads Morning Hand-Building, Family Hand-Building, and Kids Clay, and keeps a wall of student work by the door.</p>
+          </div>
+        </article>
+        <article class="person">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=800&q=80&auto=format&fit=crop" alt="Portrait of Theo Marchetti, glazing and kiln instructor">
+          <div class="person-body">
+            <h3>Theo Marchetti</h3>
+            <p class="role">Glazing and Kiln Lead</p>
+            <p>Theo mixes all 14 of our studio glazes and runs the kiln schedule. His Glazing Basics class covers dip, pour, and layer techniques, and his raku nights sell out every season.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery" class="alt">
+    <div class="wrap">
+      <p class="kicker">From the shelves</p>
+      <h2>Recent work from the studio</h2>
+      <p class="lede">Student pieces, instructor work, and the everyday beautiful mess of a working clay studio.</p>
+      <div class="gallery">
+        <figure><img src="https://images.unsplash.com/photo-1525974160448-038dacadcc71?w=800&q=80&auto=format&fit=crop" alt="White ceramic bottle and cups"><figcaption>Matte white set, wheel thrown</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=800&q=80&auto=format&fit=crop" alt="Stacked handmade plates and bowls"><figcaption>Dinnerware stack, sand glaze</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=800&q=80&auto=format&fit=crop" alt="Handmade ceramic cups"><figcaption>Mug workshop results</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1590422749897-47036da0b0ff?w=800&q=80&auto=format&fit=crop" alt="Stacked ceramic cups in soft glazes"><figcaption>Espresso cups, beginner course</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=800&q=80&auto=format&fit=crop" alt="White ceramic bottles with crackle finish"><figcaption>Raku night bottles</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1610701596061-2ecf227e85b2?w=800&q=80&auto=format&fit=crop" alt="Ceramic tableware on a wooden table"><figcaption>Table set, resident member work</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1459908676235-d5f02a50184b?w=800&q=80&auto=format&fit=crop" alt="Artist workbench with tools and jars"><figcaption>The glazing bench</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1584589167171-541ce45f1eea?w=800&q=80&auto=format&fit=crop" alt="Plant in a handmade ceramic vase"><figcaption>Studio shelf, planters by Dana</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <div class="wrap">
+      <p class="kicker">Word around Detroit</p>
+      <h2>What students say</h2>
+      <div class="cards three">
+        <blockquote class="quote">
+          <p>"I had never touched clay. Six weeks later I drink coffee out of a mug I made. Marisol breaks every step down until it clicks."</p>
+          <cite>Priya S., Midtown</cite>
+        </blockquote>
+        <blockquote class="quote">
+          <p>"Booked Date Night on the Wheel for our anniversary. Messy, hilarious, and our bowls actually survived the kiln. Already rebooked."</p>
+          <cite>Marcus T., Corktown</cite>
+        </blockquote>
+        <blockquote class="quote">
+          <p>"The Regular membership paid for itself by month two. Shelf space, clay included, and the kiln crew treats your work like their own."</p>
+          <cite>Elena R., Hamtramck</cite>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ + VISIT -->
+  <section id="faq" class="alt">
+    <div class="wrap">
+      <p class="kicker">Before you book</p>
+      <h2>Questions, answered</h2>
+      <div class="visit-grid">
+        <div class="faq">
+          <details>
+            <summary>I have never done pottery. Where do I start?</summary>
+            <p>Start with Intro to the Wheel on Mondays or Morning Hand-Building on Tuesdays. Both assume zero experience. You will make 1 to 2 pieces in your first session, and your instructor handles the technical parts while you learn.</p>
+          </details>
+          <details>
+            <summary>What should I wear or bring?</summary>
+            <p>Wear clothes that can get clay on them and tie back long hair. Short nails help on the wheel. We provide aprons, tools, clay, and towels. Just bring yourself and a water bottle.</p>
+          </details>
+          <details>
+            <summary>When do I get my finished pieces?</summary>
+            <p>Pieces dry for about a week, then go through a bisque firing, glazing, and a final glaze firing. Plan on 3 to 4 weeks from class day. We text you when your pieces are on the pickup shelf, and we hold them for 60 days.</p>
+          </details>
+          <details>
+            <summary>Can I reschedule or bring a friend?</summary>
+            <p>Yes. Reschedule free of charge up to 48 hours before class. Friends are welcome to book their own seat in the same session, and members get a guest pass each quarter depending on tier.</p>
+          </details>
+        </div>
+        <div class="hours">
+          <h3 style="margin-bottom:12px">Studio hours</h3>
+          <ul>
+            <li><span>Monday to Thursday</span><strong>10 AM to 9 PM</strong></li>
+            <li><span>Friday</span><strong>10 AM to 8 PM</strong></li>
+            <li><span>Saturday</span><strong>9 AM to 6 PM</strong></li>
+            <li><span>Sunday</span><strong>10 AM to 5 PM</strong></li>
+          </ul>
+          <p style="margin-top:14px;font-size:.93rem;color:var(--charcoal-soft)">Clayform Studio, Detroit, MI. Open studio hours follow the same schedule for members. Holiday hours posted at the front desk each December.</p>
+          <p style="margin-top:16px"><a class="btn" href="#schedule">Book a class</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>Clayform Studio</h4>
+        <p>A working pottery studio in Detroit, MI. Wheel and hand-building classes, memberships, private events, and open studio time since 2019.</p>
+      </div>
+      <div>
+        <h4>Visit</h4>
+        <ul>
+          <li>Detroit, MI</li>
+          <li>Mon to Thu: 10 AM to 9 PM</li>
+          <li>Fri: 10 AM to 8 PM</li>
+          <li>Sat: 9 AM to 6 PM</li>
+          <li>Sun: 10 AM to 5 PM</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#schedule">Weekly schedule</a></li>
+          <li><a href="#classes">Featured classes</a></li>
+          <li><a href="#memberships">Memberships</a></li>
+          <li><a href="#events">Private events</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>Clayform Studio, Detroit, MI. All rights reserved.</span>
+      <span>Built by <a href="https://lexissapphirestudio.com/">Lexis Sapphire Studio</a></span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Falling snowflakes, in front of all content
+  (function(){
+    var snow = document.getElementById('snow');
+    var count = window.innerWidth < 640 ? 28 : 48;
+    for (var i = 0; i < count; i++){
+      var f = document.createElement('span');
+      f.className = 'flake';
+      f.textContent = '❄';
+      var size = 8 + Math.random() * 12;
+      f.style.fontSize = size + 'px';
+      f.style.left = (Math.random() * 100) + 'vw';
+      f.style.opacity = (0.45 + Math.random() * 0.5).toFixed(2);
+      f.style.animationDuration = (9 + Math.random() * 12) + 's';
+      f.style.animationDelay = (-Math.random() * 14) + 's';
+      snow.appendChild(f);
+    }
+  })();
+</script>
+
+</body>
+</html>
