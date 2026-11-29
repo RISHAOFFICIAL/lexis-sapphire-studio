@@ -170,6 +170,10 @@
     display: inline-flex; align-items: center; gap: 8px;
   }
   .doc-chip::before { content: "\2713"; color: var(--violet); font-weight: 800; font-size: 13px; }
+  .doc-groups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 960px; margin: 0 auto; }
+  .doc-group { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+  .doc-group h3 { font-size: 19px; margin-bottom: 14px; }
+  .doc-group .doc-chips { justify-content: flex-start; }
   .doc-note { text-align: center; margin-top: 24px; color: var(--ink-soft); font-size: 15.5px; }
   .doc-note a { color: var(--blue); font-weight: 700; text-decoration: none; }
   .doc-note a:hover { text-decoration: underline; }
@@ -277,7 +281,7 @@
     .call-bar .cb-call { background: var(--blue); color: #fff; }
     .call-bar .cb-book { background: var(--gold); color: #1e1b3a; }
     body { padding-bottom: 76px; }
-    .services, .steps, .area-grid { grid-template-columns: 1fr; }
+    .services, .steps, .area-grid, .doc-groups { grid-template-columns: 1fr; }
     .gallery { grid-template-columns: repeat(2, 1fr); }
     .hero { padding: 52px 0 44px; }
     .brand-sub { display: none; }
@@ -388,17 +392,32 @@
       <h2>Documents we handle</h2>
       <p>From a single signature to a full closing package, if it needs a notary, we can help.</p>
     </div>
-    <div class="doc-chips">
-      <span class="doc-chip">Real estate closings</span>
-      <span class="doc-chip">Power of attorney</span>
-      <span class="doc-chip">Affidavits</span>
-      <span class="doc-chip">Wills</span>
-      <span class="doc-chip">Loan documents</span>
-      <span class="doc-chip">Titles</span>
-      <span class="doc-chip">Consent forms</span>
-      <span class="doc-chip">Deeds</span>
-      <span class="doc-chip">Contracts</span>
-      <span class="doc-chip">Acknowledgments and jurats</span>
+    <div class="doc-groups">
+      <div class="doc-group">
+        <h3>Home and Real Estate</h3>
+        <div class="doc-chips">
+          <span class="doc-chip">Real estate closings</span>
+          <span class="doc-chip">Loan documents</span>
+          <span class="doc-chip">Deeds</span>
+          <span class="doc-chip">Titles</span>
+        </div>
+      </div>
+      <div class="doc-group">
+        <h3>Family and Estate</h3>
+        <div class="doc-chips">
+          <span class="doc-chip">Power of attorney</span>
+          <span class="doc-chip">Wills</span>
+          <span class="doc-chip">Affidavits</span>
+          <span class="doc-chip">Consent forms</span>
+        </div>
+      </div>
+      <div class="doc-group">
+        <h3>Business and Everyday</h3>
+        <div class="doc-chips">
+          <span class="doc-chip">Contracts</span>
+          <span class="doc-chip">Acknowledgments and jurats</span>
+        </div>
+      </div>
     </div>
     <p class="doc-note">Do not see your document listed? <a href="tel:+13132830669">Call (313) 283-0669</a> and ask. Chances are we can notarize it.</p>
   </div>
@@ -430,6 +449,33 @@
         <p>Bring your ID and your unsigned documents. We handle the rest, carefully and correctly.</p>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="section" id="online-notary">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Online notarization, step by step</h2>
+      <p>Meet by secure video from anywhere. Here is what to have ready and how your identity is verified.</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-circle">1</div>
+        <h3>Have Ready</h3>
+        <p>Your document as a file, or the paper copy to show on camera. Leave the signature lines blank. You sign during the session, in front of the notary.</p>
+      </div>
+      <div class="step">
+        <div class="step-circle">2</div>
+        <h3>Verify Your ID</h3>
+        <p>Show your government photo ID on camera and answer identity questions. The notary confirms it is really you before anything is signed.</p>
+      </div>
+      <div class="step">
+        <div class="step-circle">3</div>
+        <h3>Sign on Video</h3>
+        <p>Sign while the notary watches on the live video call. The notary completes the certificate and seal, and your finished document is ready to download or send.</p>
+      </div>
+    </div>
+    <p class="doc-note">You will need a phone, tablet, or computer with a camera and microphone, and a valid government photo ID that is not expired.</p>
   </div>
 </section>
 
@@ -531,9 +577,28 @@
         <p class="faq-answer">Online notarization lets you meet with the notary by secure video instead of in person. You show your ID on camera, sign electronically, and the notary completes the notarization online. It is a convenient option when meeting in person is difficult.</p>
       </details>
       <details class="faq-item">
+        <summary>Should I book mobile or online?</summary>
+        <p class="faq-answer">Book mobile when you need paper originals signed in person, when a signer cannot use video, or when the appointment is at a home, hospital, or care facility. Book online when every signer can meet by video and the recipient accepts an electronically notarized document. Not sure which fits? Call and we will help you pick.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Can you notarize for someone in a hospital or care facility?</summary>
+        <p class="faq-answer">Yes. Mobile appointments include hospitals and care facilities across the Detroit area. The signer needs valid photo ID and must be alert and able to communicate. Check the facility visiting rules first, then call to set a time.</p>
+      </details>
+      <details class="faq-item">
         <summary>How much does it cost?</summary>
         <p class="faq-answer">Pricing depends on the type of document, the number of signatures, and travel distance for mobile appointments. Call <a href="tel:+13132830669">(313) 283-0669</a> for a quote for your specific signing.</p>
       </details>
+    </div>
+  </div>
+</section>
+
+<section class="section section-cream" id="for-business">
+  <div class="wrap about">
+    <h2>For title companies, lenders, and law firms</h2>
+    <p>Need a loan signing agent in Metro Detroit? Notary Unlimited handles purchase, refinance, and HELOC packages page by page, in person or online. Call or email with the signing details and we will confirm availability and pricing before the appointment.</p>
+    <div class="hero-ctas" style="margin-top: 26px;">
+      <a class="btn btn-primary" href="tel:+13132830669">Call (313) 283-0669</a>
+      <a class="btn btn-secondary" href="mailto:notaryunlimitedmi@gmail.com?subject=Loan%20Signing%20Request">Email a Signing Request</a>
     </div>
   </div>
 </section>
