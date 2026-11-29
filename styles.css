@@ -532,13 +532,11 @@ h1, h2, h3, .founder-name {
 
 /* ---------- Work cards ---------- */
 .work-grid {
-  display: flex; gap: 16px; overflow-x: auto;
-  scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch;
-  padding: 4px 2px 12px; scrollbar-width: none;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;
+  padding: 4px 2px 12px;
 }
-.work-grid::-webkit-scrollbar { display: none; }
 .work-card {
-  flex: 0 0 calc(33.333% - 11px); scroll-snap-align: start;
+  display: flex; flex-direction: column; height: 100%;
   background: var(--card); border-radius: 18px; overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.08);
   box-shadow: 0 4px 20px rgba(0,0,0,0.4);
@@ -563,10 +561,7 @@ h1, h2, h3, .founder-name {
   display: block;
 }
 /* ---------- Selected Work carousel ---------- */
-.work-carousel-nav {
-  display: flex; align-items: center; justify-content: center;
-  gap: 16px; margin: 4px auto 20px;
-}
+.work-carousel-nav { display: none; }
 .work-nav-btn {
   width: 40px; height: 40px; border-radius: 50%;
   border: 1px solid var(--border); background: var(--surface);
@@ -584,10 +579,10 @@ h1, h2, h3, .founder-name {
 }
 .work-dot.active { background: var(--gold); transform: scale(1.25); }
 @media (max-width: 860px) {
-  .work-card { flex-basis: calc(50% - 8px); }
+  .work-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 600px) {
-  .work-card { flex-basis: 85%; }
+  .work-grid { grid-template-columns: 1fr; }
 }
 
 /* LIGHTBOX — tap a work image to see it full size */
@@ -711,7 +706,8 @@ h1, h2, h3, .founder-name {
   font-size: 15px; color: var(--muted); margin: 0;
 }
 .credential-badge {
-  display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  display: inline-flex; align-items: center; gap: 8px; flex-wrap: nowrap;
+  max-width: 100%; text-align: left;
   margin: 10px 0 0;
   background: rgba(201, 162, 39, 0.14);
   border: 1px solid rgba(201, 162, 39, 0.6);
@@ -719,9 +715,12 @@ h1, h2, h3, .founder-name {
   padding: 7px 14px;
   font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.4;
 }
-.credential-star { color: var(--gold-light); }
+.credential-star { color: var(--gold-light); flex: 0 0 auto; }
 @media (max-width: 600px) {
   .founder { flex-direction: column; text-align: center; gap: 16px; }
+  .proof-strip { padding: 16px 14px 2px; }
+  .proof-strip-inner { gap: 8px; }
+  .credential-badge { font-size: 12.5px; padding: 6px 12px; justify-content: center; }
 }
 .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
 .fact {
