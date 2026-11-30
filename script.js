@@ -603,8 +603,16 @@ document.addEventListener("DOMContentLoaded", function () {
       chips: ["How much does a website cost?", "Get a free website audit", "I want to start a project"]
     },
     {
+      id: "refresh",
+      phrases: ["refresh", "redesign", "redesign my website", "redesign my site", "update my website", "update my site", "rebuild my website", "rebuild my site", "existing website", "already have a website", "already have a site", "migrate my website", "wordpress redesign", "website refresh"],
+      answer: function () {
+        return "Our Website Refresh starts at $2,500 and is ready in 3 to 6 weeks. We redesign your current site on WordPress or a modern platform, move your content over, and connect your tools like contact forms, online payments, event calendars, and donations. It is accessible, mobile first, easy for your team to run, and training is included. Payment plans are available. Tell us about your current site on the " + intakeLink() + ".";
+      },
+      chips: ["Get a free website audit", "What is the care plan?", "I want to start a project"]
+    },
+    {
       id: "website_cost",
-      phrases: ["website cost", "website price", "cost of a website", "price of a website", "how much is a website", "how much for a website", "website", "web site", "redesign", "new website", "build a website", "build my website"],
+      phrases: ["website cost", "website price", "cost of a website", "price of a website", "how much is a website", "how much for a website", "website", "web site", "new website", "build a website", "build my website"],
       answer: function () {
         var sale = saleActive() ? " Right now our Black Friday price is $1,200 with a $150 deposit, locked in until tonight at midnight ET." : "";
         return "Websites start at $1,500 and are ready in 2 to 4 weeks, built mobile first with booking, ordering, and contact built in." + sale + " Payment plans are available. Want to start one? Tell us about your project on the " + intakeLink() + ".";
@@ -641,7 +649,7 @@ document.addEventListener("DOMContentLoaded", function () {
       id: "timeline",
       phrases: ["how long", "timeline", "how fast", "turnaround", "take to build", "delivery time", "when will it be ready", "how soon", "weeks", "deadline"],
       answer: function () {
-        return "Websites are ready in 2 to 4 weeks, iOS apps in 5 to 8 weeks, and PopOut Videos are delivered in 48 hours.";
+        return "Websites are ready in 2 to 4 weeks, website refreshes in 3 to 6 weeks, iOS apps in 5 to 8 weeks, and PopOut Videos are delivered in 48 hours.";
       },
       chips: ["How much does a website cost?", "How much does an app cost?", "I want to start a project"]
     },
@@ -649,7 +657,7 @@ document.addEventListener("DOMContentLoaded", function () {
       id: "services",
       phrases: ["what services do you offer", "what do you offer", "what do you do", "services", "offerings", "help with", "what can you build", "what can you do"],
       answer: function () {
-        return "We build custom websites (from $1,500, ready in 2 to 4 weeks), iOS apps (from $3,000, ready in 5 to 8 weeks), PopOut Videos ($75), and social media management (from $300 per month), plus a Website Care Plan at $129 per month. Payment plans are available on everything. What are you looking for?";
+        return "We build custom websites (from $1,500, ready in 2 to 4 weeks), website refreshes for existing sites (from $2,500, ready in 3 to 6 weeks), iOS apps (from $3,000, ready in 5 to 8 weeks), PopOut Videos ($75), and social media management (from $300 per month), plus a Website Care Plan at $129 per month. Payment plans are available on everything. What are you looking for?";
       },
       chips: ["How much does a website cost?", "How much does an app cost?", "Get a free website audit", "I want to start a project"]
     },
