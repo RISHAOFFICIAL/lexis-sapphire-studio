@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lexis Sapphire Studio | Detroit Web Design and iOS Apps</title>
+<meta name="description" content="Lexis Sapphire Studio builds custom websites from $1,500 and iOS apps from $3,000 for Detroit small businesses. Payment plans available. Motor City Match Round 26 awardee. Free website audit.">
+<meta name="author" content="Risha Alexis, Lexis Sapphire Studio">
+<link rel="canonical" href="https://lexissapphirestudio.com/landing/">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#faf5ea;
+  --paper-2:#f3ead8;
+  --ink:#16130d;
+  --ink-soft:#3d372c;
+  --muted:#6f675a;
+  --blue:#2563eb;
+  --blue-dark:#1d4ed8;
+  --gold:#b98a1c;
+  --rule:#16130d;
+  --red:#b3261e;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+::selection{background:var(--blue);color:#fff}
+
+/* Snowfall layer: always in front of everything */
+#snowfall{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden}
+.flake{position:absolute;top:-4vh;color:#fff;text-shadow:0 0 6px rgba(37,99,235,.35);animation-name:fall;animation-timing-function:linear;animation-iteration-count:infinite;will-change:transform}
+@keyframes fall{to{transform:translate3d(var(--drift,0px),108vh,0) rotate(320deg)}}
+@media (prefers-reduced-motion:reduce){.flake{display:none}}
+
+/* ---------- Masthead ---------- */
+.masthead{border-bottom:3px double var(--rule);padding:14px 18px 10px;position:relative}
+.masthead-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
+.masthead-top .badge{display:flex;align-items:center;gap:8px}
+.masthead-top .badge img{width:26px;height:26px;border-radius:50%}
+.masthead h1{
+  font-family:"Anton",sans-serif;
+  font-size:clamp(38px,10.5vw,120px);
+  line-height:.92;
+  text-align:center;
+  letter-spacing:.01em;
+  text-transform:uppercase;
+  margin:8px 0 4px;
+}
+.masthead h1 .amp{color:var(--blue)}
+.masthead-sub{
+  display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  border-top:1px solid var(--rule);padding-top:8px;margin-top:6px;
+  font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--ink-soft);
+}
+.masthead-sub .gold{color:var(--gold)}
+
+/* ---------- Hero ---------- */
+.hero{padding:34px 18px 10px;max-width:1280px;margin:0 auto}
+.hero-kicker{font-family:"Fraunces",serif;font-style:italic;font-size:clamp(17px,3.4vw,24px);color:var(--blue-dark);margin-bottom:10px}
+.hero h2{
+  font-family:"Anton",sans-serif;text-transform:uppercase;
+  font-size:clamp(52px,13vw,168px);line-height:.9;letter-spacing:.005em;
+}
+.hero h2 .outline{color:transparent;-webkit-text-stroke:2.5px var(--ink)}
+.hero h2 .blue{color:var(--blue)}
+.hero-grid{display:grid;grid-template-columns:1fr;gap:22px;margin-top:26px}
+.hero-lede{font-size:clamp(17px,3.6vw,21px);line-height:1.5;color:var(--ink-soft);max-width:56ch}
+.hero-lede strong{color:var(--ink)}
+.price-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip{border:2px solid var(--ink);padding:8px 14px;font-weight:700;font-size:14px;background:#fff;box-shadow:4px 4px 0 var(--ink)}
+.chip.blue{background:var(--blue);color:#fff;border-color:var(--blue);box-shadow:4px 4px 0 var(--ink)}
+.chip.gold{background:#f7e7bd}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:26px}
+.btn{
+  display:inline-block;background:var(--blue);color:#fff;text-decoration:none;
+  font-weight:800;font-size:16px;letter-spacing:.02em;
+  padding:15px 26px;border:2px solid var(--blue);
+  box-shadow:6px 6px 0 var(--ink);
+  transition:transform .12s ease,box-shadow .12s ease;
+}
+.btn:hover{background:var(--blue-dark);transform:translate(-2px,-2px);box-shadow:8px 8px 0 var(--ink)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--ink);box-shadow:6px 6px 0 rgba(22,19,13,.18)}
+.btn-ghost:hover{background:var(--ink);color:var(--paper)}
+.hero-note{font-size:13px;color:var(--muted);margin-top:14px;max-width:52ch}
+.hero-figure{position:relative}
+.hero-figure img{border:2px solid var(--ink);box-shadow:10px 10px 0 var(--gold);width:100%;height:100%;object-fit:cover}
+.hero-figure figcaption{font-size:12px;color:var(--muted);margin-top:14px;font-style:italic;font-family:"Fraunces",serif}
+.stamp{
+  position:absolute;top:-16px;right:10px;transform:rotate(6deg);
+  background:var(--red);color:#fff;font-family:"Anton",sans-serif;
+  padding:8px 12px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;
+  border:2px dashed #fff;outline:2px solid var(--red);
+}
+
+/* ---------- Ticker ---------- */
+.ticker{background:var(--ink);color:var(--paper);overflow:hidden;margin:36px 0 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.ticker-track{display:flex;gap:0;white-space:nowrap;animation:tick 26s linear infinite;padding:10px 0;font-family:"Anton",sans-serif;text-transform:uppercase;font-size:18px;letter-spacing:.08em}
+.ticker-track span{padding:0 18px}
+.ticker-track .dot{color:var(--gold)}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ---------- Sections ---------- */
+.section{max-width:1280px;margin:0 auto;padding:56px 18px 8px}
+.section-head{display:flex;align-items:baseline;gap:14px;border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:28px;flex-wrap:wrap}
+.section-num{font-family:"Anton",sans-serif;font-size:clamp(30px,6vw,52px);color:var(--blue);line-height:1}
+.section-head h3{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(30px,6.5vw,54px);line-height:1;letter-spacing:.01em}
+.section-head .side{margin-left:auto;font-family:"Fraunces",serif;font-style:italic;color:var(--muted);font-size:15px}
+
+/* Work grid: offset editorial */
+.work-grid{display:grid;grid-template-columns:1fr;gap:30px}
+.work-card{background:#fff;border:2px solid var(--ink);box-shadow:8px 8px 0 rgba(22,19,13,.9);display:flex;flex-direction:column}
+.work-card figure{border-bottom:2px solid var(--ink);overflow:hidden}
+.work-card figure img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .4s ease}
+.work-card:hover figure img{transform:scale(1.04)}
+.work-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.work-tag{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:var(--blue-dark)}
+.work-body h4{font-family:"Anton",sans-serif;font-size:26px;text-transform:uppercase;line-height:1.05}
+.work-body p{color:var(--ink-soft);font-size:15px}
+.work-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+.work-meta span{font-size:11px;font-weight:700;border:1px solid var(--ink);padding:3px 8px;background:var(--paper-2)}
+.work-link{margin-top:auto;padding-top:12px;font-weight:800;color:var(--blue);text-decoration:none;font-size:15px}
+.work-link:hover{text-decoration:underline}
+.work-link::after{content:" \2192"}
+
+/* Price ledger */
+.ledger{border:2px solid var(--ink);background:#fff;box-shadow:10px 10px 0 var(--ink)}
+.ledger-row{display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:20px 18px;border-bottom:1px solid #d9d0ba;align-items:start}
+.ledger-row:last-child{border-bottom:none}
+.ledger-row h4{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:22px;line-height:1.1}
+.ledger-row p{grid-column:1;color:var(--ink-soft);font-size:14.5px;max-width:62ch}
+.ledger-price{font-family:"Anton",sans-serif;font-size:clamp(24px,5vw,36px);color:var(--blue-dark);text-align:right;line-height:1;white-space:nowrap}
+.ledger-price small{display:block;font-family:"Archivo",sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+.ledger-row.feature{background:#eef3ff}
+.pay-note{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.pay-note span{border:2px solid var(--ink);background:#fff;padding:8px 12px;font-size:13px;font-weight:700}
+
+/* Proof block */
+.proof{display:grid;grid-template-columns:1fr;gap:0;border:2px solid var(--ink);background:var(--ink);color:var(--paper)}
+.proof-cell{padding:26px 22px;border-bottom:1px solid #3a352a}
+.proof-cell:last-child{border-bottom:none}
+.proof-cell .big{font-family:"Anton",sans-serif;font-size:clamp(28px,6vw,44px);text-transform:uppercase;line-height:1.02;color:#fff}
+.proof-cell .big em{font-family:"Fraunces",serif;font-style:italic;text-transform:none;color:var(--gold);font-size:.82em}
+.proof-cell p{color:#cfc8b8;font-size:15px;margin-top:10px;max-width:52ch}
+
+/* Process */
+.steps{display:grid;grid-template-columns:1fr;gap:0;border-top:2px solid var(--ink)}
+.step{display:grid;grid-template-columns:64px 1fr;gap:16px;padding:22px 4px;border-bottom:2px solid var(--ink);align-items:start}
+.step-num{font-family:"Anton",sans-serif;font-size:52px;line-height:.9;color:transparent;-webkit-text-stroke:2px var(--blue)}
+.step h4{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:22px;margin-bottom:6px}
+.step p{color:var(--ink-soft);font-size:15px;max-width:60ch}
+.step .when{display:inline-block;margin-top:8px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:var(--paper-2);border:1px solid var(--ink);padding:3px 8px}
+
+/* About */
+.about{display:grid;grid-template-columns:1fr;gap:24px}
+.about-photo img{border:2px solid var(--ink);box-shadow:10px 10px 0 var(--blue);width:100%;aspect-ratio:4/5;object-fit:cover}
+.about-copy p{font-size:16.5px;color:var(--ink-soft);margin-bottom:14px;max-width:58ch}
+.about-copy p strong{color:var(--ink)}
+.about-copy .sig{font-family:"Fraunces",serif;font-style:italic;font-size:22px;color:var(--ink)}
+
+/* FAQ */
+.faq{border:2px solid var(--ink);background:#fff}
+.faq details{border-bottom:1px solid #d9d0ba}
+.faq details:last-child{border-bottom:none}
+.faq summary{cursor:pointer;padding:18px;font-weight:800;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:"Anton",sans-serif;font-size:24px;color:var(--blue);line-height:1}
+.faq details[open] summary::after{content:"\2212"}
+.faq .answer{padding:0 18px 18px;color:var(--ink-soft);font-size:15px;max-width:66ch}
+
+/* Final CTA + footer */
+.final{margin-top:64px;background:var(--blue);color:#fff;border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);padding:52px 18px 44px;text-align:left}
+.final-inner{max-width:1280px;margin:0 auto}
+.final h3{font-family:"Anton",sans-serif;text-transform:uppercase;font-size:clamp(40px,9vw,96px);line-height:.92}
+.final h3 .gold{color:#ffd95e}
+.final p{font-size:17px;max-width:56ch;margin-top:16px;color:#e3ecff}
+.final .btn{background:#fff;color:var(--blue-dark);border-color:#fff;box-shadow:6px 6px 0 var(--ink)}
+.final .btn:hover{background:var(--paper)}
+.contact-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:28px}
+.contact-grid a{display:block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.45);padding:14px 16px;text-decoration:none;font-weight:700}
+.contact-grid a small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#bcd2ff;margin-bottom:4px}
+.contact-grid a:hover{background:rgba(255,255,255,.2)}
+footer{padding:26px 18px 90px;text-align:center;color:var(--muted);font-size:13px}
+footer .built{font-family:"Fraunces",serif;font-style:italic;font-size:16px;color:var(--ink-soft);margin-bottom:6px}
+
+/* Sticky mobile call bar */
+.callbar{position:fixed;left:0;right:0;bottom:0;z-index:900;display:flex;border-top:2px solid var(--ink)}
+.callbar a{flex:1;text-align:center;padding:15px 8px;font-weight:800;text-decoration:none;font-size:15px}
+.callbar .call{background:#fff;color:var(--ink)}
+.callbar .audit{background:var(--blue);color:#fff}
+
+/* Desktop layout */
+@media (min-width:760px){
+  .hero-grid{grid-template-columns:1.25fr .75fr;align-items:start}
+  .work-grid{grid-template-columns:repeat(6,1fr)}
+  .work-card:nth-child(1){grid-column:span 4}
+  .work-card:nth-child(2){grid-column:span 2;margin-top:56px}
+  .work-card:nth-child(3){grid-column:span 2}
+  .work-card:nth-child(4){grid-column:span 2;margin-top:40px}
+  .work-card:nth-child(5){grid-column:span 2}
+  .proof{grid-template-columns:1fr 1fr}
+  .proof-cell:nth-child(odd){border-right:1px solid #3a352a}
+  .proof-cell:nth-child(3),.proof-cell:nth-child(4){border-bottom:none}
+  .steps{grid-template-columns:1fr 1fr}
+  .step:nth-child(odd){border-right:2px solid var(--ink);padding-right:24px}
+  .step:nth-child(even){padding-left:24px}
+  .about{grid-template-columns:.8fr 1.2fr;align-items:start}
+  .contact-grid{grid-template-columns:repeat(4,1fr)}
+  .callbar{display:none}
+  footer{padding-bottom:34px}
+}
+</style>
+</head>
+<body>
+<div id="snowfall" aria-hidden="true"></div>
+
+<header class="masthead">
+  <div class="masthead-top">
+    <span>Detroit, Michigan</span>
+    <span class="badge"><img src="../ls2-badge.png" alt="Lexis Sapphire Studio badge"> Est. 2022</span>
+    <span>Websites &middot; iOS Apps</span>
+  </div>
+  <h1>Lexis <span class="amp">Sapphire</span> Studio</h1>
+  <div class="masthead-sub">
+    <span>Motor City Match Round 26 Awardee</span>
+    <span class="gold">Free website audit, no strings</span>
+    <span>Reply within 1 business day</span>
+  </div>
+</header>
+
+<section class="hero">
+  <p class="hero-kicker">For Detroit shops, salons, restaurants, and founders who are done being invisible online.</p>
+  <h2>Your site should <span class="outline">bring you</span> <span class="blue">clients.</span></h2>
+  <div class="hero-grid">
+    <div>
+      <p class="hero-lede">Lexis Sapphire Studio builds <strong>custom websites from $1,500</strong> and <strong>iOS apps from $3,000</strong>, designed around your business instead of a template. Real menus with prices, booking that works while you sleep, and pages built for the phone in your customer&rsquo;s hand. Most websites launch in <strong>2 to 4 weeks</strong>. Most apps launch in <strong>5 to 8 weeks</strong>.</p>
+      <div class="price-chips">
+        <span class="chip blue">Websites from $1,500</span>
+        <span class="chip">iOS apps from $3,000</span>
+        <span class="chip gold">Holiday Landing Page $100 thru Dec 31</span>
+        <span class="chip">Care plan $129/mo</span>
+      </div>
+      <div class="cta-row">
+        <a class="btn" href="https://lexissapphirestudio.com/intake/">Get my free website audit</a>
+        <a class="btn btn-ghost" href="#work">See the work first</a>
+      </div>
+      <p class="hero-note">The audit is free: Risha reviews your current site, or your Google listing if you do not have a site yet, and sends back what to fix first in plain English. No charge and no obligation.</p>
+    </div>
+    <figure class="hero-figure">
+      <span class="stamp">Now booking</span>
+      <img src="../images/work-melt-and-motor.jpg" alt="Melt and Motor cheesesteak counter website built by Lexis Sapphire Studio">
+      <figcaption>Melt &amp; Motor, a Detroit cheesesteak counter site with a video hero, full menu with prices, and call ahead ordering.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Websites from $1,500</span><span class="dot">&#10022;</span>
+    <span>iOS apps from $3,000</span><span class="dot">&#10022;</span>
+    <span>Payment plans available</span><span class="dot">&#10022;</span>
+    <span>Free website audit</span><span class="dot">&#10022;</span>
+    <span>Detroit built, Detroit proud</span><span class="dot">&#10022;</span>
+    <span>Websites from $1,500</span><span class="dot">&#10022;</span>
+    <span>iOS apps from $3,000</span><span class="dot">&#10022;</span>
+    <span>Payment plans available</span><span class="dot">&#10022;</span>
+    <span>Free website audit</span><span class="dot">&#10022;</span>
+    <span>Detroit built, Detroit proud</span><span class="dot">&#10022;</span>
+  </div>
+</div>
+
+<section class="section" id="work">
+  <div class="section-head">
+    <span class="section-num">01</span>
+    <h3>Selected work</h3>
+    <span class="side">Click through. Every build below is live.</span>
+  </div>
+  <div class="work-grid">
+    <article class="work-card">
+      <figure><img src="../images/work-melt-and-motor.jpg" alt="Melt and Motor cheesesteak counter website with video hero and full menu"></figure>
+      <div class="work-body">
+        <span class="work-tag">Website &middot; Restaurant</span>
+        <h4>Melt &amp; Motor</h4>
+        <p>A cheesesteak counter site that opens with a real cheese pull on video, then gets out of the way. Full menu with prices, reviews, hours, and call ahead ordering on every screen.</p>
+        <div class="work-meta"><span>Video hero</span><span>Menu with prices</span><span>Reviews</span></div>
+        <a class="work-link" href="https://lexissapphirestudio.com/demos/melt-and-motor/" target="_blank" rel="noopener">View live site</a>
+      </div>
+    </article>
+    <article class="work-card">
+      <figure><img src="../images/work-crowned-by-kay.jpg" alt="Crowned by Kay braiding studio website with service pricing and online booking"></figure>
+      <div class="work-body">
+        <span class="work-tag">Website &middot; Beauty</span>
+        <h4>Crowned by Kay</h4>
+        <p>A bold booking site for a Detroit braider: 17 services with clear pricing, a photo gallery, and online booking that works around the clock.</p>
+        <div class="work-meta"><span>17 services</span><span>Online booking</span></div>
+        <a class="work-link" href="https://lexissapphirestudio.com/demos/crowned-by-kay/" target="_blank" rel="noopener">View live site</a>
+      </div>
+    </article>
+    <article class="work-card">
+      <figure><img src="../images/work-hem-and-heart.jpg" alt="Hem and Heart sewing school website with class schedule, shop, and production services"></figure>
+      <div class="work-body">
+        <span class="work-tag">Website &middot; Classes and Shop</span>
+        <h4>Hem &amp; Heart</h4>
+        <p>One site, three front doors: sewing classes with dates and prices, a handmade shop, and a production inquiry flow for apparel brands.</p>
+        <div class="work-meta"><span>Class schedule</span><span>Shop</span><span>B2B inquiries</span></div>
+        <a class="work-link" href="https://lexissapphirestudio.com/demos/hem-and-heart/" target="_blank" rel="noopener">View live site</a>
+      </div>
+    </article>
+    <article class="work-card">
+      <figure><img src="../images/work-mended-market.jpg" alt="The Mended Market handmade goods website with product catalog and maker stories"></figure>
+      <div class="work-body">
+        <span class="work-tag">Website &middot; Retail</span>
+        <h4>The Mended Market</h4>
+        <p>A market hall style site with a 12 product catalog, working category filters, featured local makers, market day events, and gift cards.</p>
+        <div class="work-meta"><span>12 products</span><span>Gift cards</span></div>
+        <a class="work-link" href="https://lexissapphirestudio.com/demos/mended-market/" target="_blank" rel="noopener">View live site</a>
+      </div>
+    </article>
+    <article class="work-card">
+      <figure><img src="../images/work-clayform-studio.jpg" alt="Clayform Studio pottery website with weekly class schedule and memberships"></figure>
+      <div class="work-body">
+        <span class="work-tag">Website &middot; Studio</span>
+        <h4>Clayform Studio</h4>
+        <p>An earthy pottery studio site with a full weekly class schedule, three membership tiers, and private event pricing up front.</p>
+        <div class="work-meta"><span>Weekly schedule</span><span>Memberships</span></div>
+        <a class="work-link" href="https://lexissapphirestudio.com/demos/clayform-studio/" target="_blank" rel="noopener">View live site</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="section-head">
+    <span class="section-num">02</span>
+    <h3>Services and prices</h3>
+    <span class="side">No mystery quotes. The numbers are right here.</span>
+  </div>
+  <div class="ledger">
+    <div class="ledger-row feature">
+      <h4>Custom Website</h4>
+      <div class="ledger-price">$1,500<small>from &middot; 2 to 4 weeks</small></div>
+      <p>A full custom site designed for your business: services and prices, booking or ordering, photos, reviews, and contact built in. Mobile first, fast, and made to turn visitors into customers.</p>
+    </div>
+    <div class="ledger-row">
+      <h4>iOS App</h4>
+      <div class="ledger-price">$3,000<small>from &middot; 5 to 8 weeks</small></div>
+      <p>A native iPhone app built with Swift and SwiftUI, designed in Figma first so you approve every screen before code is written. App Store ready.</p>
+    </div>
+    <div class="ledger-row">
+      <h4>Holiday Landing Page</h4>
+      <div class="ledger-price">$100<small>thru Dec 31, 2026</small></div>
+      <p>One polished page for a holiday offer, event, or new service. Built fast, linked to your booking or checkout, ready to share on social.</p>
+    </div>
+    <div class="ledger-row">
+      <h4>Free Website Audit</h4>
+      <div class="ledger-price">$0<small>always free</small></div>
+      <p>A plain English review of your current site or Google listing: what is costing you customers and what to fix first. Sent within 1 business day of your intake form.</p>
+    </div>
+    <div class="ledger-row">
+      <h4>Care Plan</h4>
+      <div class="ledger-price">$129<small>per month</small></div>
+      <p>Hosting, updates, backups, and small content changes handled for you, so your site stays fast and current without you touching it.</p>
+    </div>
+  </div>
+  <div class="pay-note">
+    <span>50% deposit, 50% on delivery</span>
+    <span>Payment plans available</span>
+    <span>Klarna and Afterpay accepted</span>
+    <span>Reply within 1 business day</span>
+  </div>
+</section>
+
+<section class="section" id="proof">
+  <div class="section-head">
+    <span class="section-num">03</span>
+    <h3>The receipts</h3>
+    <span class="side">Why Detroit trusts this studio.</span>
+  </div>
+  <div class="proof">
+    <div class="proof-cell">
+      <p class="big">Motor City Match <em>Round 26</em></p>
+      <p>Awardee in the Develop track, selected through the Detroit Economic Development Corporation board process in May 2024, with technical assistance valued at $3,500. The city put its name behind this studio.</p>
+    </div>
+    <div class="proof-cell">
+      <p class="big">Apple Academy <em>graduate</em></p>
+      <p>Apple Developer Academy Foundations graduate at Michigan State University, where the Venture Map team project was designed and built in SwiftUI from first sketch to working app.</p>
+    </div>
+    <div class="proof-cell">
+      <p class="big">Built in Detroit <em>for Detroit</em></p>
+      <p>Every build starts with the businesses on our own blocks: braiders, restaurants, shops, studios, and service pros who need the phone to ring, not just a pretty page.</p>
+    </div>
+    <div class="proof-cell">
+      <p class="big">Never a template <em>ever</em></p>
+      <p>Your site is structured around how your customers actually buy: your menu, your services, your prices, your booking. Two Studio sites never look alike.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="process">
+  <div class="section-head">
+    <span class="section-num">04</span>
+    <h3>How it works</h3>
+    <span class="side">Four steps. No jargon, no surprises.</span>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <span class="step-num">1</span>
+      <div>
+        <h4>Tell us about the business</h4>
+        <p>Fill out the short intake form: what you sell, what you charge, and what you want the site or app to do. You get a reply within 1 business day with a clear price and timeline.</p>
+        <span class="when">Day 1</span>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-num">2</span>
+      <div>
+        <h4>Approve the design</h4>
+        <p>You see the design before anything is built, with your real content in it: your photos, your prices, your words. Nothing moves forward until you love how it looks on your phone.</p>
+        <span class="when">Week 1</span>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-num">3</span>
+      <div>
+        <h4>We build it</h4>
+        <p>Websites are built and tested in 2 to 4 weeks. Apps are built in Swift and SwiftUI in 5 to 8 weeks. You get progress links along the way, not a big reveal at the end.</p>
+        <span class="when">Weeks 2 to 8</span>
+      </div>
+    </div>
+    <div class="step">
+      <span class="step-num">4</span>
+      <div>
+        <h4>Launch and grow</h4>
+        <p>Your site goes live on your own domain, connected to your booking, payments, and socials. Add the $129 a month care plan and updates are handled for you.</p>
+        <span class="when">Launch day</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="section-head">
+    <span class="section-num">05</span>
+    <h3>Meet Risha</h3>
+    <span class="side">Founder, designer, developer.</span>
+  </div>
+  <div class="about">
+    <figure class="about-photo">
+      <img src="../risha-founder.jpg" alt="Risha Alexis, founder of Lexis Sapphire Studio">
+    </figure>
+    <div class="about-copy">
+      <p><strong>Risha Alexis</strong> founded Lexis Sapphire Studio in Detroit in 2022 with one belief: small businesses deserve the same quality websites and apps as the big brands, at prices a real business can carry.</p>
+      <p>She is a <strong>Motor City Match Round 26 awardee</strong> and an <strong>Apple Developer Academy Foundations graduate</strong>, trained in Swift and SwiftUI at Michigan State University. The tech side is her strength. Design, code, and launch all happen in house, so nothing gets lost between a designer and a developer.</p>
+      <p>Her goal is simple: become the go to app and website studio for Detroit businesses, one launch at a time.</p>
+      <p class="sig">Risha Alexis, Founder</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="section-head">
+    <span class="section-num">06</span>
+    <h3>Questions</h3>
+    <span class="side">The four everybody asks first.</span>
+  </div>
+  <div class="faq">
+    <details>
+      <summary>How much does a website cost, really?</summary>
+      <p class="answer">Custom websites start at $1,500. The final price depends on pages, booking or ordering features, and content, and you get the exact number in writing before work starts. Payment plans are available: 50% deposit to begin, 50% on delivery, or split it with Klarna or Afterpay. The Holiday Landing Page is $100 through December 31, 2026.</p>
+    </details>
+    <details>
+      <summary>How long until my site or app is live?</summary>
+      <p class="answer">Most websites launch in 2 to 4 weeks from design approval. Most iOS apps launch in 5 to 8 weeks, including design in Figma, the SwiftUI build, testing, and App Store submission. You get a timeline in writing before you pay a deposit.</p>
+    </details>
+    <details>
+      <summary>I already have a website. Can you fix it?</summary>
+      <p class="answer">Yes. Start with the free audit: send your current site through the intake form and you will get a plain English list of what is costing you customers and what to fix first. From there you can choose a redesign, targeted fixes, or the $129 a month care plan to keep it maintained.</p>
+    </details>
+    <details>
+      <summary>Do I own my website and domain?</summary>
+      <p class="answer">Yes. Your domain is registered in your name, your content is yours, and your site is built to be portable. If you ever move on, everything transfers with you. No hostage situations, ever.</p>
+    </details>
+  </div>
+</section>
+
+<section class="final" id="contact">
+  <div class="final-inner">
+    <h3>Ready when <span class="gold">you are.</span></h3>
+    <p>Start with the free audit. Tell us about your business, get a reply within 1 business day, and see exactly what your site or app would cost before you spend a dollar.</p>
+    <div class="cta-row">
+      <a class="btn" href="https://lexissapphirestudio.com/intake/">Start my free audit</a>
+    </div>
+    <div class="contact-grid">
+      <a href="mailto:hello@lexissapphirestudio.com"><small>Email</small>hello@lexissapphirestudio.com</a>
+      <a href="tel:+12487228198"><small>Call or text</small>(248) 722-8198</a>
+      <a href="https://www.instagram.com/lexis_sapphire_studio/" target="_blank" rel="noopener"><small>Instagram</small>@lexis_sapphire_studio</a>
+      <a href="https://lexissapphirestudio.com/intake/"><small>Intake form</small>lexissapphirestudio.com/intake</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="built">Built by Lexis Sapphire Studio</p>
+  <p>Lexis Sapphire Studio &middot; Detroit, Michigan &middot; Websites from $1,500 &middot; iOS apps from $3,000 &middot; Payment plans available</p>
+  <p>Merry Christmas from Lexis Sapphire Studio. Wishing you joy, peace, and a brand new website under the tree.</p>
+</footer>
+
+<nav class="callbar" aria-label="Quick contact">
+  <a class="call" href="tel:+12487228198">Call (248) 722-8198</a>
+  <a class="audit" href="https://lexissapphirestudio.com/intake/">Free Audit</a>
+</nav>
+
+<script>
+(function(){
+  var layer = document.getElementById('snowfall');
+  if(!layer) return;
+  var glyphs = ['\u2744','\u2745','\u2746','\u2022'];
+  var count = window.innerWidth < 760 ? 36 : 60;
+  for(var i=0;i<count;i++){
+    var f = document.createElement('span');
+    f.className = 'flake';
+    f.textContent = glyphs[Math.floor(Math.random()*glyphs.length)];
+    var size = 8 + Math.random()*14;
+    f.style.fontSize = size + 'px';
+    f.style.left = (Math.random()*100) + 'vw';
+    f.style.opacity = (0.45 + Math.random()*0.55).toFixed(2);
+    f.style.setProperty('--drift', (Math.random()*120-60).toFixed(0) + 'px');
+    f.style.animationDuration = (7 + Math.random()*9).toFixed(1) + 's';
+    f.style.animationDelay = (-Math.random()*14).toFixed(1) + 's';
+    layer.appendChild(f);
+  }
+})();
+</script>
+</body>
+</html>
