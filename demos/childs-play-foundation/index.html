@@ -362,7 +362,7 @@ function setAmt(b,a){document.querySelectorAll('.amts button').forEach(function(
 function setFreq(b,f){document.querySelectorAll('.toggle button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');}
 </script>
 <svg class="stringlights" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q 600.0 34 1200 6" fill="none" stroke="#1f2937" stroke-width="2"/><line x1="50" y1="10" x2="50" y2="18" stroke="#1f2937" stroke-width="2"/><circle cx="50" cy="24" r="6" fill="#ef4444"><animate attributeName="opacity" values="1;.35;1" dur="1.1s" repeatCount="indefinite"/></circle><line x1="150" y1="14" x2="150" y2="22" stroke="#1f2937" stroke-width="2"/><circle cx="150" cy="28" r="6" fill="#facc15"><animate attributeName="opacity" values="1;.35;1" dur="1.4000000000000001s" repeatCount="indefinite"/></circle><line x1="250" y1="18" x2="250" y2="26" stroke="#1f2937" stroke-width="2"/><circle cx="250" cy="32" r="6" fill="#22c55e"><animate attributeName="opacity" values="1;.35;1" dur="1.7000000000000002s" repeatCount="indefinite"/></circle><line x1="350" y1="21" x2="350" y2="29" stroke="#1f2937" stroke-width="2"/><circle cx="350" cy="35" r="6" fill="#38bdf8"><animate attributeName="opacity" values="1;.35;1" dur="1.1s" repeatCount="indefinite"/></circle><line x1="450" y1="23" x2="450" y2="31" stroke="#1f2937" stroke-width="2"/><circle cx="450" cy="37" r="6" fill="#ef4444"><animate attributeName="opacity" values="1;.35;1" dur="1.4000000000000001s" repeatCount="indefinite"/></circle><line x1="550" y1="24" x2="550" y2="32" stroke="#1f2937" stroke-width="2"/><circle cx="550" cy="38" r="6" fill="#facc15"><animate attributeName="opacity" values="1;.35;1" dur="1.7000000000000002s" repeatCount="indefinite"/></circle><line x1="650" y1="24" x2="650" y2="32" stroke="#1f2937" stroke-width="2"/><circle cx="650" cy="38" r="6" fill="#22c55e"><animate attributeName="opacity" values="1;.35;1" dur="1.1s" repeatCount="indefinite"/></circle><line x1="750" y1="23" x2="750" y2="31" stroke="#1f2937" stroke-width="2"/><circle cx="750" cy="37" r="6" fill="#38bdf8"><animate attributeName="opacity" values="1;.35;1" dur="1.4000000000000001s" repeatCount="indefinite"/></circle><line x1="850" y1="21" x2="850" y2="29" stroke="#1f2937" stroke-width="2"/><circle cx="850" cy="35" r="6" fill="#ef4444"><animate attributeName="opacity" values="1;.35;1" dur="1.7000000000000002s" repeatCount="indefinite"/></circle><line x1="950" y1="18" x2="950" y2="26" stroke="#1f2937" stroke-width="2"/><circle cx="950" cy="32" r="6" fill="#facc15"><animate attributeName="opacity" values="1;.35;1" dur="1.1s" repeatCount="indefinite"/></circle><line x1="1050" y1="14" x2="1050" y2="22" stroke="#1f2937" stroke-width="2"/><circle cx="1050" cy="28" r="6" fill="#22c55e"><animate attributeName="opacity" values="1;.35;1" dur="1.4000000000000001s" repeatCount="indefinite"/></circle><line x1="1150" y1="10" x2="1150" y2="18" stroke="#1f2937" stroke-width="2"/><circle cx="1150" cy="24" r="6" fill="#38bdf8"><animate attributeName="opacity" values="1;.35;1" dur="1.7000000000000002s" repeatCount="indefinite"/></circle></svg>
-<section id="privacy">
+<section id="privacy" class="legal" hidden>
 <div class="wrap">
 <h2>Privacy Policy</h2>
 <p class="sub">Childs Play Foundation, Inc. respects the privacy of the families we serve. Information you share with us, such as your name, phone number, email address, and details about your child's program needs, is used only to provide services, respond to your messages, and share program updates you ask for.</p>
@@ -370,7 +370,7 @@ function setFreq(b,f){document.querySelectorAll('.toggle button').forEach(functi
 <p class="sub">To ask about your information, or to have it corrected or removed, contact us at (313) 858-6052 or Contact@childsplayfoundation.org.</p>
 </div>
 </section>
-<section id="terms">
+<section id="terms" class="legal" hidden>
 <div class="wrap">
 <h2>Terms &amp; Conditions</h2>
 <p class="sub">Programs offered by Childs Play Foundation, Inc. are provided at no cost to families, subject to availability, age requirements, and program capacity. Registration does not guarantee placement in every program.</p>
@@ -454,6 +454,11 @@ function setFreq(b,f){document.querySelectorAll('.toggle button').forEach(functi
     box.appendChild(f);
   }
 })();
+</script>
+<script>
+document.querySelectorAll('a[href="#privacy"],a[href="#terms"]').forEach(function(a){
+a.addEventListener('click',function(e){e.preventDefault();var s=document.querySelector(a.getAttribute('href'));document.querySelectorAll('.legal').forEach(function(x){x.hidden=true});s.hidden=false;s.scrollIntoView({behavior:'smooth'});});
+});
 </script>
 </body>
 </html>
