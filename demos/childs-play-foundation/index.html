@@ -116,6 +116,14 @@ footer a:hover{color:var(--gold)}
 .ig-cap{padding:10px 12px 2px;font-size:.85rem;line-height:1.35}
 .ig-date{padding:0 12px 10px;font-size:.75rem;color:#64748b}
 @media(max-width:760px){.ig-grid{grid-template-columns:repeat(2,1fr)}}
+.carousel{position:relative;max-width:640px;margin:0 auto}
+.car-track{display:flex;transition:transform .45s ease}
+.car-slide{min-width:100%;padding:6px}
+.car-nav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px}
+.car-btn{width:44px;height:44px;border-radius:50%;border:0;background:#12224a;color:#fff;font-size:1.2rem;cursor:pointer}
+.car-dots{display:flex;gap:8px}
+.car-dots button{width:11px;height:11px;border-radius:50%;border:0;background:#cbd5e1;cursor:pointer;padding:0}
+.car-dots button.on{background:#b91c1c}
 .socials{display:flex;gap:14px;justify-content:center;margin:16px 0 8px}
 .socials a{display:inline-flex;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.12);align-items:center;justify-content:center;color:#fff}
 .socials a:hover{background:var(--gold);color:#12224a}
@@ -245,11 +253,24 @@ header{position:sticky;top:0;z-index:100}
   <div class="wrap">
     <h2>How families get support</h2>
     <p class="sub">A program can be free and still be out of reach if a parent has to find a ride, buy equipment, or figure out breakfast before an early session. We think about the whole door, not just the fee.</p>
-    <div class="steps">
-      <div class="step"><b>1</b><h3>Reach out</h3><p>Call or email us and tell us what your child needs, a registration fee, equipment, a camp, or a first try at something new.</p></div>
-      <div class="step"><b>2</b><h3>We get to know your family</h3><p>When a family comes to us for help with one thing, we take the time to get to know them, so support can grow right alongside your child.</p></div>
-      <div class="step"><b>3</b><h3>Your child plays, learns, grows</h3><p>Depending on the program, we help with transportation, meals, and sports expenses, so nothing stands between your child and the field, the mat, or the mic.</p></div>
+    <div class="carousel">
+      <div style="overflow:hidden"><div class="car-track" id="carTrack">
+      <div class="car-slide"><div class="step"><b>1</b><h3>Reach out</h3><p>Call or email us and tell us what your child needs, a registration fee, equipment, a camp, or a first try at something new.</p></div></div>
+      <div class="car-slide"><div class="step"><b>2</b><h3>We get to know your family</h3><p>When a family comes to us for help with one thing, we take the time to get to know them, so support can grow right alongside your child.</p></div></div>
+      <div class="car-slide"><div class="step"><b>3</b><h3>Your child plays, learns, grows</h3><p>Depending on the program, we help with transportation, meals, and sports expenses, so nothing stands between your child and the field, the mat, or the mic.</p></div></div>
+      </div></div>
+      <div class="car-nav">
+        <button class="car-btn" onclick="carMove(-1)" aria-label="Previous step">&#8249;</button>
+        <div class="car-dots" id="carDots"><button class="on" onclick="carGo(0)" aria-label="Step 1"></button><button onclick="carGo(1)" aria-label="Step 2"></button><button onclick="carGo(2)" aria-label="Step 3"></button></div>
+        <button class="car-btn" onclick="carMove(1)" aria-label="Next step">&#8250;</button>
+      </div>
     </div>
+    <script>
+    var carIdx=0;
+    function carGo(i){carIdx=(i+3)%3;document.getElementById('carTrack').style.transform='translateX(-'+(carIdx*100)+'%)';var d=document.querySelectorAll('#carDots button');d.forEach(function(b,j){b.classList.toggle('on',j===carIdx)});}
+    function carMove(n){carGo(carIdx+n);}
+    setInterval(function(){carMove(1);},6000);
+    </script>
   </div>
 </section>
 
