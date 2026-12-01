@@ -124,6 +124,10 @@ footer a:hover{color:var(--gold)}
 .car-dots{display:flex;gap:8px}
 .car-dots button{width:11px;height:11px;border-radius:50%;border:0;background:#cbd5e1;cursor:pointer;padding:0}
 .car-dots button.on{background:#b91c1c}
+.vid-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.vid-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(18,34,74,.08)}
+.vid-card p{padding:10px 12px;font-size:.85rem;margin:0}
+@media(max-width:900px){.vid-grid{grid-template-columns:1fr}}
 .socials{display:flex;gap:14px;justify-content:center;margin:16px 0 8px}
 .socials a{display:inline-flex;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.12);align-items:center;justify-content:center;color:#fff}
 .socials a:hover{background:var(--gold);color:#12224a}
@@ -301,6 +305,18 @@ header{position:sticky;top:0;z-index:100}
 </div>
 </div>
 </section>
+<section id="videos">
+<div class="wrap">
+<h2>Watch us in action</h2>
+<p class="sub">Recent moments from camps, debates, and community days.</p>
+<div class="vid-grid">
+<div class="vid-card"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DesRhcxCwcx/" data-instgrm-version="14" style="margin:0;width:100%"></blockquote><p>Camp fun, October 2026</p></div>
+<div class="vid-card"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DaLC1M5CGoE/" data-instgrm-version="14" style="margin:0;width:100%"></blockquote><p>Tied Together Male Mental Health Symposium</p></div>
+<div class="vid-card"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DZoEr1vsNV7/" data-instgrm-version="14" style="margin:0;width:100%"></blockquote><p>2026 Detroit Debate Competition Recap</p></div>
+</div>
+</div>
+</section>
+<script async src="https://www.instagram.com/embed.js"></script>
 <section class="events" id="events">
   <div class="wrap">
     <h2>Upcoming events</h2>
