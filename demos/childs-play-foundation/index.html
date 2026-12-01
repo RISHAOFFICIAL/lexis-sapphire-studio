@@ -514,5 +514,57 @@ document.querySelectorAll('a[href="#privacy"],a[href="#terms"]').forEach(functio
 a.addEventListener('click',function(e){e.preventDefault();var s=document.querySelector(a.getAttribute('href'));document.querySelectorAll('.legal').forEach(function(x){x.hidden=true});s.hidden=false;s.scrollIntoView({behavior:'smooth'});});
 });
 </script>
+<style>
+#cp-chat-btn{position:fixed;right:18px;bottom:18px;z-index:10000;background:#e63946;color:#fff;border:0;border-radius:999px;padding:14px 20px;font-weight:800;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25);font-size:.95rem}
+#cp-chat{position:fixed;right:18px;bottom:76px;z-index:10000;width:min(340px,92vw);background:#fff;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.3);overflow:hidden;display:none;flex-direction:column}
+#cp-chat.open{display:flex}
+#cp-chat-head{background:#12224a;color:#fff;padding:14px 16px;font-weight:800}
+#cp-chat-log{padding:14px;height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;font-size:.92rem}
+.cp-msg{padding:9px 12px;border-radius:14px;max-width:85%}
+.cp-bot{background:#f1f5f9;align-self:flex-start}
+.cp-user{background:#e63946;color:#fff;align-self:flex-end}
+#cp-chat-form{display:flex;border-top:1px solid #e5e7eb}
+#cp-chat-input{flex:1;border:0;padding:12px;font-size:.95rem}
+#cp-chat-send{background:#12224a;color:#fff;border:0;padding:0 18px;font-weight:800;cursor:pointer}
+.cp-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
+.cp-chip{background:#fef3c7;border:1px solid #f4a259;border-radius:999px;padding:5px 11px;font-size:.8rem;cursor:pointer}
+</style>
+<button id="cp-chat-btn" aria-label="Chat with us">Chat with us</button>
+<div id="cp-chat" role="dialog" aria-label="Childs Play Foundation chat">
+<div id="cp-chat-head">Childs Play Foundation</div>
+<div id="cp-chat-log"></div>
+<div class="cp-chips">
+<button class="cp-chip" data-q="What programs do you offer?">Programs</button>
+<button class="cp-chip" data-q="How do I donate?">Donate</button>
+<button class="cp-chip" data-q="How do I apply for a scholarship?">Scholarship</button>
+<button class="cp-chip" data-q="What events are coming up?">Events</button>
+</div>
+<form id="cp-chat-form"><input id="cp-chat-input" placeholder="Ask us anything" aria-label="Type your message"><button id="cp-chat-send" type="submit">Send</button></form>
+</div>
+<script>
+(function(){
+var btn=document.getElementById('cp-chat-btn'),box=document.getElementById('cp-chat'),log=document.getElementById('cp-chat-log'),form=document.getElementById('cp-chat-form'),input=document.getElementById('cp-chat-input');
+var greeted=false;
+btn.addEventListener('click',function(){box.classList.toggle('open');if(!greeted){greeted=true;say("Hi there! Welcome to Childs Play Foundation. Ask me about our free programs, events, scholarships, or donating.",'bot');}});
+function say(text,who){var d=document.createElement('div');d.className='cp-msg '+(who==='bot'?'cp-bot':'cp-user');d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;}
+function answer(q){
+q=q.toLowerCase();
+if(q.includes('program')||q.includes('camp')||q.includes('cheer')||q.includes('quarterback'))return "We offer free programs for Metro Detroit youth ages 3 to 18: I AM Quarterback Camp, I AM Cheer Camp, Detroit Debate, Tied Together mentoring, and I AM PLAY multi-sport after-school. See the Programs section on our home page.";
+if(q.includes('debate'))return "Detroit Debate is for grades 5 to 12, 10 weeks, free catered breakfast, and every participant gets a trophy. Check the Detroit Debate page in the menu.";
+if(q.includes('tied')||q.includes('mentor')||q.includes('mental'))return "Tied Together is our male mentoring and mental health symposium with Caleb's Kids for ages 10 to 18, with grooming lessons, therapist conversations, and workouts with pro athletes.";
+if(q.includes('donat')||q.includes('give')||q.includes('money'))return "Thank you for thinking of our kids! You can donate securely with PayPal or Give Lively from the Donate section on our home page. $25 covers a set of cleats, $100 covers a camp registration.";
+if(q.includes('scholarship')||q.includes('apply')||q.includes('financial'))return "Our scholarship helps cover sports costs for low-income families. You will need one document (WIC, SNAP, Medicaid, DHS letter, or tax return with SSN blocked out). Full details are on the Scholarship Application page.";
+if(q.includes('event')||q.includes('313')||q.includes('stocking')||q.includes('christmas'))return "Coming up: our Stocking Stuffer Drive runs November 1 to December 18, 2026 for youth in foster care. Then the 313 Day Drawing on Saturday, March 13, 2027. See the Events page for all dates.";
+if(q.includes('contact')||q.includes('phone')||q.includes('call')||q.includes('email'))return "Call us at (313) 858-6052 or email Contact@childsplayfoundation.org. We would love to hear from you.";
+if(q.includes('cost')||q.includes('free')||q.includes('price'))return "Our programs are free for families. That is the whole point, no child sits out because of money.";
+if(q.includes('age')||q.includes('old'))return "We serve youth ages 3 to 18 across Metro Detroit.";
+if(q.includes('where')||q.includes('location')||q.includes('detroit'))return "We are based in Detroit and serve families across Metro Detroit. Many events happen at Forest Park, 1432 E. Canfield St.";
+if(q.includes('hi')||q.includes('hello')||q.includes('hey'))return "Hello! How can I help you today? Ask me about programs, events, scholarships, or donating.";
+return "Great question. For that one, please call us at (313) 858-6052 or email Contact@childsplayfoundation.org and we will help you right away.";
+}
+form.addEventListener('submit',function(e){e.preventDefault();var v=input.value.trim();if(!v)return;say(v,'user');input.value='';setTimeout(function(){say(answer(v),'bot');},400);});
+document.querySelectorAll('.cp-chip').forEach(function(c){c.addEventListener('click',function(){say(c.getAttribute('data-q'),'user');setTimeout(function(){say(answer(c.getAttribute('data-q')),'bot');},400);});});
+})();
+</script>
 </body>
 </html>
