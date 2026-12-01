@@ -273,7 +273,7 @@ header{position:sticky;top:0;z-index:100}
     var carIdx=0;
     function carGo(i){carIdx=(i+3)%3;document.getElementById('carTrack').style.transform='translateX(-'+(carIdx*100)+'%)';var d=document.querySelectorAll('#carDots button');d.forEach(function(b,j){b.classList.toggle('on',j===carIdx)});}
     function carMove(n){carGo(carIdx+n);}
-    setInterval(function(){carMove(1);},3000);
+    setInterval(function(){carMove(1);},5500);
     </script>
   </div>
 </section>
