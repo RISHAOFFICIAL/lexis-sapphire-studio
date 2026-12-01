@@ -47,7 +47,7 @@ h2{font-size:clamp(1.6rem,3vw,2.3rem);font-weight:900;margin-bottom:10px}
 .sub{color:#5b6b8c;max-width:44rem;margin-bottom:36px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .card{background:var(--paper);border-radius:18px;overflow:hidden;box-shadow:0 8px 26px rgba(20,33,61,.08);display:flex;flex-direction:column}
-.card img{aspect-ratio:16/10;object-fit:cover}
+.card img{aspect-ratio:16/10;object-fit:cover;object-position:top}
 .card-body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
 .card h3{font-size:1.2rem;font-weight:800}
 .card p{color:#46587c;font-size:.95rem;flex:1}
@@ -80,7 +80,13 @@ footer a:hover{color:var(--gold)}
 .foot-bottom{max-width:1180px;margin:30px auto 0;border-top:1px solid rgba(255,255,255,.15);padding-top:18px;font-size:.85rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .builtby{color:var(--gold);font-weight:700}
 @media(max-width:900px){.hero-inner,.story{grid-template-columns:1fr}.cards,.steps{grid-template-columns:1fr 1fr}.stats-inner{grid-template-columns:1fr 1fr}.foot{grid-template-columns:1fr}}
-@media(max-width:560px){.cards,.steps{grid-template-columns:1fr}}
+@media(max-width:560px){.cards,.steps{grid-template-columns:1fr}
+header{position:static}
+.nav{padding:10px 14px;gap:8px}
+.logo{font-size:1.05rem}
+.logo small{font-size:.52rem;letter-spacing:.2em}
+.nav-links{gap:12px;font-size:.82rem;order:3;width:100%}
+.nav .btn{padding:8px 18px;font-size:.85rem}}
 </style>
 </head>
 <body>
@@ -147,7 +153,7 @@ footer a:hover{color:var(--gold)}
         </div>
       </article>
       <article class="card">
-        <img src="img/debate.jpg" alt="Detroit Debate competition, Childs Play Foundation">
+        <img src="img/debate3.jpg" alt="Detroit Debate competition, Childs Play Foundation">
         <div class="card-body">
           <span class="tag tag-academic">ACADEMICS</span>
           <h3>Detroit Debate</h3>
