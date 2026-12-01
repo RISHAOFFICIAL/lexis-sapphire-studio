@@ -105,6 +105,10 @@ footer a:hover{color:var(--gold)}
 .lights i{width:10px;height:10px;border-radius:50%;display:block;animation:twinkle 1.2s infinite alternate}
 .lights i:nth-child(4n+1){background:#ef4444}.lights i:nth-child(4n+2){background:#facc15}.lights i:nth-child(4n+3){background:#22c55e}.lights i:nth-child(4n){background:#38bdf8}
 @keyframes twinkle{from{opacity:.35}to{opacity:1}}
+.lights.slim{padding:4px 10px;background:transparent}
+.lights.slim i{width:8px;height:8px}
+.card,.event-card,.give-card{border-top:6px solid transparent;border-image:repeating-linear-gradient(90deg,#b91c1c 0 14px,#15803d 14px 28px,#facc15 28px 42px) 6}
+.hero h1{text-shadow:0 2px 0 rgba(185,28,28,.35)}
 .socials{display:flex;gap:14px;justify-content:center;margin:16px 0 8px}
 .socials a{display:inline-flex;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.12);align-items:center;justify-content:center;color:#fff}
 .socials a:hover{background:var(--gold);color:#12224a}
@@ -166,6 +170,7 @@ header{position:sticky;top:0;z-index:100}
   </div>
 </div>
 
+<div class="lights slim" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <section id="programs">
   <div class="wrap">
     <h2>Programs that meet kids where they are</h2>
@@ -241,6 +246,7 @@ header{position:sticky;top:0;z-index:100}
   </div>
 </section>
 
+<div class="lights slim" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <section id="story">
   <div class="wrap story">
     <img src="img/founders-site.jpg" alt="Childs Play Foundation Stocking Stuffer Drive">
@@ -312,6 +318,7 @@ var impacts={25:'$25 puts a pair of cleats on a young athlete who needs them.',5
 function setAmt(b,a){document.querySelectorAll('.amts button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');document.getElementById('impact').textContent=impacts[a];}
 function setFreq(b,f){document.querySelectorAll('.toggle button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');}
 </script>
+<div class="lights slim" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 <footer id="contact">
   <div class="foot">
     <div>
