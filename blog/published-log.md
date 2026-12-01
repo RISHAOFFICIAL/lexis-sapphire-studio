@@ -8,6 +8,7 @@
 | 2 | 2026-11-25 | 5 Signs Your Small Business Website Is Costing You Customers | https://lexissapphirestudio.com/blog/signs-your-website-is-costing-you-customers.html | 1032 |
 | 3 | 2026-11-27 | How Much Does a Website Cost in Detroit? (2026 Guide) | https://lexissapphirestudio.com/blog/how-much-does-a-website-cost-detroit.html | 1332 |
 | 4 | 2026-11-29 | Why Your Artist Needs a Real Website, Not Just a Link in Bio | https://lexissapphirestudio.com/blog/artist-website-not-just-link-in-bio.html | 987 |
+| 5 | 2026-12-01 | What Should Be on an Artist's Website? The Checklist Managers Actually Use | https://lexissapphirestudio.com/blog/artist-website-checklist-for-managers.html | 985 |
 
 ## Queued (pre-built, held off-site)
 
@@ -15,5 +16,4 @@ These posts are written but NOT live. Per Risha (Nov 30, 2026), no post goes out
 
 | # | Date | Title | URL | Words |
 |---|------|-------|-----|-------|
-| 5 | 2026-12-01 | What Should Be on an Artist's Website? The Checklist Managers Actually Use | https://lexissapphirestudio.com/blog/artist-website-checklist-for-managers.html | 985 |
 | 6 | 2026-12-03 | Your Client's Website Is Costing Them Fans (And How to Fix It) | https://lexissapphirestudio.com/blog/artist-website-costing-fans.html | 956 |
