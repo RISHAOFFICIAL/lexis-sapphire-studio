@@ -197,4 +197,18 @@ footer a:hover{color:var(--gold)}
 <script>
 
 </script>
+<script>
+(function(){
+  var box=document.querySelector('.snow');
+  for(var i=0;i<40;i++){
+    var f=document.createElement('i');
+    var s=3+Math.random()*5;
+    f.style.width=s+'px';f.style.height=s+'px';
+    f.style.left=(Math.random()*100)+'vw';
+    f.style.animationDuration=(7+Math.random()*8)+'s';
+    f.style.animationDelay=(-Math.random()*10)+'s';
+    box.appendChild(f);
+  }
+})();
+</script>
 </body></html>
