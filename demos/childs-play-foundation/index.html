@@ -128,6 +128,20 @@ footer a:hover{color:var(--gold)}
 .vid-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 16px rgba(18,34,74,.08)}
 .vid-card p{padding:10px 12px;font-size:.85rem;margin:0}
 @media(max-width:900px){.vid-grid{grid-template-columns:1fr}}
+.team-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.team-card{background:#fff;border-radius:18px;padding:24px;box-shadow:0 4px 16px rgba(18,34,74,.08)}
+.team-card h3{margin:4px 0 2px}
+.team-role{color:#b91c1c;font-weight:800;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stat-card{background:#12224a;color:#fff;border-radius:18px;padding:22px;text-align:center}
+.stat-card b{font-size:2rem;display:block;color:#facc15}
+.yt-wrap{position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000}
+.yt-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.newsletter{max-width:520px;margin:26px auto 0;text-align:center}
+.newsletter p{color:#dbe7ff;margin-bottom:12px}
+.newsletter form{display:flex;gap:8px}
+.newsletter input{flex:1;padding:12px 16px;border-radius:999px;border:0;font-size:1rem}
+@media(max-width:760px){.team-grid,.stats-grid{grid-template-columns:1fr}}
 .socials{display:flex;gap:14px;justify-content:center;margin:16px 0 8px}
 .socials a{display:inline-flex;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.12);align-items:center;justify-content:center;color:#fff}
 .socials a:hover{background:var(--gold);color:#12224a}
@@ -302,6 +316,36 @@ header{position:sticky;top:0;z-index:100}
 </div>
 </div>
 </section>
+<section id="team">
+<div class="wrap">
+<h2>Meet the team</h2>
+<div class="team-grid">
+<div class="team-card"><span class="team-role">Founder and Executive Director</span><h3>Kierra Childs</h3><p>Born and raised in Detroit, Kierra has been in youth sports from childhood through adulthood as a cheer coach and leader, serving as Vice President and then President of the same youth organization she grew up in. After watching talented children quit when they did not have cleats to practice or when registration money was due, she started Childs Play Foundation to change the trajectory of inner-city youth experience.</p></div>
+<div class="team-card"><span class="team-role">President, Co-Founder, COO</span><h3>Corey Childs</h3><p>Born and raised in Detroit and a 1997 graduate of Detroit Henry Ford High School, Corey played youth sports from childhood and understands firsthand the importance of fighting obesity and keeping children active. Raised in a single-parent household, he saw the financial strain sports costs put on his mother, and co-founded Childs Play Foundation with his wife Kierra to provide a better way for families and youth.</p></div>
+</div>
+</div>
+</section>
+<section id="watch">
+<div class="wrap">
+<h2>Watch our story</h2>
+<div class="yt-wrap"><iframe src="https://www.youtube-nocookie.com/embed/EDFhwSZMzro" title="Childs Play Foundation video" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+</div>
+</section>
+<section id="stats">
+<div class="wrap">
+<h2>Did you know?</h2>
+<p class="sub">Over the past three decades, childhood obesity rates have tripled in the U.S. Today, 1 out of 6 children is obese, and 1 out of 3 children is overweight or obese.</p>
+<div class="stats-grid">
+<div class="stat-card"><b>12.7%</b><span>Obesity among children ages 2 to 5</span></div>
+<div class="stat-card"><b>20.7%</b><span>Obesity among children ages 6 to 11</span></div>
+<div class="stat-card"><b>22%</b><span>Obesity among youth ages 12 to 19</span></div>
+<div class="stat-card"><b>26.2%</b><span>Prevalence among Hispanic children</span></div>
+<div class="stat-card"><b>24.8%</b><span>Prevalence among Black children</span></div>
+<div class="stat-card"><b>16.6%</b><span>Prevalence among non-Hispanic white children</span></div>
+</div>
+<p class="sub">Source: CDC, 2021. This is why free, active programs for Detroit youth matter.</p>
+</div>
+</section>
 <section class="events" id="events">
   <div class="wrap">
     <h2>Upcoming events</h2>
@@ -413,7 +457,14 @@ function setFreq(b,f){document.querySelectorAll('.toggle button').forEach(functi
   </div>
   <div class="foot-bottom">
     <span>© 2026 Childs Play Foundation, Inc. Concept rebuild for portfolio purposes.</span>
-    <div class="socials">
+    <div class="newsletter">
+<p>Be the first to receive our latest updates. No spam, we promise!</p>
+<form onsubmit="event.preventDefault();this.innerHTML='<p style=&quot;color:#ffd166;font-weight:700&quot;>You are on the list. Welcome to the family!</p>'">
+<input type="email" placeholder="Email address" required aria-label="Email address">
+<button class="btn btn-red" type="submit">Subscribe</button>
+</form>
+</div>
+<div class="socials">
 <a href="https://www.instagram.com/childsplayfoundation/" target="_blank" rel="noopener" aria-label="Childs Play Foundation on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1-3.2 0-3.6 0-4.8-.1-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2Zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4Zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-10.5a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9Z"/></svg></a>
 <a href="https://www.facebook.com/thechildsplayfoundation" target="_blank" rel="noopener" aria-label="Childs Play Foundation on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg></a>
 <a href="https://www.linkedin.com/company/childs-play-foundation-inc" target="_blank" rel="noopener" aria-label="Childs Play Foundation on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 20.4h-3.5v-5.6c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9v5.7H9.4V9h3.4v1.6h.1c.5-.9 1.6-1.9 3.4-1.9 3.6 0 4.2 2.4 4.2 5.4v6.3ZM5.3 7.4a2 2 0 1 1 0-4.1 2 2 0 0 1 0 4.1ZM7.1 20.4H3.6V9h3.5v11.4Z"/></svg></a>
