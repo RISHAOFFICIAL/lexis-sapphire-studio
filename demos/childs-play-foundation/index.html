@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Childs Play Foundation, Inc. | Free Sports, Academics & Mental Wellness for Detroit Youth</title>
+<meta name="description" content="Childs Play Foundation creates free opportunities for Metro Detroit youth ages 3 to 18 to play sports, build academic skills, and take care of their mental health.">
+<style>
+:root{--ink:#14213d;--blue:#2563eb;--red:#e63946;--gold:#f4a259;--green:#2a9d8f;--cream:#fff8ec;--paper:#ffffff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}
+.snow i{position:absolute;top:-10px;background:#fff;border-radius:50%;opacity:.85;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) translateX(30px)}}
+@media (prefers-reduced-motion: reduce){.snow{display:none}}
+.demo-bar{background:var(--ink);color:#fff;text-align:center;padding:8px 16px;font-size:.85rem}
+.demo-bar a{color:var(--gold);font-weight:700}
+header{background:var(--paper);border-bottom:4px solid var(--gold);position:sticky;top:0;z-index:100}
+.nav{max-width:1180px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:14px 20px;gap:16px;flex-wrap:wrap}
+.logo{font-size:1.35rem;font-weight:900;letter-spacing:.02em}
+.logo span:nth-child(1){color:var(--red)}.logo span:nth-child(2){color:var(--blue)}.logo span:nth-child(3){color:var(--green)}.logo span:nth-child(4){color:var(--gold)}
+.logo small{display:block;font-size:.62rem;font-weight:700;letter-spacing:.28em;color:#5b6b8c}
+.nav-links{display:flex;gap:22px;font-weight:600;font-size:.95rem;flex-wrap:wrap}
+.nav-links a:hover{color:var(--blue)}
+.btn{display:inline-block;padding:12px 26px;border-radius:999px;font-weight:800;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-red{background:var(--red);color:#fff}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-gold{background:var(--gold);color:var(--ink)}
+.btn-outline{border:2px solid #fff;color:#fff}
+.hero{background:linear-gradient(135deg,#14213d 0%,#1d3557 55%,#2563eb 100%);color:#fff;padding:70px 20px 60px}
+.hero-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2rem,4.5vw,3.4rem);line-height:1.12;font-weight:900}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{margin:18px 0 26px;font-size:1.08rem;color:#dbe7ff;max-width:34rem}
+.hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+.hero img{border-radius:20px;box-shadow:0 24px 50px rgba(0,0,0,.35);aspect-ratio:4/3;object-fit:cover}
+.stats{background:var(--paper);border-bottom:1px solid #eee}
+.stats-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:28px 20px;text-align:center}
+.stats b{font-size:1.9rem;display:block}
+.stats span{color:#5b6b8c;font-weight:600;font-size:.9rem}
+section{padding:64px 20px}
+.wrap{max-width:1180px;margin:0 auto}
+h2{font-size:clamp(1.6rem,3vw,2.3rem);font-weight:900;margin-bottom:10px}
+.sub{color:#5b6b8c;max-width:44rem;margin-bottom:36px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:var(--paper);border-radius:18px;overflow:hidden;box-shadow:0 8px 26px rgba(20,33,61,.08);display:flex;flex-direction:column}
+.card img{aspect-ratio:16/10;object-fit:cover}
+.card-body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card h3{font-size:1.2rem;font-weight:800}
+.card p{color:#46587c;font-size:.95rem;flex:1}
+.tag{align-self:flex-start;font-size:.72rem;font-weight:800;letter-spacing:.08em;padding:4px 10px;border-radius:999px;color:#fff}
+.tag-sports{background:var(--red)}.tag-academic{background:var(--blue)}.tag-wellness{background:var(--green)}.tag-community{background:var(--gold);color:var(--ink)}
+.meta{font-size:.85rem;font-weight:700;color:#5b6b8c}
+.how{background:var(--ink);color:#fff}
+.how .sub{color:#b9c8e8}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.step{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:26px}
+.step b{font-size:2rem;color:var(--gold);display:block}
+.step h3{margin:8px 0;font-size:1.15rem}
+.step p{color:#cfdcf5;font-size:.95rem}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.story img{border-radius:20px;aspect-ratio:4/3;object-fit:cover}
+.story p{color:#46587c;margin-bottom:14px}
+.events{background:var(--paper)}
+.event-row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:18px 0;border-bottom:1px solid #eee}
+.event-row h3{font-size:1.05rem}
+.event-row p{color:#5b6b8c;font-size:.92rem}
+.event-date{font-weight:800;color:var(--blue);white-space:nowrap}
+.cta-band{background:linear-gradient(120deg,var(--red),#f4845f);color:#fff;text-align:center}
+.cta-band h2{color:#fff}
+.cta-band p{max-width:40rem;margin:0 auto 26px;color:#ffe9e4}
+footer{background:var(--ink);color:#cfdcf5;padding:50px 20px 30px}
+.foot{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:36px}
+footer h4{color:#fff;margin-bottom:12px}
+footer a{display:block;padding:3px 0}
+footer a:hover{color:var(--gold)}
+.foot-bottom{max-width:1180px;margin:30px auto 0;border-top:1px solid rgba(255,255,255,.15);padding-top:18px;font-size:.85rem;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.builtby{color:var(--gold);font-weight:700}
+@media(max-width:900px){.hero-inner,.story{grid-template-columns:1fr}.cards,.steps{grid-template-columns:1fr 1fr}.stats-inner{grid-template-columns:1fr 1fr}.foot{grid-template-columns:1fr}}
+@media(max-width:560px){.cards,.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="snow" aria-hidden="true"></div>
+<div class="demo-bar">Concept rebuild created by <a href="https://lexissapphirestudio.com/">Lexis Sapphire Studio</a> for portfolio purposes. Not the official Childs Play Foundation website.</div>
+<header>
+  <div class="nav">
+    <a class="logo" href="#"><span>C</span><span>H</span><span>I</span><span>LDS</span> PLAY<small>FOUNDATION, INC. · DETROIT</small></a>
+    <nav class="nav-links">
+      <a href="#programs">Programs</a>
+      <a href="#how">How It Works</a>
+      <a href="#story">Our Story</a>
+      <a href="#events">Events</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-red" href="#donate">Donate</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1>Every Detroit kid deserves a chance to say <em>"I AM."</em></h1>
+      <p>Childs Play Foundation creates free opportunities for young people across Metro Detroit, ages 3 to 18, to play sports, build academic skills, and take care of their mental health. No registration fee should ever keep a child on the sideline.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href="#programs">Explore Programs</a>
+        <a class="btn btn-outline" href="#how">Get Help for Your Child</a>
+      </div>
+    </div>
+    <img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=1000&q=80" alt="Young athletes running on a track">
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stats-inner">
+    <div><b>500+</b><span>Families in our network</span></div>
+    <div><b>$8,000+</b><span>Direct assistance given</span></div>
+    <div><b>Ages 3-18</b><span>Youth served</span></div>
+    <div><b>100% Free</b><span>Programs for families</span></div>
+  </div>
+</div>
+
+<section id="programs">
+  <div class="wrap">
+    <h2>Programs that meet kids where they are</h2>
+    <p class="sub">Sometimes that means helping a child get onto a team they already want to join. Other times it means introducing them to something they have never tried, like debate, cheer, or playing quarterback.</p>
+    <div class="cards">
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=900&q=80" alt="Youth football player">
+        <div class="card-body">
+          <span class="tag tag-sports">SPORTS</span>
+          <h3>I AM Quarterback Camp</h3>
+          <p>University of Michigan and Michigan State athletes teach Detroit-area youth the fundamentals of playing quarterback, side by side, on a college campus right here in Detroit.</p>
+          <p class="meta">With Quarterback University · University of Detroit Mercy</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1526676037777-05a232554f77?w=900&q=80" alt="Cheerleaders practicing">
+        <div class="card-body">
+          <span class="tag tag-sports">SPORTS</span>
+          <h3>I AM Cheer Camp</h3>
+          <p>Cheer fundamentals, teamwork, and leadership, plus real conversations about nutrition and mental wellness so young athletes learn to take care of themselves.</p>
+          <p class="meta">All skill levels welcome</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=900&q=80" alt="Students in a classroom discussion">
+        <div class="card-body">
+          <span class="tag tag-academic">ACADEMICS</span>
+          <h3>Detroit Debate</h3>
+          <p>Students in grades 5 to 12 research a topic, write an argument, and respond under pressure with a trained debate coach. Free catered breakfast included.</p>
+          <p class="meta">10-week format · Grades 5-12 · Every participant earns a trophy</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=900&q=80" alt="Yoga practice">
+        <div class="card-body">
+          <span class="tag tag-wellness">MENTAL WELLNESS</span>
+          <h3>Tied Together</h3>
+          <p>Young men in grades 8 to 12 talk with licensed therapists and try new ways of handling stress, from boxing at Jab's Gym to breathwork at The Trap Yoga Studio.</p>
+          <p class="meta">With Caleb's Kids · Grades 8-12</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1517649763962-0c623066013b?w=900&q=80" alt="Kids playing multiple sports">
+        <div class="card-body">
+          <span class="tag tag-sports">SPORTS</span>
+          <h3>I AM PLAY</h3>
+          <p>Our multi-sport after-school program lets young people try different sports and discover what they enjoy before their families commit to the cost of a league or camp.</p>
+          <p class="meta">Grant supported · In schools</p>
+        </div>
+      </article>
+      <article class="card">
+        <img src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=900&q=80" alt="Community volunteers helping children">
+        <div class="card-body">
+          <span class="tag tag-community">COMMUNITY</span>
+          <h3>313 Day Drawing</h3>
+          <p>Every 313 Day we open a drawing to young people across Detroit. The winner receives $313 toward their sports expenses, paid directly to their organization.</p>
+          <p class="meta">Open to youth outside our network too</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <h2>How families get support</h2>
+    <p class="sub">A program can be free and still be out of reach if a parent has to find a ride, buy equipment, or figure out breakfast before an early session. We think about the whole door, not just the fee.</p>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>Reach out</h3><p>Call or email us and tell us what your child needs, a registration fee, equipment, a camp, or a first try at something new.</p></div>
+      <div class="step"><b>2</b><h3>We get to know your family</h3><p>When a family comes to us for help with one thing, we take the time to get to know them, so support can grow right alongside your child.</p></div>
+      <div class="step"><b>3</b><h3>Your child plays, learns, grows</h3><p>Depending on the program, we help with transportation, meals, and sports expenses, so nothing stands between your child and the field, the mat, or the mic.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="story">
+  <div class="wrap story">
+    <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=1000&q=80" alt="Coach with young athletes">
+    <div>
+      <h2>It started with a pair of cleats</h2>
+      <p>Corey and Kierra Childs met in 2017 at the West Side Cubs Youth Organization in Detroit. He was a coach, she was the president. When a child needed cleats, Corey bought a pair. When a family needed a registration fee covered, Kierra handled it.</p>
+      <p>In 2021 they founded Childs Play Foundation, Inc. The name is a play on their last name, Childs. Today Kierra serves as Executive Director and Corey as President and COO, leading an organization that stays connected to families as their children grow.</p>
+      <p>From back-to-school events with StockX to adopting Forest Park, from the Pistons Neighbors Program to the annual Stocking Stuffer Drive, the mission stays the same: keep our word to Detroit families.</p>
+    </div>
+  </div>
+</section>
+
+<section class="events" id="events">
+  <div class="wrap">
+    <h2>Upcoming events</h2>
+    <p class="sub">Free for families. Follow us on social media for registration links and updates.</p>
+    <div class="event-row">
+      <div><h3>Stocking Stuffer Drive Christmas Party</h3><p>With Village to Village. Dinner, dancing, and gifts for children reunited with their families after foster care.</p></div>
+      <span class="event-date">December</span>
+    </div>
+    <div class="event-row">
+      <div><h3>313 Day Drawing</h3><p>$313 toward sports expenses for one Detroit young person, paid directly to their organization.</p></div>
+      <span class="event-date">March 13</span>
+    </div>
+    <div class="event-row">
+      <div><h3>MLB Pitch, Hit &amp; Run</h3><p>Free baseball and softball skills event for boys and girls ages 7 to 14 at Forest Park, 1432 E. Canfield St., Detroit.</p></div>
+      <span class="event-date">2026 Season</span>
+    </div>
+    <div class="event-row">
+      <div><h3>Father's Day at Forest Park</h3><p>Games, sports, music, and food for Detroit dads and their kids at Forest Park, 4225 Dequindre.</p></div>
+      <span class="event-date">June</span>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" id="donate">
+  <div class="wrap">
+    <h2>Help a Detroit kid get in the game</h2>
+    <p>Your gift covers registration fees, travel, equipment, meals, and camps, the real costs that keep too many children on the sideline. Every dollar stays with Detroit families.</p>
+    <a class="btn btn-gold" href="#contact">Donate Today</a>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="foot">
+    <div>
+      <h4>Childs Play Foundation, Inc.</h4>
+      <p>Free sports, academics, and mental wellness for Metro Detroit youth ages 3 to 18. Founded 2021 by Corey and Kierra Childs.</p>
+    </div>
+    <div>
+      <h4>Programs</h4>
+      <a href="#programs">I AM Quarterback Camp</a>
+      <a href="#programs">I AM Cheer Camp</a>
+      <a href="#programs">Detroit Debate</a>
+      <a href="#programs">Tied Together</a>
+      <a href="#programs">I AM PLAY</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <a href="tel:+13138586052">(313) 858-6052</a>
+      <a href="mailto:Contact@childsplayfoundation.org">Contact@childsplayfoundation.org</a>
+      <a href="https://www.instagram.com/childsplayfoundation">Instagram</a>
+      <a href="https://www.facebook.com/thechildsplayfoundation">Facebook</a>
+      <a href="https://www.linkedin.com/company/childs-play-foundation-inc">LinkedIn</a>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2026 Childs Play Foundation, Inc. Concept rebuild for portfolio purposes.</span>
+    <a class="builtby" href="https://lexissapphirestudio.com/">Built by Lexis Sapphire Studio</a>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var box=document.querySelector('.snow');
+  for(var i=0;i<40;i++){
+    var f=document.createElement('i');
+    var s=3+Math.random()*5;
+    f.style.width=s+'px';f.style.height=s+'px';
+    f.style.left=(Math.random()*100)+'vw';
+    f.style.animationDuration=(7+Math.random()*8)+'s';
+    f.style.animationDelay=(-Math.random()*10)+'s';
+    box.appendChild(f);
+  }
+})();
+</script>
+</body>
+</html>
