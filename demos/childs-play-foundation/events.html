@@ -246,17 +246,35 @@ btn.addEventListener('click',function(){box.classList.toggle('open');if(!greeted
 function say(text,who){var d=document.createElement('div');d.className='cp-msg '+(who==='bot'?'cp-bot':'cp-user');d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;}
 function answer(q){
 q=q.toLowerCase();
-if(q.includes('program')||q.includes('camp')||q.includes('cheer')||q.includes('quarterback'))return "We offer free programs for Metro Detroit youth ages 3 to 18: I AM Quarterback Camp, I AM Cheer Camp, Detroit Debate, Tied Together mentoring, and I AM PLAY multi-sport after-school. See the Programs section on our home page.";
-if(q.includes('debate'))return "Detroit Debate is for grades 5 to 12, 10 weeks, free catered breakfast, and every participant gets a trophy. Check the Detroit Debate page in the menu.";
-if(q.includes('tied')||q.includes('mentor')||q.includes('mental'))return "Tied Together is our male mentoring and mental health symposium with Caleb's Kids for ages 10 to 18, with grooming lessons, therapist conversations, and workouts with pro athletes.";
-if(q.includes('donat')||q.includes('give')||q.includes('money'))return "Thank you for thinking of our kids! You can donate securely with PayPal or Give Lively from the Donate section on our home page. $25 covers a set of cleats, $100 covers a camp registration.";
-if(q.includes('scholarship')||q.includes('apply')||q.includes('financial'))return "Our scholarship helps cover sports costs for low-income families. You will need one document (WIC, SNAP, Medicaid, DHS letter, or tax return with SSN blocked out). Full details are on the Scholarship Application page.";
-if(q.includes('event')||q.includes('313')||q.includes('stocking')||q.includes('christmas'))return "Coming up: our Stocking Stuffer Drive runs November 1 to December 18, 2026 for youth in foster care. Then the 313 Day Drawing on Saturday, March 13, 2027. See the Events page for all dates.";
-if(q.includes('contact')||q.includes('phone')||q.includes('call')||q.includes('email'))return "Call us at (313) 858-6052 or email Contact@childsplayfoundation.org. We would love to hear from you.";
-if(q.includes('cost')||q.includes('free')||q.includes('price'))return "Our programs are free for families. That is the whole point, no child sits out because of money.";
-if(q.includes('age')||q.includes('old'))return "We serve youth ages 3 to 18 across Metro Detroit.";
-if(q.includes('where')||q.includes('location')||q.includes('detroit'))return "We are based in Detroit and serve families across Metro Detroit. Many events happen at Forest Park, 1432 E. Canfield St.";
-if(q.includes('hi')||q.includes('hello')||q.includes('hey'))return "Hello! How can I help you today? Ask me about programs, events, scholarships, or donating.";
+function has(){for(var i=0;i<arguments.length;i++){if(q.includes(arguments[i]))return true;}return false;}
+if(has('quarterback','qb camp','football camp'))return "I AM Quarterback Camp is our free football skills camp for young athletes, with coaching, equipment help, and mentorship. Call (313) 858-6052 to get your child on the list for the next camp.";
+if(has('cheer'))return "I AM Cheer Camp teaches cheer fundamentals, tumbling, and confidence, free for families. Call (313) 858-6052 for the next session.";
+if(has('debate'))return "Detroit Debate is for grades 5 to 12, a 10-week program with free catered breakfast, research and public speaking skills, and a trophy for every participant. See the Detroit Debate page in the menu.";
+if(has('tied','mentor','mental health','symposium','tie a tie'))return "Tied Together is our male mentoring and mental health symposium with Caleb's Kids for ages 10 to 18. Young men learn grooming, how to tie a tie, coping skills from licensed therapists, and workout sessions with professional athletes.";
+if(has('i am play','after school','multi-sport','multisport'))return "I AM PLAY is our grant-supported multi-sport after-school program, keeping kids active, safe, and learning after the school day ends.";
+if(has('program','camp','sport','activity','activities'))return "We offer free programs for Metro Detroit youth ages 3 to 18: I AM Quarterback Camp, I AM Cheer Camp, Detroit Debate, Tied Together mentoring, and I AM PLAY multi-sport after-school. See the Programs section on our home page.";
+if(has('register','sign up','signup','enroll','join','get started'))return "To get started, call us at (313) 858-6052 or email Contact@childsplayfoundation.org and tell us what your child needs, a registration fee, equipment, a camp, or a first try at something new.";
+if(has('donat','give','contribute','sponsor','support us'))return "Thank you for thinking of our kids! Donate securely with PayPal or Give Lively from the Donate section on our home page. $25 covers a set of cleats, $50 covers equipment, $100 covers a camp registration, and $313 is our signature 313 Day gift.";
+if(has('cash app','cashapp','zelle','venmo'))return "For Cash App or Zelle giving, please call us at (313) 858-6052 and we will give you the current details so your gift lands safely.";
+if(has('scholarship','financial help','low income','afford'))return "Our scholarship helps cover sports costs for low-income families. You will need one document: WIC, SNAP, Medicaid, a DHS approval letter, or a previous year tax return with the social security number blocked out. Full details are on the Scholarship Application page.";
+if(has('stocking','christmas','toy','holiday','foster'))return "Our 4th Annual Stocking Stuffer Drive with Village to Village runs November 1 to December 18, 2026, gifting 60 to 70 youth in foster care reunited with their families. Drop off toys and toiletries at Team Rehab Ferndale, Gate to Glory Apostolic, or El Bethel Redford.";
+if(has('313'))return "The 313 Day Drawing is Saturday, March 13, 2027. The winner receives $313 toward sports expenses, paid directly to their organization.";
+if(has('pitch','hit','run','baseball','mlb'))return "MLB Pitch, Hit and Run is free for ages 7 to 14 at Forest Park, 1432 E. Canfield St. in Detroit, during the 2026 season.";
+if(has('father'))return "Father's Day at Forest Park is Sunday, June 20, 2027, a family day at 4225 Dequindre in Detroit.";
+if(has('event','upcoming','when','schedule','calendar'))return "Coming up: the Stocking Stuffer Drive through December 18, 2026, the 313 Day Drawing on March 13, 2027, MLB Pitch Hit and Run in the 2026 season, and Father's Day at Forest Park on June 20, 2027. See the Events page for details.";
+if(has('forest park','park','location','where','address'))return "Many of our events happen at Forest Park, 1432 E. Canfield St., Detroit, which we adopted and help care for. We serve families across Metro Detroit.";
+if(has('pistons','neighbors'))return "We are proud to be part of the Pistons Neighbors Program, bringing opportunities and resources to Detroit youth and families.";
+if(has('volunteer','help out','get involved'))return "We love volunteers! Call (313) 858-6052 or email Contact@childsplayfoundation.org and tell us how you would like to help, coaching, events, or mentoring.";
+if(has('partner','business','corporate'))return "Partners make this work possible, from StockX to Village to Village. To partner with us, call (313) 858-6052.";
+if(has('founder','who started','kierra','corey','team','who runs'))return "Childs Play Foundation was founded in 2021 by Kierra Childs, our Founder and Executive Director, and Corey Childs, our President, Co-Founder, and COO. They met in 2017 at West Side Cubs Youth Organization right here in Detroit.";
+if(has('obesity','health','statistics','stats'))return "Did you know? Childhood obesity rates have tripled in the U.S. over three decades. Today 1 in 6 children is obese and 1 in 3 is overweight or obese (CDC, 2021). That is why free, active programs matter.";
+if(has('ein','nonprofit','501','tax'))return "Childs Play Foundation, Inc. is a nonprofit organization, EIN 86-2707543.";
+if(has('cost','free','price','fee','pay'))return "Our programs are free for families. That is the whole point, no child sits out because of money.";
+if(has('age','old','ages'))return "We serve youth ages 3 to 18 across Metro Detroit. Detroit Debate is grades 5 to 12, Tied Together is ages 10 to 18, and Pitch Hit and Run is ages 7 to 14.";
+if(has('contact','phone','call','email','reach'))return "Call us at (313) 858-6052 or email Contact@childsplayfoundation.org. You can also find us on Instagram, Facebook, and LinkedIn.";
+if(has('instagram','facebook','social','follow'))return "Follow us on Instagram at @childsplayfoundation, on Facebook at thechildsplayfoundation, and on LinkedIn under Childs Play Foundation Inc.";
+if(has('hi','hello','hey','good morning','good afternoon'))return "Hello! How can I help you today? Ask me about programs, events, scholarships, volunteering, or donating.";
+if(has('thank'))return "You are so welcome. Thank you for caring about Detroit kids.";
 return "Great question. For that one, please call us at (313) 858-6052 or email Contact@childsplayfoundation.org and we will help you right away.";
 }
 form.addEventListener('submit',function(e){e.preventDefault();var v=input.value.trim();if(!v)return;say(v,'user');input.value='';setTimeout(function(){say(answer(v),'bot');},400);});
