@@ -83,6 +83,17 @@ footer a:hover{color:var(--gold)}
 .menu-btn span{display:block;width:20px;height:2px;background:var(--ink);position:relative}
 .menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:0;width:20px;height:2px;background:var(--ink)}
 .menu-btn span::before{top:-6px}.menu-btn span::after{top:6px}
+.give-card{background:#fff;border-radius:20px;max-width:640px;margin:0 auto;padding:28px;box-shadow:0 14px 40px rgba(18,34,74,.14);text-align:left}
+.toggle{display:flex;background:#eef2fb;border-radius:999px;padding:4px;margin-bottom:18px}
+.toggle button{flex:1;border:0;background:transparent;padding:10px;border-radius:999px;font-weight:800;cursor:pointer;color:#5b6b8c}
+.toggle button.on{background:var(--blue);color:#fff}
+.amts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.amts button{border:2px solid #dbe4f5;background:#fff;border-radius:14px;padding:14px 6px;font-weight:900;font-size:1.05rem;cursor:pointer;color:var(--ink)}
+.amts button.on{border-color:var(--red);background:#fff1f2;color:var(--red)}
+.impact{background:#fff8e6;border-radius:12px;padding:12px 16px;font-weight:600;color:#7a5b00;margin-bottom:16px}
+.give-actions{display:grid;gap:10px}
+.give-actions a{text-align:center}
+.secure-note{font-size:.85rem;color:#5b6b8c;text-align:center;margin-top:10px}
 .socials{display:flex;gap:14px;justify-content:center;margin:16px 0 8px}
 .socials a{display:inline-flex;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.12);align-items:center;justify-content:center;color:#fff}
 .socials a:hover{background:var(--gold);color:#12224a}
@@ -258,6 +269,34 @@ header{position:static}
   </div>
 </section>
 
+<section id="donate" style="background:linear-gradient(135deg,#12224a,#1d4ed8);color:#fff">
+<div class="wrap" style="text-align:center">
+<h2 style="color:#fff">Help a Detroit kid play, learn, and grow</h2>
+<p style="max-width:640px;margin:0 auto 26px;color:#dbe7ff">Your gift helps at-risk and marginalized boys and girls, ages 3 to 18, get access to sports programs, academic services, nutritional guidance, money management, and transportation. Every dollar stays in Metro Detroit.</p>
+<div class="give-card">
+<div class="toggle" role="tablist"><button class="on" onclick="setFreq(this,'once')">Give once</button><button onclick="setFreq(this,'monthly')">Give monthly</button></div>
+<div class="amts">
+<button onclick="setAmt(this,25)">$25</button>
+<button onclick="setAmt(this,50)">$50</button>
+<button class="on" onclick="setAmt(this,100)">$100</button>
+<button onclick="setAmt(this,250)">$250</button>
+<button onclick="setAmt(this,313)">$313</button>
+<button onclick="setAmt(this,0)">Other</button>
+</div>
+<div class="impact" id="impact">$100 covers a full season of league fees for one young athlete.</div>
+<div class="give-actions">
+<a class="btn btn-red" href="https://www.paypal.com/donate/?hosted_button_id=WEVJFHS2X2P98" target="_blank" rel="noopener">Donate with PayPal</a>
+<a class="btn" style="background:#12224a;color:#fff" href="https://secure.givelively.org/donate/childs-play-foundation-inc-detroit-mi" target="_blank" rel="noopener">Donate with Give Lively</a>
+</div>
+<p class="secure-note">Secure checkout through PayPal or Give Lively. Childs Play Foundation, Inc. is a Detroit nonprofit serving youth ages 3 to 18.</p>
+</div>
+</div>
+</section>
+<script>
+var impacts={25:'$25 puts a pair of cleats on a young athlete who needs them.',50:'$50 covers camp gear and a meal for one camper.',100:'$100 covers a full season of league fees for one young athlete.',250:'$250 funds a debate team member for a full season, breakfast included.',313:'$313 is a full 313 Day award toward one family\u2019s sports expenses.',0:'Every gift helps a Detroit kid play, learn, and grow.'};
+function setAmt(b,a){document.querySelectorAll('.amts button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');document.getElementById('impact').textContent=impacts[a];}
+function setFreq(b,f){document.querySelectorAll('.toggle button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');}
+</script>
 <footer id="contact">
   <div class="foot">
     <div>
