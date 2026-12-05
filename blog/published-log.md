@@ -10,6 +10,7 @@
 | 4 | 2026-11-29 | Why Your Artist Needs a Real Website, Not Just a Link in Bio | https://lexissapphirestudio.com/blog/artist-website-not-just-link-in-bio.html | 987 |
 | 5 | 2026-12-01 | What Should Be on an Artist's Website? The Checklist Managers Actually Use | https://lexissapphirestudio.com/blog/artist-website-checklist-for-managers.html | 985 |
 | 6 | 2026-12-03 | Your Client's Website Is Costing Them Fans (And How to Fix It) | https://lexissapphirestudio.com/blog/artist-website-costing-fans.html | 956 |
+| 7 | 2026-12-05 | The Real Cost of Not Having a Website in 2026 | https://lexissapphirestudio.com/blog/real-cost-of-not-having-a-website.html | 931 |
 
 ## Queued (pre-built, held off-site)
 
