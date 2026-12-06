@@ -1,0 +1,58 @@
+name: Agent Task
+description: A development assignment for one agent in the LS2 pipeline
+title: "[task] "
+labels: ["status:ready"]
+body:
+  - type: dropdown
+    id: owner
+    attributes:
+      label: Owning agent
+      description: Exactly one agent owns this issue. Add the matching agent label too.
+      options:
+        - ChatGPT (design / QA, via Risha relay)
+        - Codex (frontend implementation)
+        - Muse (full-stack / integrations)
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Task type
+      options:
+        - design
+        - build
+        - qa
+    validations:
+      required: true
+  - type: input
+    id: branch
+    attributes:
+      label: Branch target
+      description: Work branch and base. V4 work targets studio-v4-redesign.
+      placeholder: "feature/12-hero-redesign -> studio-v4-redesign"
+    validations:
+      required: true
+  - type: textarea
+    id: spec
+    attributes:
+      label: Specification
+      description: What to build or review. Link the design spec doc if one exists.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Checklist that must pass before this is done.
+      placeholder: |
+        - [ ] Criterion one
+        - [ ] Criterion two
+        - [ ] CI green
+        - [ ] Screenshots attached (desktop + mobile) for visual work
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Constraints and notes
+      description: Standing rules, files not to touch, deadline if any.
