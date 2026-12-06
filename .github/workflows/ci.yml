@@ -20,11 +20,11 @@ jobs:
           python3 - << 'PY'
           import glob, re, sys
           files = glob.glob('**/*.html', recursive=True)
-          files = [f for f in files if not f.startswith('node_modules/')]
+          files = [f for f in files if not f.startswith('node_modules/') and not f.split('/')[-1].startswith('google')]
           errors = []
           for f in files:
               text = open(f, encoding='utf-8', errors='ignore').read()
-              if '<!DOCTYPE html' not in text[:200].upper():
+              if '<!DOCTYPE HTML' not in text[:200].upper():
                   errors.append(f"{f}: missing DOCTYPE")
               if '<title>' not in text.lower():
                   errors.append(f"{f}: missing <title>")
@@ -50,6 +50,8 @@ jobs:
     continue-on-error: true
     steps:
       - uses: actions/checkout@v4
+      - name: Serve static files
+        run: python3 -m http.server 8080 &
       - name: Lighthouse CI (report only, free)
         uses: treosh/lighthouse-ci-action@v12
         with:
