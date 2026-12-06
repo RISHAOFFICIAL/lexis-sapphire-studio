@@ -3,50 +3,111 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Erisha Smith - iOS Developer Portfolio</title>
+<title>Risha Alexis - iOS Developer Portfolio</title>
 <link rel="icon" type="image/png" href="ls2-monogram.png">
 <meta name="description" content="Portfolio of iOS apps and websites built with Swift and SwiftUI.">
 <link rel="canonical" href="https://lexissapphirestudio.com/portfolio/">
-<meta property="og:title" content="Erisha Smith - iOS Developer Portfolio">
+<meta property="og:title" content="Risha Alexis - iOS Developer Portfolio">
 <meta property="og:description" content="Portfolio of iOS apps and websites built with Swift and SwiftUI.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lexissapphirestudio.com/portfolio/">
 <meta property="og:image" content="https://lexissapphirestudio.com/portfolio/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Erisha Smith - iOS Developer Portfolio">
+<meta name="twitter:title" content="Risha Alexis - iOS Developer Portfolio">
 <meta name="twitter:description" content="Portfolio of iOS apps and websites built with Swift and SwiftUI.">
 <meta name="twitter:image" content="https://lexissapphirestudio.com/portfolio/og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Bodoni+Moda:ital,opsz,wght@1,6..96,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/v4.css">
+<style>
+/* Portfolio page, V4 */
+.hero-content{max-width:1440px;margin:0 auto;padding-left:clamp(20px,5vw,96px);padding-right:clamp(20px,5vw,96px)}
+.hero-photo{width:180px;height:180px;object-fit:cover;border:1px solid var(--rule-dark);margin-bottom:28px}
+.hero-title{font-family:"Space Grotesk",system-ui,sans-serif;font-size:15px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--champagne);margin:0 0 20px}
+.hero-bio{font-size:19px;line-height:1.6;max-width:38em;color:#E8E4DA;margin:0 0 8px}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:16px;margin:28px 0 20px}
+.hero-tagline{font-family:"Bodoni Moda",Georgia,serif;font-style:italic;font-size:22px;color:var(--champagne);margin:0}
+.section-alt{background:var(--white)}
+.section-subtitle{color:var(--muted);font-size:18px;max-width:38em;margin:0 0 40px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{border:1px solid var(--rule-light);background:var(--white);padding:32px;min-width:0}
+.section-alt .card{background:var(--ivory)}
+.card-badge{display:inline-block;font-family:"Space Grotesk",system-ui,sans-serif;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sapphire);border:1px solid var(--sapphire);padding:4px 10px;margin-bottom:16px}
+.card h3{font-family:"Space Grotesk",system-ui,sans-serif;font-size:1.6rem;letter-spacing:-0.02em;margin:0 0 10px}
+.card-oneline{font-size:17px;margin:0 0 16px}
+.card-meta{display:grid;gap:10px;margin:0 0 16px;color:var(--muted);font-size:15px}
+.card-meta strong{color:var(--ink)}
+.card-links{display:flex;flex-wrap:wrap;gap:16px;margin:16px 0 0}
+.card-links a{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600;font-size:15px;color:var(--sapphire);text-decoration:underline;text-underline-offset:6px;display:inline-flex;align-items:center;min-height:44px}
+.screenshots{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
+.screenshots figure{margin:0;min-width:0}
+.screenshots img{width:100%;height:auto;border:1px solid var(--rule-light);cursor:pointer}
+.screenshots figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+.step{border:1px solid var(--rule-light);background:var(--white);padding:20px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.step-num{font-family:"Space Grotesk",system-ui,sans-serif;font-size:1.6rem;font-weight:700;color:var(--sapphire);line-height:1}
+.step-name{font-weight:600}
+.process-note{color:var(--muted);margin-top:24px}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px}
+.skill-group{border:1px solid var(--rule-light);background:var(--ivory);padding:24px;min-width:0}
+.skill-group h3{font-family:"Space Grotesk",system-ui,sans-serif;font-size:1.3rem;margin:0 0 10px}
+.skill-group p{color:var(--muted);margin:0}
+.lightbox{position:fixed;inset:0;background:rgba(10,18,32,.94);display:none;align-items:center;justify-content:center;z-index:1000}
+.lightbox.open{display:flex}
+.lightbox img{max-width:92vw;max-height:88vh}
+.lightbox-close{position:absolute;top:16px;right:16px;width:48px;height:48px;background:none;border:1px solid var(--champagne);color:var(--ivory);font-size:26px;cursor:pointer}
+.lightbox-hint{position:absolute;bottom:16px;left:0;right:0;text-align:center;color:#C9C2B2;font-size:14px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:14px 28px;font-family:"Space Grotesk",system-ui,sans-serif;font-size:16px;font-weight:700;letter-spacing:.03em;text-decoration:none;border:1px solid var(--sapphire);color:var(--sapphire);background:transparent}
+.btn:hover{background:var(--sapphire);color:var(--white)}
+.btn-primary{background:var(--sapphire);color:var(--white)}
+.btn-primary:hover{background:var(--midnight);border-color:var(--midnight)}
+.hero .btn.btn-primary{background:var(--ivory);color:var(--midnight);border-color:var(--ivory)}
+.hero .btn.btn-primary:hover{background:var(--champagne);border-color:var(--champagne)}
+.hero .btn,.hero .btn-secondary{color:var(--ivory);border-color:var(--champagne)}
+.hero .btn:hover{background:var(--champagne);color:var(--midnight)}
+@media (max-width:960px){.cards,.skills-grid{grid-template-columns:1fr}.process-steps{grid-template-columns:1fr 1fr}.screenshots{grid-template-columns:1fr 1fr}}
+</style>
 </head>
 <body>
-<div class="seasonal-banner">
-  <span class="seasonal-leaf">&#127809;</span>
-  <p>Happy Thanksgiving from Risha Alexis! Grateful for every app, every client, and every Detroit business I get to build for.</p>
-  <span class="seasonal-leaf">&#127809;</span>
-</div>
+<a class="skip-link" href="#main">Skip to main content</a>
 
-<nav class="nav">
-  <div class="nav-inner">
-    <a href="#" class="logo" aria-label="Risha Alexis home">
-      <img class="logo-mark" src="ls2-monogram.png" alt="" width="26" height="28">
-      <span>Risha Alexis · Portfolio</span>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="wordmark" href="/" aria-label="Lexis Sapphire Studio, home">
+      <img src="/ls2-badge.png" alt="" width="44" height="44">
+      <span class="wordmark-text"><strong>LEXIS SAPPHIRE.</strong><span>STUDIO</span></span>
     </a>
-    <div class="nav-links">
-      <a href="#apps">Apps</a>
-      <a href="#websites">Websites</a>
-      <a href="#process">Process</a>
-      <a href="#skills">Skills</a>
-      <a href="#contact">Contact</a>
-    </div>
+    <nav class="main-nav" aria-label="Primary">
+      <ul>
+        <li><a href="/solutions/">Solutions</a></li>
+        <li><a href="/industries/">Industries</a></li>
+        <li><a href="/work/">Our Work</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/blog/">Insights</a></li>
+      </ul>
+    </nav>
+    <a class="header-cta desktop" href="/intake/">Start a conversation</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
   </div>
-</nav>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+    <div class="wrap">
+      <ul>
+        <li><a href="/solutions/">Solutions</a></li>
+        <li><a href="/industries/">Industries</a></li>
+        <li><a href="/work/">Our Work</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/blog/">Insights</a></li>
+        <li><a href="/artists/">For Artists</a></li>
+      </ul>
+      <a class="header-cta" href="/intake/">Start a conversation</a>
+    </div>
+  </nav>
+</header>
 
 <header class="hero">
   <div class="hero-content">
-    <img class="hero-photo" src="risha-founder.jpg" alt="Risha Alexis, iOS developer in Detroit">
+    <img class="hero-photo" src="/risha-headshot.webp" alt="Risha Alexis, iOS developer in Detroit" width="360" height="360">
     <p class="hero-eyebrow">Portfolio · Detroit, Michigan</p>
     <h1>Risha Alexis</h1>
     <p class="hero-title">iOS Developer</p>
@@ -59,12 +120,12 @@
   </div>
 </header>
 
-<main>
+<main id="main">
 
 <section id="apps" class="section">
   <div class="container">
     <h2 class="section-title">Apps</h2>
-    <p class="section-subtitle">Seven apps, from Apple Foundations prototypes to live products.</p>
+    <p class="section-subtitle">Six apps, from Apple Foundations prototypes to live products.</p>
 
     <div class="cards">
 
@@ -91,31 +152,6 @@
 
       <article class="card">
         <div class="card-badge">iOS</div>
-        <h3>Venture Map</h3>
-        <p class="card-oneline">An iOS app helping a Detroit community leader log the neighborhoods he has served and visualize his reach on a map.</p>
-        <div class="card-meta">
-          <span><strong>Platform:</strong> iOS native, Swift/SwiftUI</span>
-          <span><strong>Backend:</strong> Prototype stage. Data model centers on neighborhood interaction logs rendered as map pins and regions.</span>
-          <span><strong>UX/UI:</strong> Built through the Foundations design process. Core insight from user research: Ron thinks in neighborhoods, not contacts. Deliberately scoped to one thing done well. The map is not a feature. The map is the app.</span>
-          <span><strong>Status:</strong> Presented October 2026. Team: Fantastic 3.0 (Risha, Ashton, Chris).</span>
-        </div>
-        <div class="screenshots">
-          <figure><img src="images/venture-map/welcome-splash.jpg" alt="Venture Map welcome splash screen" loading="lazy"><figcaption>Welcome</figcaption></figure>
-          <figure><img src="images/venture-map/home.jpg" alt="Venture Map home map showing neighborhood reach across Detroit" loading="lazy"><figcaption>Home map</figcaption></figure>
-          <figure><img src="images/venture-map/add-event.jpg" alt="Venture Map log event form" loading="lazy"><figcaption>Log Event</figcaption></figure>
-          <figure><img src="images/venture-map/search.jpg" alt="Venture Map search with recent searches" loading="lazy"><figcaption>Search</figcaption></figure>
-          <figure><img src="images/venture-map/search-results.jpg" alt="Venture Map search results" loading="lazy"><figcaption>Search results</figcaption></figure>
-          <figure><img src="images/venture-map/search-no-results.jpg" alt="Venture Map no results screen with log event option" loading="lazy"><figcaption>No results</figcaption></figure>
-          <figure><img src="images/venture-map/reach-overview.jpg" alt="Venture Map reach overview with top neighborhoods" loading="lazy"><figcaption>Reach overview</figcaption></figure>
-          <figure><img src="images/venture-map/edit-event.jpg" alt="Venture Map edit event screen" loading="lazy"><figcaption>Edit Event</figcaption></figure>
-        </div>
-        <div class="card-links">
-          <a href="https://github.com/RISHAOFFICIAL/venture-map" target="_blank" rel="noopener">GitHub</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div class="card-badge">iOS</div>
         <h3>Coffee Shop App</h3>
         <p class="card-oneline">A Detroit coffee shop directory plus personal visited log, so you never forget the name of a shop you loved months later.</p>
         <div class="card-meta">
@@ -134,7 +170,6 @@
         <h3>Beat the Meter</h3>
         <p class="card-oneline">Build a contest packet for a wrongful Detroit parking ticket: case check, evidence checklist, auto-drafted statement, deadlines, and reminders.</p>
         <div class="card-links">
-          <a href="https://rishaofficial.github.io/parking-ticket-fighter-landing-page/" target="_blank" rel="noopener">Live Site</a>
           <a href="https://github.com/RISHAOFFICIAL/parking-ticket-fighter-ios" target="_blank" rel="noopener">GitHub</a>
         </div>
         <div class="card-meta">
@@ -313,11 +348,47 @@
 
 </main>
 
-<footer class="footer">
-  <div class="container">
-    <p>Risha Alexis, iOS Developer, Detroit MI. Owner and founder of Lexis Sapphire Studio.</p>
-    <p class="footer-links"><a href="https://lexissapphirestudio.com/" target="_blank" rel="noopener">Studio Website</a> <a href="https://lexissapphirestudio.com/intake/" target="_blank" rel="noopener">Start a Project</a> <a href="https://www.instagram.com/lexis_sapphire_studio/" target="_blank" rel="noopener">Instagram</a> <a href="https://www.facebook.com/100095332503945" target="_blank" rel="noopener">Facebook</a> <a href="https://www.linkedin.com/company/144110114/" target="_blank" rel="noopener">LinkedIn</a> <a href="mailto:hello@lexissapphirestudio.com">hello@lexissapphirestudio.com</a></p>
-    <p class="seasonal-footer">Happy Thanksgiving! Grateful for our clients, our community, and the city we call home.</p>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-line">Born in Detroit.<br>Built for everywhere.</p>
+        <p class="footer-small">Lexis Sapphire Studio is a founder led digital and creative studio serving clients nationwide.</p>
+      </div>
+      <div>
+        <h3>Studio</h3>
+        <ul>
+          <li><a href="/solutions/">Solutions</a></li>
+          <li><a href="/industries/">Industries</a></li>
+          <li><a href="/work/">Our Work</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/blog/">Insights</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Start</h3>
+        <ul>
+          <li><a href="/intake/">Start a conversation</a></li>
+          <li><a href="/intake/">Submit an RFP</a></li>
+          <li><a href="/artists/">For Artists</a></li>
+          <li><a href="/refer/">Refer &amp; Earn</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Connect</h3>
+        <ul>
+          <li><a href="tel:+12487228198">(248) 722-8198</a></li>
+          <li><a href="mailto:lexissapphire@gmail.com">lexissapphire@gmail.com</a></li>
+          <li><a href="https://www.instagram.com/lexis_sapphire_studio/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/100095332503945" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.linkedin.com/company/144110114/" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Lexis Sapphire Studio. Detroit, Michigan.</span>
+      <span>Accessibility feedback: lexissapphire@gmail.com</span>
+    </div>
   </div>
 </footer>
 
@@ -328,6 +399,24 @@
   <div class="lightbox-hint">Tap anywhere to close</div>
 </div>
 
-<script src="script.js"></script>
+<script>
+(function(){
+  var lightbox=document.getElementById("lightbox");
+  var lightboxImg=document.getElementById("lightbox-img");
+  var lightboxClose=document.getElementById("lightbox-close");
+  if(!lightbox||!lightboxImg)return;
+  document.querySelectorAll(".screenshots img").forEach(function(img){
+    img.addEventListener("click",function(){
+      lightboxImg.src=img.src;lightboxImg.alt=img.alt;
+      lightbox.classList.add("open");document.body.style.overflow="hidden";
+    });
+  });
+  function closeLightbox(){lightbox.classList.remove("open");document.body.style.overflow="";}
+  lightbox.addEventListener("click",closeLightbox);
+  if(lightboxClose)lightboxClose.addEventListener("click",closeLightbox);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLightbox();});
+})();
+</script>
+<script src="/v4.js" defer></script>
 </body>
 </html>
