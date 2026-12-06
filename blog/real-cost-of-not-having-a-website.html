@@ -47,36 +47,148 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Bodoni+Moda:ital,opsz,wght@1,6..96,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/v4.css">
+<style>
+/* V4 bridge: legacy page classes restyled to the V4 system */
+.container{max-width:1440px;margin:0 auto;padding-left:clamp(20px,5vw,96px);padding-right:clamp(20px,5vw,96px)}
+.container-narrow{max-width:860px}
+.center{text-align:center;margin-top:32px}
+.section{padding:96px 0}
+.section-gray{background:var(--white)}
+.section-head{margin-bottom:48px}
+.section-head h2{margin-bottom:16px}
+.section-head p{color:var(--muted);font-size:18px;max-width:38em;margin:0}
+.hero h1{font-size:clamp(2.6rem,6vw,5.5rem)}
+.hero-inner{max-width:1440px;margin:0 auto;padding-left:clamp(20px,5vw,96px);padding-right:clamp(20px,5vw,96px)}
+.hero-eyebrow{font-family:"Space Grotesk",system-ui,sans-serif;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--champagne);margin:0 0 24px}
+.hero-sub{font-size:19px;line-height:1.6;max-width:38em;color:#E8E4DA;margin:0 0 24px}
+.hero-sub strong{color:var(--ivory)}
+.hero-ctas,.cta-links{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:32px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:14px 28px;font-family:"Space Grotesk",system-ui,sans-serif;font-size:16px;font-weight:700;letter-spacing:.03em;text-decoration:none;border:1px solid var(--sapphire);color:var(--sapphire);background:transparent}
+.btn:hover{background:var(--sapphire);color:var(--white)}
+.btn-primary{background:var(--sapphire);color:var(--white)}
+.btn-primary:hover{background:var(--midnight);border-color:var(--midnight)}
+.hero .btn.btn-primary,.cta .btn.btn-primary{background:var(--ivory);color:var(--midnight);border-color:var(--ivory)}
+.hero .btn.btn-primary:hover,.cta .btn.btn-primary:hover{background:var(--champagne);border-color:var(--champagne)}
+.hero .btn,.hero .btn-secondary{color:var(--ivory);border-color:var(--champagne)}
+.hero .btn:hover{background:var(--champagne);color:var(--midnight)}
+.cta .btn,.cta .btn-secondary{color:var(--white);border-color:var(--champagne)}
+.cta .btn:hover{background:var(--champagne);color:var(--midnight)}
+.cta{background:var(--sapphire);color:var(--white);padding:96px 0}
+.cta h2{color:var(--white)}
+.cta p{color:#E6ECF7;font-size:18px;max-width:38em}
+.cta a{color:var(--white)}
+.cta-alt{display:flex;flex-wrap:wrap;gap:8px 32px;margin-top:24px}
+.cta-alt a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.link-arrow{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600;font-size:15px;color:var(--sapphire);text-decoration:underline;text-underline-offset:6px;display:inline-flex;align-items:center;min-height:44px}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.service-card{border:1px solid var(--rule-light);background:var(--white);padding:32px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.section-gray .service-card{background:var(--ivory)}
+.service-eyebrow{font-family:"Space Grotesk",system-ui,sans-serif;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sapphire);margin:0}
+.service-card h3{font-family:"Space Grotesk",system-ui,sans-serif;font-size:1.5rem;letter-spacing:-0.02em;line-height:1.15;margin:0}
+.service-card p{color:var(--muted);margin:0;font-size:17px}
+.service-card .link-arrow{margin-top:auto}
+.service-example img{width:100%;height:220px;object-fit:cover;border:1px solid var(--rule-light)}
+@media (max-width:960px){.services-grid{grid-template-columns:1fr}}
+/* Refer */
+.refer-steps,.refer-rewards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:0 0 40px}
+.refer-step,.refer-reward{border:1px solid var(--rule-light);background:var(--white);padding:32px;min-width:0}
+.refer-step-num{font-family:"Space Grotesk",system-ui,sans-serif;font-size:2.2rem;font-weight:700;color:var(--sapphire);line-height:1}
+.refer-step h3{font-family:"Space Grotesk",system-ui,sans-serif;font-size:1.4rem;margin:14px 0 8px}
+.refer-step p{color:var(--muted);margin:0}
+.refer-reward-type{font-family:"Space Grotesk",system-ui,sans-serif;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sapphire);margin:0 0 8px}
+.refer-reward-amount{font-family:"Space Grotesk",system-ui,sans-serif;font-size:3rem;font-weight:700;color:var(--midnight);line-height:1;margin:0 0 8px}
+.refer-reward-detail{color:var(--muted);margin:0}
+.refer-bonus{border:1px solid var(--champagne);background:var(--white);padding:24px 32px;margin:0 0 8px;font-size:18px}
+@media (max-width:960px){.refer-steps,.refer-rewards{grid-template-columns:1fr}}
+/* Careers */
+.hiring{padding:96px 0}
+.hiring-roles{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:0 0 32px}
+.hiring-role{border:1px solid var(--rule-light);background:var(--white);padding:32px;min-width:0}
+.hiring-role h3{font-family:"Space Grotesk",system-ui,sans-serif;font-size:1.6rem;margin:0 0 8px}
+.hiring-meta{font-family:"Space Grotesk",system-ui,sans-serif;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sapphire);margin:0 0 16px}
+.hiring-role p{color:var(--muted)}
+.hiring-role .btn{margin-top:16px}
+.hiring-note{color:var(--muted)}
+.hiring-note a{color:var(--sapphire);font-weight:600}
+@media (max-width:960px){.hiring-roles{grid-template-columns:1fr}}
+/* Desk */
+.black-friday{background:var(--white);padding:96px 0}
+.bf-kicker{font-family:"Space Grotesk",system-ui,sans-serif;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sapphire);margin:0 0 16px}
+.bf-deals{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+.bf-deal{border:1px solid var(--rule-light);background:var(--ivory);padding:32px;display:flex;flex-direction:column;min-width:0}
+.bf-deal h3{font-family:"Space Grotesk",system-ui,sans-serif;font-size:1.6rem;margin:0 0 12px}
+.bf-deal p{color:var(--muted);margin:0 0 16px}
+.bf-price{font-family:"Space Grotesk",system-ui,sans-serif;font-size:1.9rem;font-weight:700;color:var(--sapphire);margin:0 0 20px}
+.bf-was{font-size:14px;font-weight:600;color:var(--muted)}
+.bf-deal .btn{margin-top:auto;align-self:flex-start}
+.bf-note{color:var(--muted);margin-top:24px}
+@media (max-width:960px){.bf-deals{grid-template-columns:1fr}}
+/* Blog */
+.blog-header{background:var(--midnight);color:var(--ivory);padding:96px 0 80px}
+.blog-header h1{font-size:clamp(2.6rem,6vw,5.5rem)}
+.blog-header-sub{font-size:19px;line-height:1.6;max-width:38em;color:#E8E4DA;margin:0}
+.blog-list{padding:80px 0}
+.blog-card{border-bottom:1px solid var(--rule-light);padding:36px 0}
+.blog-card:first-child{padding-top:0}
+.blog-card-meta{font-family:"Space Grotesk",system-ui,sans-serif;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sapphire);margin:0 0 12px}
+.blog-card h2{font-size:clamp(1.5rem,3vw,2.2rem);margin:0 0 12px}
+.blog-card h2 a{text-decoration:none}
+.blog-card h2 a:hover{color:var(--sapphire)}
+.blog-card-excerpt{color:var(--muted);font-size:17px;max-width:42em;margin:0 0 8px}
+.blog-post{padding:80px 0}
+.blog-post h1{font-size:clamp(2.2rem,5vw,4rem);margin:16px 0 20px}
+.blog-post-back{margin:0 0 24px}
+.blog-post-back a{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600;color:var(--sapphire);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.blog-post-meta{font-family:"Space Grotesk",system-ui,sans-serif;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sapphire);margin:0}
+.blog-post-dek{font-size:20px;line-height:1.55;color:var(--muted);margin:0 0 40px;max-width:38em}
+.blog-post p{margin:0 0 20px;max-width:42em}
+.blog-post h2{font-size:clamp(1.6rem,3.4vw,2.4rem);margin:48px 0 16px}
+.blog-post-cta{border:1px solid var(--rule-light);background:var(--white);padding:32px;margin:48px 0}
+.blog-post-cta h2{margin-top:0}
+.blog-post-share{color:var(--muted)}
+.blog-post-share a{color:var(--sapphire);font-weight:600}
+</style>
+
 </head>
 <body>
-<div class="seasonal-banner">
-  <span class="seasonal-leaf">&#10052;</span>
-  <p>Merry Christmas from Lexis Sapphire Studio! Wishing you joy, peace, and a brand new website under the tree.</p>
-  <span class="seasonal-leaf">&#10052;</span>
-</div>
+<a class="skip-link" href="#main">Skip to main content</a>
 
-<nav class="nav">
-  <div class="nav-inner">
-    <a href="../" class="logo" aria-label="Lexis Sapphire Studio home">
-      <img class="logo-mark" src="../ls2-monogram.png" alt="" width="26" height="28">
-      <span>Lexis Sapphire Studio</span>
+<header class="site-header">
+  <div class="wrap header-in">
+    <a class="wordmark" href="/" aria-label="Lexis Sapphire Studio, home">
+      <img src="/ls2-badge.png" alt="" width="44" height="44">
+      <span class="wordmark-text"><strong>LEXIS SAPPHIRE.</strong><span>STUDIO</span></span>
     </a>
-    <div class="nav-links">
-      <a href="../#services">Services</a>
-      <a href="../#work">Work</a>
-      <a href="https://lexissapphirestudio.com/artists/">For Artists</a>
-      <a href="../#process">Process</a>
-      <a href="../refer/">Refer &amp; Earn</a>
-      <a href="../#about">About</a>
-      <a href="./">Blog</a>
-    </div>
-    <a href="https://lexissapphirestudio.com/intake/" class="nav-cta">Hire Me</a>
+    <nav class="main-nav" aria-label="Primary">
+      <ul>
+        <li><a href="/solutions/">Solutions</a></li>
+        <li><a href="/industries/">Industries</a></li>
+        <li><a href="/work/">Our Work</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/blog/">Insights</a></li>
+      </ul>
+    </nav>
+    <a class="header-cta desktop" href="/intake/">Start a conversation</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
   </div>
-</nav>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile">
+    <div class="wrap">
+      <ul>
+        <li><a href="/solutions/">Solutions</a></li>
+        <li><a href="/industries/">Industries</a></li>
+        <li><a href="/work/">Our Work</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/blog/">Insights</a></li>
+        <li><a href="/artists/">For Artists</a></li>
+      </ul>
+      <a class="header-cta" href="/intake/">Start a conversation</a>
+    </div>
+  </nav>
+</header>
 
-<main>
+<main id="main">
   <article class="blog-post">
     <div class="container container-narrow">
       <p class="blog-post-back"><a href="./">&larr; Back to the Blog</a></p>
@@ -143,16 +255,50 @@
   </article>
 </main>
 
-<footer class="footer">
-  <div class="container">
-    <img src="../ls2-badge.png" alt="Lexis Sapphire Studio" class="footer-logo" width="120" height="115">
-    <p>Copyright &copy; 2026 Lexis Sapphire Studio. Built with care in Detroit.</p>
-    <p class="seasonal-footer">&#10052; Merry Christmas! Wishing you warmth, joy, and a wonderful new year. &#10052;</p>
-    <p class="footer-links"><a href="../#services">Services</a> <a href="../#work">Work</a> <a href="../#process">Process</a> <a href="../#about">About</a> <a href="./">Blog</a> <a href="https://lexissapphirestudio.com/intake/">Hire Me</a></p>
-    <p class="footer-links"><a href="https://www.instagram.com/lexis_sapphire_studio/" target="_blank" rel="noopener">Instagram</a> <a href="https://www.facebook.com/100095332503945" target="_blank" rel="noopener">Facebook</a> <a href="https://www.linkedin.com/company/144110114/" target="_blank" rel="noopener">LinkedIn</a> <a href="mailto:hello@lexissapphirestudio.com">hello@lexissapphirestudio.com</a></p>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-line">Born in Detroit.<br>Built for everywhere.</p>
+        <p class="footer-small">Lexis Sapphire Studio is a founder led digital and creative studio serving clients nationwide.</p>
+      </div>
+      <div>
+        <h3>Studio</h3>
+        <ul>
+          <li><a href="/solutions/">Solutions</a></li>
+          <li><a href="/industries/">Industries</a></li>
+          <li><a href="/work/">Our Work</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/blog/">Insights</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Start</h3>
+        <ul>
+          <li><a href="/intake/">Start a conversation</a></li>
+          <li><a href="/intake/">Submit an RFP</a></li>
+          <li><a href="/artists/">For Artists</a></li>
+          <li><a href="/refer/">Refer &amp; Earn</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Connect</h3>
+        <ul>
+          <li><a href="tel:+12487228198">(248) 722-8198</a></li>
+          <li><a href="mailto:lexissapphire@gmail.com">lexissapphire@gmail.com</a></li>
+          <li><a href="https://www.instagram.com/lexis_sapphire_studio/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/100095332503945" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.linkedin.com/company/144110114/" target="_blank" rel="noopener">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Lexis Sapphire Studio. Detroit, Michigan.</span>
+      <span>Accessibility feedback: lexissapphire@gmail.com</span>
+    </div>
   </div>
 </footer>
 
-<script src="../script.js"></script>
+<script src="/v4.js" defer></script>
 </body>
 </html>
