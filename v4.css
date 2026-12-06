@@ -161,3 +161,9 @@ h2{font-family:"Space Grotesk",system-ui,sans-serif;font-size:clamp(2rem,4.8vw,4
 @media (prefers-reduced-motion:reduce){
   .js .reveal{opacity:1;transform:none;transition:none}
 }
+
+/* Seasonal falling snowflakes (Risha signature, Dec 6 2026) */
+.snow-layer{position:fixed;inset:0;pointer-events:none;z-index:9999;overflow:hidden}
+.snowflake{position:absolute;top:-4vh;color:#fff;opacity:.85;animation:snow-fall linear infinite;text-shadow:0 0 6px rgba(23,60,121,.35)}
+@keyframes snow-fall{to{transform:translateY(108vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.snow-layer{display:none}}
