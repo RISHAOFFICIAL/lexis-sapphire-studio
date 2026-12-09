@@ -179,13 +179,31 @@ html{scroll-behavior:smooth}
 .iam{font-family:inherit!important;letter-spacing:.01em!important;font-size:1em!important;background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;color:#ffd166!important;-webkit-text-stroke:0!important}
 .hero h1{text-shadow:none!important}
 </style>
+<style id="cp-100-roadmap-fixes">
+.skip-link{position:absolute;left:16px;top:-80px;z-index:2000;background:#fff;color:#14213d;padding:12px 18px;border-radius:999px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.skip-link:focus{top:12px}
+:root{--red:#c81e2b;--green:#17756a}
+.sub,.meta,.stats span,.event-row p,.secure-note,.family-form .hint{color:#4b5d80!important}
+.cp-nav-links a{min-height:44px;display:inline-flex;align-items:center}
+.cp-foot-links a{min-height:44px;display:flex;align-items:center;padding:6px 0}
+.cp-socials a{min-height:44px;align-items:center}
+.car-dots button{width:44px;height:44px;background:transparent;position:relative}
+.car-dots button::after{content:"";position:absolute;inset:16px;border-radius:50%;background:#cbd5e1}
+.car-dots button.on{background:transparent}
+.car-dots button.on::after{background:#b91c1c}
+.yt-facade{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#101f42;color:#fff}
+.yt-facade img{width:100%;height:100%;object-fit:cover;opacity:.72}
+.yt-facade span{position:absolute;inset:0;display:grid;place-items:center;font:800 1.05rem/1.35 inherit;padding:24px;text-shadow:0 2px 12px #000}
+.donor-help{font-size:.9rem;color:#46587c;margin-top:14px}
+</style>
 </head><body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 
 <div class="snow" aria-hidden="true"></div>
 <div class="demo-bar">Preview website made for Childs Play Foundation by <a href="https://lexissapphirestudio.com/">Lexis Sapphire Studio</a>. This preview is not the official website yet and will move to the official domain at launch. <a href="https://childsplayfoundation.org/" target="_blank" rel="noopener">Visit the current official website</a>. Call the foundation to confirm before sending private papers.</div>
 <header class="cp-header">
   <div class="cp-nav">
-    <a class="cp-logo" href="index.html" aria-label="Childs Play Foundation home"><img src="img/logo.png" alt="Childs Play Foundation, Inc. Detroit"></a>
+    <a class="cp-logo" href="index.html" aria-label="Childs Play Foundation home"><img src="img/logo.png" alt="Childs Play Foundation, Inc. Detroit" width="800" height="201" decoding="async"></a>
     <button class="cp-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" onclick="var n=document.querySelector('.cp-nav-links');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))"><span aria-hidden="true"></span>Menu</button>
     <nav class="cp-nav-links" aria-label="Primary">
       <a href="index.html">Home</a>
@@ -200,25 +218,27 @@ html{scroll-behavior:smooth}
     <a class="cp-donate" href="index.html#donate">Donate</a>
   </div>
 </header>
+<main id="main-content">
 <div class="wrap">
-<img class="page-hero" src="img/site19.jpg" alt="Young man holding a shoe box with new cleats" loading="lazy" style="object-position:50% 12%">
+<img class="page-hero" src="img/site19.jpg" alt="Young man holding a shoe box with new cleats" loading="lazy" style="object-position:50% 12%" width="675" height="540" decoding="async">
 <h1>Tied Together</h1>
 <p><b>A Male Mentoring and Mental Health Event</b> presented by Childs Play Foundation and Caleb's Kids, helping young athletes with coping skills for their mental health. Call to ask about ages, dates, and place, and to get on the list.</p>
-<div class="card"><h3>Grooming Lessons</h3><p>Each athlete is provided with free ties and taught how to tie a tie. They learn the importance of male grooming and are provided with grooming tools from local small businesses.</p></div>
-<div class="card"><h3>Mental Health Conversations with Professional Athletes</h3><p>Athletes hear from professional athletes their methods on dealing with mental health in such a demanding field.</p></div>
-<div class="card"><h3>Conversations with a Licensed Therapist</h3><p>Athletes can speak with licensed therapists to discuss coping skills for stress, anxiety, and depression.</p></div>
-<div class="card"><h3>Workout Sessions and Yoga</h3><p>Athletes learn the proper way to work out with professional athletes, plus breathwork and yoga sessions.</p></div>
+<div class="card"><h2>Grooming Lessons</h2><p>Each athlete is provided with free ties and taught how to tie a tie. They learn the importance of male grooming and are provided with grooming tools from local small businesses.</p></div>
+<div class="card"><h2>Mental Health Conversations with Professional Athletes</h2><p>Athletes hear from professional athletes their methods on dealing with mental health in such a demanding field.</p></div>
+<div class="card"><h2>Conversations with a Licensed Therapist</h2><p>Athletes can speak with licensed therapists to discuss coping skills for stress, anxiety, and depression.</p></div>
+<div class="card"><h2>Workout Sessions and Yoga</h2><p>Athletes learn the proper way to work out with professional athletes, plus breathwork and yoga sessions.</p></div>
 <p>Interested in the next event? Call (313) 858-6052 or email Contact@childsplayfoundation.org.</p></div>
+</main>
 <footer class="cp-footer" id="contact">
   <div class="cp-foot">
     <div class="cp-foot-brand">
-      <img src="img/logo.png" alt="Childs Play Foundation, Inc. Detroit">
+      <img src="img/logo.png" alt="Childs Play Foundation, Inc. Detroit" width="800" height="201" decoding="async">
       <h2>Childs Play Foundation, Inc.</h2>
       <p>Free sports, academics, and mental wellness for Metro Detroit youth ages 3 to 18. Founded 2021 by Corey and Kierra Childs.</p>
       <span class="cp-ein">Nonprofit tax ID (EIN): 86-2707543</span>
     </div>
     <nav class="cp-foot-links" aria-label="Programs">
-      <h3>Programs</h3>
+      <h2>Programs</h2>
       <a href="index.html#programs">I AM Quarterback Camp</a>
       <a href="index.html#programs">I AM Cheer Camp</a>
       <a href="detroit-debate.html">Detroit Debate</a>
@@ -226,7 +246,7 @@ html{scroll-behavior:smooth}
       <a href="index.html#programs">I AM PLAY</a>
     </nav>
     <nav class="cp-foot-links" aria-label="Quick links">
-      <h3>Quick Links</h3>
+      <h2>Quick Links</h2>
       <a href="index.html">Home</a>
       <a href="index.html#story">Who We Are</a>
       <a href="events.html">Events</a>
@@ -237,7 +257,7 @@ html{scroll-behavior:smooth}
       <a href="terms.html">Terms &amp; Conditions</a>
     </nav>
     <div class="cp-foot-links">
-      <h3>Contact</h3>
+      <h2>Contact</h2>
       <a href="tel:+13138586052">(313) 858-6052</a>
       <a href="mailto:Contact@childsplayfoundation.org">Contact@childsplayfoundation.org</a>
       <div class="cp-socials" aria-label="Social media">

@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <link rel="icon" href="img/logo.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Childs Play Foundation, Inc. | Free Sports, Academics &amp; Mental Wellness for Detroit Youth</title>
 <meta name="description" content="Childs Play Foundation creates free opportunities for Metro Detroit youth ages 3 to 18 to play sports, build academic skills, and take care of their mental health.">
 <link rel="canonical" href="https://lexissapphirestudio.com/demos/childs-play-foundation/">
@@ -244,13 +245,32 @@ html{scroll-behavior:smooth}
 .iam{font-family:inherit!important;letter-spacing:.01em!important;font-size:1em!important;background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;color:#ffd166!important;-webkit-text-stroke:0!important}
 .hero h1{text-shadow:none!important}
 </style>
+<style id="cp-100-roadmap-fixes">
+.skip-link{position:absolute;left:16px;top:-80px;z-index:2000;background:#fff;color:#14213d;padding:12px 18px;border-radius:999px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.skip-link:focus{top:12px}
+:root{--red:#c81e2b;--green:#17756a}
+.sub,.meta,.stats span,.event-row p,.secure-note,.family-form .hint{color:#4b5d80!important}
+.cp-nav-links a{min-height:44px;display:inline-flex;align-items:center}
+.cp-foot-links a{min-height:44px;display:flex;align-items:center;padding:6px 0}
+.cp-socials a{min-height:44px;align-items:center}
+.car-dots button{width:44px;height:44px;background:transparent;position:relative}
+.car-dots button::after{content:"";position:absolute;inset:16px;border-radius:50%;background:#cbd5e1}
+.car-dots button.on{background:transparent}
+.car-dots button.on::after{background:#b91c1c}
+.yt-facade{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#101f42;color:#fff}
+.yt-facade img{width:100%;height:100%;object-fit:cover;opacity:.72}
+.yt-facade span{position:absolute;inset:0;display:grid;place-items:center;font:800 1.05rem/1.35 inherit;padding:24px;text-shadow:0 2px 12px #000}
+.donor-help{font-size:.9rem;color:#46587c;margin-top:14px}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"NGO","name":"Childs Play Foundation, Inc.","url":"https://lexissapphirestudio.com/demos/childs-play-foundation/","logo":"https://lexissapphirestudio.com/demos/childs-play-foundation/img/logo.png","email":"Contact@childsplayfoundation.org","telephone":"+1-313-858-6052","taxID":"86-2707543","foundingDate":"2021","areaServed":"Metro Detroit","founder":[{"@type":"Person","name":"Kierra Childs"},{"@type":"Person","name":"Corey Childs"}],"sameAs":["https://www.instagram.com/childsplayfoundation/","https://www.facebook.com/thechildsplayfoundation","https://www.linkedin.com/company/childs-play-foundation-inc","https://childsplayfoundation.org/"]}</script>
 </head>
 <body id="top">
+<a class="skip-link" href="#main-content">Skip to main content</a>
 <div class="snow" aria-hidden="true"></div>
 <div class="demo-bar">Preview website made for Childs Play Foundation by <a href="https://lexissapphirestudio.com/">Lexis Sapphire Studio</a>. This preview is not the official website yet and will move to the official domain at launch. <a href="https://childsplayfoundation.org/" target="_blank" rel="noopener">Visit the current official website</a>. Call the foundation to confirm before sending private papers.</div>
 <header class="cp-header">
   <div class="cp-nav">
-    <a class="cp-logo" href="index.html" aria-label="Childs Play Foundation home"><img src="img/logo.png" alt="Childs Play Foundation, Inc. Detroit"></a>
+    <a class="cp-logo" href="index.html" aria-label="Childs Play Foundation home"><img src="img/logo.png" alt="Childs Play Foundation, Inc. Detroit" width="800" height="201" decoding="async"></a>
     <button class="cp-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" onclick="var n=document.querySelector('.cp-nav-links');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))"><span aria-hidden="true"></span>Menu</button>
     <nav class="cp-nav-links" aria-label="Primary">
       <a href="index.html">Home</a>
@@ -265,6 +285,7 @@ html{scroll-behavior:smooth}
     <a class="cp-donate" href="index.html#donate">Donate</a>
   </div>
 </header>
+<main id="main-content">
 
 <div class="hero">
   <div class="hero-inner">
@@ -276,7 +297,7 @@ html{scroll-behavior:smooth}
         <a class="btn btn-outline" href="contact.html">Get Help for Your Child</a>
       </div>
     </div>
-    <img src="img/qb-camp.jpg" alt="I AM Quarterback Camp participant at Childs Play Foundation camp">
+    <img fetchpriority="high" src="img/qb-camp.jpg" alt="I AM Quarterback Camp participant at Childs Play Foundation camp" width="576" height="576" decoding="async">
   </div>
 </div>
 
@@ -294,7 +315,7 @@ html{scroll-behavior:smooth}
     <p class="sub">Sometimes that means helping a child get onto a team they already want to join. Other times it means introducing them to something they have never tried, like debate, cheer, or playing quarterback.</p>
     <div class="cards">
       <article class="card">
-        <img loading="lazy" src="img/cheer2.jpg" style="object-position:bottom" alt="Young quarterback holding a football overhead at I AM Quarterback Camp">
+        <img loading="lazy" src="img/cheer2.jpg" style="object-position:bottom" alt="Young quarterback holding a football overhead at I AM Quarterback Camp" width="640" height="640" decoding="async">
         <div class="card-body">
           <span class="tag tag-sports">SPORTS</span>
           <h3>I AM Quarterback Camp</h3>
@@ -304,7 +325,7 @@ html{scroll-behavior:smooth}
         </div>
       </article>
       <article class="card">
-        <img loading="lazy" src="img/site22.jpg" alt="Cheer athlete tumbling during I AM Cheer Camp">
+        <img loading="lazy" src="img/site22.jpg" alt="Cheer athlete tumbling during I AM Cheer Camp" width="1200" height="675" decoding="async">
         <div class="card-body">
           <span class="tag tag-sports">SPORTS</span>
           <h3>I AM Cheer Camp</h3>
@@ -314,7 +335,7 @@ html{scroll-behavior:smooth}
         </div>
       </article>
       <article class="card">
-        <img loading="lazy" src="img/debate3.jpg" alt="Detroit Debate competition, Childs Play Foundation">
+        <img loading="lazy" src="img/debate3.jpg" alt="Detroit Debate competition, Childs Play Foundation" width="640" height="640" decoding="async">
         <div class="card-body">
           <span class="tag tag-academic">ACADEMICS</span>
           <h3>Detroit Debate</h3>
@@ -324,7 +345,7 @@ html{scroll-behavior:smooth}
         </div>
       </article>
       <article class="card">
-        <img loading="lazy" src="img/site19.jpg" style="object-position:center" alt="Tied Together male mentoring and mental health event">
+        <img loading="lazy" src="img/site19.jpg" style="object-position:center" alt="Tied Together male mentoring and mental health event" width="675" height="540" decoding="async">
         <div class="card-body">
           <span class="tag tag-wellness">MENTAL WELLNESS</span>
           <h3>Tied Together</h3>
@@ -334,7 +355,7 @@ html{scroll-behavior:smooth}
         </div>
       </article>
       <article class="card">
-        <img loading="lazy" src="img/play.jpg" style="object-position:center" alt="Young athlete holding a football during an I AM PLAY program">
+        <img loading="lazy" src="img/play.jpg" style="object-position:center" alt="Young athlete holding a football during an I AM PLAY program" width="576" height="553" decoding="async">
         <div class="card-body">
           <span class="tag tag-sports">SPORTS</span>
           <h3>I AM PLAY</h3>
@@ -344,7 +365,7 @@ html{scroll-behavior:smooth}
         </div>
       </article>
       <article class="card">
-        <img loading="lazy" src="img/site15.jpg" alt="313 Day with Childs Play Foundation">
+        <img loading="lazy" src="img/site15.jpg" alt="313 Day with Childs Play Foundation" width="800" height="600" decoding="async">
         <div class="card-body">
           <span class="tag tag-community">COMMUNITY</span>
           <h3>313 Day Drawing</h3>
@@ -395,7 +416,7 @@ html{scroll-behavior:smooth}
 </section>
 <section id="story">
   <div class="wrap story">
-    <img loading="lazy" src="img/founders-site.jpg" style="object-position:top" alt="Corey and Kierra Childs, founders of Childs Play Foundation">
+    <img loading="lazy" src="img/founders-site.jpg" style="object-position:top" alt="Corey and Kierra Childs, founders of Childs Play Foundation" width="1000" height="943" decoding="async">
     <div>
       <h2>It started with a pair of cleats</h2>
       <p>Corey and Kierra Childs met in 2017 at the West Side Cubs Youth Organization in Detroit. He was a coach, she was the president. When a child needed cleats, Corey bought a pair. When a family needed a registration fee covered, Kierra handled it.</p>
@@ -428,7 +449,8 @@ html{scroll-behavior:smooth}
 <section id="watch">
 <div class="wrap">
 <h2>Watch our story</h2>
-<div class="yt-wrap"><iframe src="https://www.youtube-nocookie.com/embed/LtzKZTnuwrw" title="StockX teams up with Childs Play Foundation in Detroit" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>
+<div class="yt-wrap"><button class="yt-facade" type="button" data-youtube-id="LtzKZTnuwrw" aria-label="Play video: StockX teams up with Childs Play Foundation in Detroit"><img src="img/qb-camp.jpg" alt="" width="576" height="576" loading="lazy" decoding="async"><span>Play video: StockX teams up with Childs Play Foundation in Detroit</span></button></div>
+<script>document.querySelectorAll('[data-youtube-id]').forEach(function(b){b.addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+b.dataset.youtubeId+'?autoplay=1';f.title='StockX teams up with Childs Play Foundation in Detroit';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';f.allowFullscreen=true;b.replaceWith(f);f.focus();});});</script>
 <p class="sub">StockX teams up with Alex Orji, Ben Hall, and Childs Play to show love in Detroit.</p>
 </div>
 </section>
@@ -492,13 +514,15 @@ html{scroll-behavior:smooth}
 <a class="btn" style="background:#12224a;color:#fff" href="https://secure.givelively.org/donate/childs-play-foundation-inc-detroit-mi" target="_blank" rel="noopener">Donate with Give Lively</a>
 </div>
 <p class="secure-note">PayPal and Give Lively handle the donation payment. Give Lively is a donation website for nonprofits. Childs Play Foundation, Inc. is a Detroit nonprofit serving youth ages 3 to 18.</p>
+<p class="donor-help">Questions about a receipt, monthly giving, employer matching, sponsorship, or another way to give? Call <a href="tel:+13138586052">(313) 858-6052</a> or email <a href="mailto:Contact@childsplayfoundation.org">Contact@childsplayfoundation.org</a>. Nonprofit tax ID (EIN): 86-2707543.</p>
 </div>
 </div>
 </section>
+</main>
 <footer class="cp-footer" id="contact">
   <div class="cp-foot">
     <div class="cp-foot-brand">
-      <img src="img/logo.png" alt="Childs Play Foundation, Inc. Detroit">
+      <img src="img/logo.png" alt="Childs Play Foundation, Inc. Detroit" width="800" height="201" decoding="async">
       <h2>Childs Play Foundation, Inc.</h2>
       <p>Free sports, academics, and mental wellness for Metro Detroit youth ages 3 to 18. Founded 2021 by Corey and Kierra Childs.</p>
       <span class="cp-ein">Nonprofit tax ID (EIN): 86-2707543</span>

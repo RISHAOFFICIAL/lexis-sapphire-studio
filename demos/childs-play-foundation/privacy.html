@@ -179,13 +179,31 @@ html{scroll-behavior:smooth}
 .iam{font-family:inherit!important;letter-spacing:.01em!important;font-size:1em!important;background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;color:#ffd166!important;-webkit-text-stroke:0!important}
 .hero h1{text-shadow:none!important}
 </style>
+<style id="cp-100-roadmap-fixes">
+.skip-link{position:absolute;left:16px;top:-80px;z-index:2000;background:#fff;color:#14213d;padding:12px 18px;border-radius:999px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.skip-link:focus{top:12px}
+:root{--red:#c81e2b;--green:#17756a}
+.sub,.meta,.stats span,.event-row p,.secure-note,.family-form .hint{color:#4b5d80!important}
+.cp-nav-links a{min-height:44px;display:inline-flex;align-items:center}
+.cp-foot-links a{min-height:44px;display:flex;align-items:center;padding:6px 0}
+.cp-socials a{min-height:44px;align-items:center}
+.car-dots button{width:44px;height:44px;background:transparent;position:relative}
+.car-dots button::after{content:"";position:absolute;inset:16px;border-radius:50%;background:#cbd5e1}
+.car-dots button.on{background:transparent}
+.car-dots button.on::after{background:#b91c1c}
+.yt-facade{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#101f42;color:#fff}
+.yt-facade img{width:100%;height:100%;object-fit:cover;opacity:.72}
+.yt-facade span{position:absolute;inset:0;display:grid;place-items:center;font:800 1.05rem/1.35 inherit;padding:24px;text-shadow:0 2px 12px #000}
+.donor-help{font-size:.9rem;color:#46587c;margin-top:14px}
+</style>
 </head><body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
 
 <div class="snow" aria-hidden="true"></div>
 <div class="demo-bar">Preview website made for Childs Play Foundation by <a href="https://lexissapphirestudio.com/">Lexis Sapphire Studio</a>. This preview is not the official website yet and will move to the official domain at launch. <a href="https://childsplayfoundation.org/" target="_blank" rel="noopener">Visit the current official website</a>. Call the foundation to confirm before sending private papers.</div>
 <header class="cp-header">
   <div class="cp-nav">
-    <a class="cp-logo" href="index.html" aria-label="Childs Play Foundation home"><img src="img/logo.png" alt="Childs Play Foundation, Inc. Detroit"></a>
+    <a class="cp-logo" href="index.html" aria-label="Childs Play Foundation home"><img src="img/logo.png" alt="Childs Play Foundation, Inc. Detroit" width="800" height="201" decoding="async"></a>
     <button class="cp-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" onclick="var n=document.querySelector('.cp-nav-links');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))"><span aria-hidden="true"></span>Menu</button>
     <nav class="cp-nav-links" aria-label="Primary">
       <a href="index.html">Home</a>
@@ -200,6 +218,7 @@ html{scroll-behavior:smooth}
     <a class="cp-donate" href="index.html#donate">Donate</a>
   </div>
 </header>
+<main id="main-content">
 <div class="wrap">
 <h1>Privacy Policy</h1>
 <div class="card">
@@ -208,10 +227,11 @@ html{scroll-behavior:smooth}
 <p>To ask about your information, or to have it corrected or removed, contact us at <a href="tel:+13138586052">(313) 858-6052</a> or <a href="mailto:Contact@childsplayfoundation.org">Contact@childsplayfoundation.org</a>.</p>
 </div>
 </div>
+</main>
 <footer class="cp-footer" id="contact">
   <div class="cp-foot">
     <div class="cp-foot-brand">
-      <img src="img/logo.png" alt="Childs Play Foundation, Inc. Detroit">
+      <img src="img/logo.png" alt="Childs Play Foundation, Inc. Detroit" width="800" height="201" decoding="async">
       <h2>Childs Play Foundation, Inc.</h2>
       <p>Free sports, academics, and mental wellness for Metro Detroit youth ages 3 to 18. Founded 2021 by Corey and Kierra Childs.</p>
       <span class="cp-ein">Nonprofit tax ID (EIN): 86-2707543</span>
