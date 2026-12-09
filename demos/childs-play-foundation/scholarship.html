@@ -307,17 +307,17 @@ html{scroll-behavior:smooth}
 </script>
 <style>
 #cp-chat-btn{position:fixed;right:18px;bottom:18px;z-index:10000;background:#e63946;color:#fff;border:0;border-radius:999px;padding:14px 20px;font-weight:800;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25);font-size:.95rem}
-#cp-chat{position:fixed;right:18px;bottom:76px;z-index:10000;width:min(340px,92vw);background:#fff;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.3);overflow:hidden;display:none;flex-direction:column}
+#cp-chat{position:fixed;right:18px;bottom:76px;z-index:10000;width:min(340px,calc(100vw - 24px));max-height:calc(100dvh - 96px);background:#fff;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.3);overflow:hidden;display:none;flex-direction:column}
 #cp-chat.open{display:flex}
 #cp-chat-head{background:#12224a;color:#fff;padding:10px 10px 10px 16px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:12px}
 #cp-chat-close{flex:0 0 auto;width:40px;height:40px;border:0;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-size:1.5rem;line-height:1;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 #cp-chat-close:hover{background:rgba(255,255,255,.3)}
-#cp-chat-log{padding:14px;height:260px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;font-size:.92rem}
+#cp-chat-log{padding:14px;height:min(260px,42dvh);min-height:150px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;font-size:.92rem}
 .cp-msg{padding:9px 12px;border-radius:14px;max-width:85%}
 .cp-bot{background:#f1f5f9;align-self:flex-start}
 .cp-user{background:#e63946;color:#fff;align-self:flex-end}
 #cp-chat-form{display:flex;border-top:1px solid #e5e7eb}
-#cp-chat-input{flex:1;border:0;padding:12px;font-size:.95rem}
+#cp-chat-input{flex:1;min-width:0;border:0;padding:12px;font-size:16px}
 #cp-chat-send{background:#12224a;color:#fff;border:0;padding:0 18px;font-weight:800;cursor:pointer}
 .cp-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
 .cp-chip{background:#fef3c7;border:1px solid #f4a259;border-radius:999px;padding:5px 11px;font-size:.8rem;cursor:pointer}
@@ -338,7 +338,7 @@ html{scroll-behavior:smooth}
 (function(){
 var btn=document.getElementById('cp-chat-btn'),closeBtn=document.getElementById('cp-chat-close'),box=document.getElementById('cp-chat'),log=document.getElementById('cp-chat-log'),form=document.getElementById('cp-chat-form'),input=document.getElementById('cp-chat-input');
 var greeted=false;
-function setChat(open){box.classList.toggle('open',open);btn.setAttribute('aria-expanded',open?'true':'false');btn.textContent=open?'Close chat \u2715':'Chat with us';btn.setAttribute('aria-label',open?'Close chat':'Chat with us');if(open){if(!greeted){greeted=true;say("Hi there! Welcome to Childs Play Foundation. Ask me about our free programs, events, scholarships, or donating.",'bot');}input.focus();}}btn.addEventListener('click',function(){setChat(!box.classList.contains('open'));});closeBtn.addEventListener('click',function(){setChat(false);btn.focus();});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('open')){setChat(false);btn.focus();}});
+function setChat(open){box.classList.toggle('open',open);btn.setAttribute('aria-expanded',open?'true':'false');btn.textContent=open?'Close chat \u2715':'Chat with us';btn.setAttribute('aria-label',open?'Close chat':'Chat with us');if(open){if(!greeted){greeted=true;say("Hi there! Welcome to Childs Play Foundation. Ask me about our free programs, events, scholarships, or donating.",'bot');}if(window.matchMedia("(hover:hover) and (pointer:fine)").matches)input.focus({preventScroll:true});}}btn.addEventListener('click',function(){setChat(!box.classList.contains('open'));});closeBtn.addEventListener('click',function(){setChat(false);btn.focus();});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('open')){setChat(false);btn.focus();}});
 function say(text,who){var d=document.createElement('div');d.className='cp-msg '+(who==='bot'?'cp-bot':'cp-user');d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;}
 function answer(q){
 q=q.toLowerCase();
