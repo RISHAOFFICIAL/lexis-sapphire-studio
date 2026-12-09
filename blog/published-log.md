@@ -12,6 +12,7 @@
 | 6 | 2026-12-03 | Your Client's Website Is Costing Them Fans (And How to Fix It) | https://lexissapphirestudio.com/blog/artist-website-costing-fans.html | 956 |
 | 7 | 2026-12-05 | The Real Cost of Not Having a Website in 2026 | https://lexissapphirestudio.com/blog/real-cost-of-not-having-a-website.html | 931 |
 | 8 | 2026-12-07 | Website vs. Instagram: Why You Need Both (and How They Work Together) | https://lexissapphirestudio.com/blog/website-vs-instagram.html | 1191 |
+| 9 | 2026-12-09 | 5 Detroit Businesses That Grew With a Real Website | https://lexissapphirestudio.com/blog/detroit-businesses-grew-with-real-website.html | 1160 |
 
 ## Queued (pre-built, held off-site)
 
