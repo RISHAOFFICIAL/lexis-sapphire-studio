@@ -71,6 +71,18 @@ h1 .accent{color:var(--champagne);font-size:.92em}
   .hero-grid{grid-template-columns:1fr;gap:40px}
 }
 
+/* Small-business path */
+.small-business-cta{background:var(--white);border-bottom:1px solid var(--rule-light);padding:48px 0}
+.small-business-cta-in{display:flex;align-items:center;justify-content:space-between;gap:24px 48px}
+.small-business-cta h2{font-size:clamp(1.75rem,3.2vw,2.75rem);margin:0}
+.small-business-cta .btn-solid{flex:0 0 auto;background:var(--sapphire);border-color:var(--sapphire);color:var(--white)}
+.small-business-cta .btn-solid:hover{background:var(--midnight);border-color:var(--midnight);color:var(--ivory)}
+@media (max-width:768px){
+  .small-business-cta{padding:40px 0}
+  .small-business-cta-in{align-items:flex-start;flex-direction:column}
+  .small-business-cta .btn-solid{justify-content:center;width:100%}
+}
+
 /* Sections */
 section{padding:112px 0}
 @media (max-width:768px){section{padding:64px 0}}
