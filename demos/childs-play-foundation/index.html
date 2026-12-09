@@ -198,6 +198,34 @@ footer.cp-footer{background:#101f42;color:#cbd8f2;padding:56px 24px 0;text-align
  .cp-foot-bottom{align-items:flex-start;flex-direction:column;gap:6px}
 }
 </style>
+<style id="cp-flow-fixes">
+html{scroll-behavior:smooth}
+:focus-visible{outline:3px solid #f4a259;outline-offset:3px;border-radius:4px}
+.legal{scroll-margin-top:96px;background:#fff}
+.card{position:relative}
+.program-next{display:inline-flex;align-items:center;gap:6px;margin-top:4px;color:#c81e2b;font-weight:800}
+.program-next::after{content:"";position:absolute;inset:0}
+.program-next:hover{text-decoration:underline}
+.impact-examples{text-align:left;margin-bottom:18px}
+.impact-examples h3{color:#14213d;font-size:1rem;margin-bottom:10px}
+.impact-examples ul{list-style:none;display:grid;gap:8px}
+.impact-examples li{background:#fff8e6;border-radius:12px;padding:10px 14px;color:#5c4700}
+.impact-examples b{color:#14213d}
+.checkout-note{font-size:.9rem;color:#46587c;margin:0 0 16px}
+.family-form{display:grid;gap:16px;text-align:left}
+.family-form label{display:grid;gap:6px;font-weight:750;color:#14213d}
+.family-form input,.family-form select,.family-form textarea{width:100%;border:1px solid #cbd5e1;border-radius:12px;padding:12px 14px;font:inherit;background:#fff;color:#14213d}
+.family-form textarea{min-height:130px;resize:vertical}
+.family-form .hint{font-size:.88rem;font-weight:500;color:#5b6b8c}
+.next-steps{padding-left:22px;display:grid;gap:8px}
+.action-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.car-pause{border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;border-radius:999px;padding:8px 14px;font-weight:750;cursor:pointer}
+@media (prefers-reduced-motion: reduce){
+ html{scroll-behavior:auto}
+ .snow{display:none!important}
+ *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
 </head>
 <body id="top">
 <div class="snow" aria-hidden="true"></div>
@@ -225,7 +253,7 @@ footer.cp-footer{background:#101f42;color:#cbd8f2;padding:56px 24px 0;text-align
       <p>Childs Play Foundation creates free opportunities for young people across Metro Detroit, ages 3 to 18, to play sports, build academic skills, and take care of their mental health. No registration fee should ever keep a child on the sideline.</p>
       <div class="hero-ctas">
         <a class="btn btn-gold" href="#programs">Explore Programs</a>
-        <a class="btn btn-outline" href="#how">Get Help for Your Child</a>
+        <a class="btn btn-outline" href="contact.html">Get Help for Your Child</a>
       </div>
     </div>
     <img src="img/qb-camp.jpg" alt="I AM Quarterback Camp participant at Childs Play Foundation camp">
@@ -252,6 +280,7 @@ footer.cp-footer{background:#101f42;color:#cbd8f2;padding:56px 24px 0;text-align
           <h3>I AM Quarterback Camp</h3>
           <p>University of Michigan and Michigan State athletes teach Detroit-area youth the fundamentals of playing quarterback, side by side, on a college campus right here in Detroit.</p>
           <p class="meta">With Quarterback University · University of Detroit Mercy</p>
+          <a class="program-next" href="contact.html?program=quarterback-camp" aria-label="Ask about I AM Quarterback Camp">Ask about this camp <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
       <article class="card">
@@ -261,6 +290,7 @@ footer.cp-footer{background:#101f42;color:#cbd8f2;padding:56px 24px 0;text-align
           <h3>I AM Cheer Camp</h3>
           <p>Cheer fundamentals, teamwork, and leadership, plus real conversations about nutrition and mental wellness so young athletes learn to take care of themselves.</p>
           <p class="meta">All skill levels welcome</p>
+          <a class="program-next" href="contact.html?program=cheer-camp" aria-label="Ask about I AM Cheer Camp">Ask about this camp <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
       <article class="card">
@@ -270,6 +300,7 @@ footer.cp-footer{background:#101f42;color:#cbd8f2;padding:56px 24px 0;text-align
           <h3>Detroit Debate</h3>
           <p>Students in grades 5 to 12 research a topic, write an argument, and respond under pressure with a trained debate coach. Free catered breakfast included.</p>
           <p class="meta">10-week format · Grades 5-12 · Every participant earns a trophy</p>
+          <a class="program-next" href="detroit-debate.html" aria-label="View Detroit Debate details">View program details <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
       <article class="card">
@@ -277,8 +308,9 @@ footer.cp-footer{background:#101f42;color:#cbd8f2;padding:56px 24px 0;text-align
         <div class="card-body">
           <span class="tag tag-wellness">MENTAL WELLNESS</span>
           <h3>Tied Together</h3>
-          <p>Young men in grades 8 to 12 talk with licensed therapists and try new ways of handling stress, from boxing at Jab's Gym to breathwork at The Trap Yoga Studio.</p>
-          <p class="meta">With Caleb's Kids · Grades 8-12</p>
+          <p>Young men talk with licensed therapists and try new ways of handling stress, from boxing at Jab's Gym to breathwork at The Trap Yoga Studio.</p>
+          <p class="meta">With Caleb's Kids · Mentoring and mental wellness</p>
+          <a class="program-next" href="tied-together.html" aria-label="View Tied Together details">View program details <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
       <article class="card">
@@ -288,6 +320,7 @@ footer.cp-footer{background:#101f42;color:#cbd8f2;padding:56px 24px 0;text-align
           <h3>I AM PLAY</h3>
           <p>Our multi-sport after-school program lets young people try different sports and discover what they enjoy before their families commit to the cost of a league or camp.</p>
           <p class="meta">Grant supported · In schools</p>
+          <a class="program-next" href="contact.html?program=i-am-play" aria-label="Ask about I AM PLAY">Ask about this program <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
       <article class="card">
@@ -297,6 +330,7 @@ footer.cp-footer{background:#101f42;color:#cbd8f2;padding:56px 24px 0;text-align
           <h3>313 Day Drawing</h3>
           <p>Every 313 Day we open a drawing to young people across Detroit. The winner receives $313 toward their sports expenses, paid directly to their organization.</p>
           <p class="meta">Open to youth outside our network too</p>
+          <a class="program-next" href="events.html" aria-label="View 313 Day Drawing event details">View event details <span aria-hidden="true">&rarr;</span></a>
         </div>
       </article>
     </div>
@@ -317,14 +351,26 @@ footer.cp-footer{background:#101f42;color:#cbd8f2;padding:56px 24px 0;text-align
         <button class="car-btn" onclick="carMove(-1)" aria-label="Previous step">&#8249;</button>
         <div class="car-dots" id="carDots"><button class="on" onclick="carGo(0)" aria-label="Step 1"></button><button onclick="carGo(1)" aria-label="Step 2"></button><button onclick="carGo(2)" aria-label="Step 3"></button></div>
         <button class="car-btn" onclick="carMove(1)" aria-label="Next step">&#8250;</button>
+        <button class="car-pause" id="carPause" type="button" aria-pressed="false">Pause automatic steps</button>
       </div>
     </div>
     <script>
-    var carIdx=0;
+    var carIdx=0,carTimer=null,carPaused=false;
+    var carReduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function carGo(i){carIdx=(i+3)%3;document.getElementById('carTrack').style.transform='translateX(-'+(carIdx*100)+'%)';var d=document.querySelectorAll('#carDots button');d.forEach(function(b,j){b.classList.toggle('on',j===carIdx)});}
     function carMove(n){carGo(carIdx+n);}
-    setInterval(function(){carMove(1);},5500);
+    function carStart(){if(carReduced||carPaused||carTimer)return;carTimer=setInterval(function(){carMove(1);},5500);}
+    function carStop(){if(carTimer){clearInterval(carTimer);carTimer=null;}}
+    var carousel=document.querySelector('.carousel'),carPause=document.getElementById('carPause');
+    carousel.addEventListener('mouseenter',carStop);
+    carousel.addEventListener('mouseleave',carStart);
+    carousel.addEventListener('focusin',carStop);
+    carousel.addEventListener('focusout',function(){setTimeout(function(){if(!carousel.contains(document.activeElement))carStart();},0);});
+    carPause.addEventListener('click',function(){carPaused=!carPaused;carPause.setAttribute('aria-pressed',carPaused?'true':'false');carPause.textContent=carPaused?'Resume automatic steps':'Pause automatic steps';if(carPaused)carStop();else carStart();});
+    if(carReduced){carPause.hidden=true;}
+    carStart();
     </script>
+<p style="text-align:center;margin-top:28px"><a class="btn btn-gold" href="contact.html">Start family intake</a></p>
   </div>
 </section>
 <section id="story">
@@ -394,39 +440,33 @@ footer.cp-footer{background:#101f42;color:#cbd8f2;padding:56px 24px 0;text-align
       <span class="event-date">Saturday, March 13, 2027</span>
     </div>
     <div class="event-row">
-      <div><h3>MLB Pitch, Hit &amp; Run</h3><p>Free baseball and softball skills event for boys and girls ages 7 to 14 at Forest Park, 1432 E. Canfield St., Detroit.</p></div>
+      <div><h3>MLB Pitch, Hit &amp; Run</h3><p>Free baseball and softball skills event for boys and girls ages 7 to 14 at Forest Park in Detroit.</p></div>
       <span class="event-date">2026 Season · Ages 7-14</span>
     </div>
     <div class="event-row">
-      <div><h3>Father's Day at Forest Park</h3><p>Games, sports, music, and food for Detroit dads and their kids at Forest Park, 4225 Dequindre.</p></div>
+      <div><h3>Father's Day at Forest Park</h3><p>Games, sports, music, and food for Detroit dads and their kids at Forest Park in Detroit.</p></div>
       <span class="event-date">Sunday, June 20, 2027</span>
     </div>
   </div>
 </section>
 
-<section class="cta-band">
-  <div class="wrap">
-    <h2>Help a Detroit kid get in the game</h2>
-    <p>Your gift covers registration fees, travel, equipment, meals, and camps, the real costs that keep too many children on the sideline. Every dollar stays with Detroit families.</p>
-    <a class="btn btn-gold" href="#donate">Donate Today</a>
-  </div>
-</section>
 
 <section id="donate" style="background:linear-gradient(135deg,#12224a,#1d4ed8);color:#fff">
 <div class="wrap" style="text-align:center">
 <h2 style="color:#fff">Help a Detroit kid play, learn, and grow</h2>
 <p style="max-width:640px;margin:0 auto 26px;color:#dbe7ff">Your gift helps at-risk and marginalized boys and girls, ages 3 to 18, get access to sports programs, academic services, nutritional guidance, money management, and transportation. Every dollar stays in Metro Detroit.</p>
 <div class="give-card">
-<div class="toggle" role="tablist"><button class="on" onclick="setFreq(this,'once')">Give once</button><button onclick="setFreq(this,'monthly')">Give monthly</button></div>
-<div class="amts">
-<button onclick="setAmt(this,25)">$25</button>
-<button onclick="setAmt(this,50)">$50</button>
-<button class="on" onclick="setAmt(this,100)">$100</button>
-<button onclick="setAmt(this,250)">$250</button>
-<button onclick="setAmt(this,313)">$313</button>
-<button onclick="setAmt(this,0)">Other</button>
+<div class="impact-examples">
+<h3>Examples of what gifts can cover</h3>
+<ul>
+<li><b>$25</b> can put a pair of cleats on a young athlete who needs them.</li>
+<li><b>$50</b> can cover camp gear and a meal for one camper.</li>
+<li><b>$100</b> can cover a full season of league fees for one young athlete.</li>
+<li><b>$250</b> can help fund a debate team member for a season, breakfast included.</li>
+<li><b>$313</b> matches a full 313 Day award toward one family&rsquo;s sports expenses.</li>
+</ul>
 </div>
-<div class="impact" id="impact">$100 covers a full season of league fees for one young athlete.</div>
+<p class="checkout-note">Choose your gift amount, and one-time or monthly giving where available, on the secure PayPal or Give Lively checkout page.</p>
 <div class="give-actions">
 <a class="btn btn-red" href="https://www.paypal.com/donate/?hosted_button_id=WEVJFHS2X2P98" target="_blank" rel="noopener">Donate with PayPal</a>
 <a class="btn" style="background:#12224a;color:#fff" href="https://secure.givelively.org/donate/childs-play-foundation-inc-detroit-mi" target="_blank" rel="noopener">Donate with Give Lively</a>
@@ -435,12 +475,7 @@ footer.cp-footer{background:#101f42;color:#cbd8f2;padding:56px 24px 0;text-align
 </div>
 </div>
 </section>
-<script>
-var impacts={25:'$25 puts a pair of cleats on a young athlete who needs them.',50:'$50 covers camp gear and a meal for one camper.',100:'$100 covers a full season of league fees for one young athlete.',250:'$250 funds a debate team member for a full season, breakfast included.',313:'$313 is a full 313 Day award toward one family\u2019s sports expenses.',0:'Every gift helps a Detroit kid play, learn, and grow.'};
-function setAmt(b,a){document.querySelectorAll('.amts button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');document.getElementById('impact').textContent=impacts[a];}
-function setFreq(b,f){document.querySelectorAll('.toggle button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');}
-</script>
-<section id="privacy" class="legal" hidden>
+<section id="privacy" class="legal">
 <div class="wrap">
 <h2>Privacy Policy</h2>
 <p class="sub">Childs Play Foundation, Inc. respects the privacy of the families we serve. Information you share with us, such as your name, phone number, email address, and details about your child's program needs, is used only to provide services, respond to your messages, and share program updates you ask for.</p>
@@ -448,7 +483,7 @@ function setFreq(b,f){document.querySelectorAll('.toggle button').forEach(functi
 <p class="sub">To ask about your information, or to have it corrected or removed, contact us at (313) 858-6052 or Contact@childsplayfoundation.org.</p>
 </div>
 </section>
-<section id="terms" class="legal" hidden>
+<section id="terms" class="legal">
 <div class="wrap">
 <h2>Terms &amp; Conditions</h2>
 <p class="sub">Programs offered by Childs Play Foundation, Inc. are provided at no cost to families, subject to availability, age requirements, and program capacity. Registration does not guarantee placement in every program.</p>
@@ -500,6 +535,7 @@ function setFreq(b,f){document.querySelectorAll('.toggle button').forEach(functi
 
 <script>
 (function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   var box=document.querySelector('.snow');
   for(var i=0;i<40;i++){
     var f=document.createElement('i');
@@ -513,9 +549,15 @@ function setFreq(b,f){document.querySelectorAll('.toggle button').forEach(functi
 })();
 </script>
 <script>
-document.querySelectorAll('a[href="#privacy"],a[href="#terms"]').forEach(function(a){
-a.addEventListener('click',function(e){e.preventDefault();var s=document.querySelector(a.getAttribute('href'));document.querySelectorAll('.legal').forEach(function(x){x.hidden=true});s.hidden=false;s.scrollIntoView({behavior:'smooth'});});
-});
+(function(){
+function showLegalFromHash(){
+  if(window.location.hash!=='#privacy'&&window.location.hash!=='#terms')return;
+  var section=document.querySelector(window.location.hash);
+  if(section){requestAnimationFrame(function(){section.scrollIntoView();section.setAttribute('tabindex','-1');section.focus({preventScroll:true});});}
+}
+window.addEventListener('hashchange',showLegalFromHash);
+showLegalFromHash();
+})();
 </script>
 <style>
 #cp-chat-btn{position:fixed;right:18px;bottom:18px;z-index:10000;background:#e63946;color:#fff;border:0;border-radius:999px;padding:14px 20px;font-weight:800;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.25);font-size:.95rem}
@@ -532,10 +574,10 @@ a.addEventListener('click',function(e){e.preventDefault();var s=document.querySe
 .cp-chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 14px 10px}
 .cp-chip{background:#fef3c7;border:1px solid #f4a259;border-radius:999px;padding:5px 11px;font-size:.8rem;cursor:pointer}
 </style>
-<button id="cp-chat-btn" aria-label="Chat with us">Chat with us</button>
+<button id="cp-chat-btn" type="button" aria-label="Chat with us" aria-expanded="false" aria-controls="cp-chat">Chat with us</button>
 <div id="cp-chat" role="dialog" aria-label="Childs Play Foundation chat">
 <div id="cp-chat-head">Childs Play Foundation</div>
-<div id="cp-chat-log"></div>
+<div id="cp-chat-log" role="log" aria-live="polite" aria-atomic="false"></div>
 <div class="cp-chips">
 <button class="cp-chip" data-q="What programs do you offer?">Programs</button>
 <button class="cp-chip" data-q="How do I donate?">Donate</button>
@@ -548,7 +590,7 @@ a.addEventListener('click',function(e){e.preventDefault();var s=document.querySe
 (function(){
 var btn=document.getElementById('cp-chat-btn'),box=document.getElementById('cp-chat'),log=document.getElementById('cp-chat-log'),form=document.getElementById('cp-chat-form'),input=document.getElementById('cp-chat-input');
 var greeted=false;
-btn.addEventListener('click',function(){box.classList.toggle('open');if(!greeted){greeted=true;say("Hi there! Welcome to Childs Play Foundation. Ask me about our free programs, events, scholarships, or donating.",'bot');}});
+function setChat(open){box.classList.toggle('open',open);btn.setAttribute('aria-expanded',open?'true':'false');if(open){if(!greeted){greeted=true;say("Hi there! Welcome to Childs Play Foundation. Ask me about our free programs, events, scholarships, or donating.",'bot');}input.focus();}}btn.addEventListener('click',function(){setChat(!box.classList.contains('open'));});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&box.classList.contains('open')){setChat(false);btn.focus();}});
 function say(text,who){var d=document.createElement('div');d.className='cp-msg '+(who==='bot'?'cp-bot':'cp-user');d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;}
 function answer(q){
 q=q.toLowerCase();
@@ -556,7 +598,7 @@ function has(){for(var i=0;i<arguments.length;i++){if(q.includes(arguments[i]))r
 if(has('quarterback','qb camp','football camp'))return "I AM Quarterback Camp is our free football skills camp for young athletes, with coaching, equipment help, and mentorship. Call (313) 858-6052 to get your child on the list for the next camp.";
 if(has('cheer'))return "I AM Cheer Camp teaches cheer fundamentals, tumbling, and confidence, free for families. Call (313) 858-6052 for the next session.";
 if(has('debate'))return "Detroit Debate is for grades 5 to 12, a 10-week program with free catered breakfast, research and public speaking skills, and a trophy for every participant. See the Detroit Debate page in the menu.";
-if(has('tied','mentor','mental health','symposium','tie a tie'))return "Tied Together is our male mentoring and mental health symposium with Caleb's Kids for ages 10 to 18. Young men learn grooming, how to tie a tie, coping skills from licensed therapists, and workout sessions with professional athletes.";
+if(has('tied','mentor','mental health','symposium','tie a tie'))return "Tied Together is our male mentoring and mental health symposium with Caleb's Kids for young men. Young men learn grooming, how to tie a tie, coping skills from licensed therapists, and workout sessions with professional athletes.";
 if(has('i am play','after school','multi-sport','multisport'))return "I AM PLAY is our grant-supported multi-sport after-school program, keeping kids active, safe, and learning after the school day ends.";
 if(has('program','camp','sport','activity','activities'))return "We offer free programs for Metro Detroit youth ages 3 to 18: I AM Quarterback Camp, I AM Cheer Camp, Detroit Debate, Tied Together mentoring, and I AM PLAY multi-sport after-school. See the Programs section on our home page.";
 if(has('register','sign up','signup','enroll','join','get started'))return "To get started, call us at (313) 858-6052 or email Contact@childsplayfoundation.org and tell us what your child needs, a registration fee, equipment, a camp, or a first try at something new.";
@@ -565,10 +607,10 @@ if(has('cash app','cashapp','zelle','venmo'))return "For Cash App or Zelle givin
 if(has('scholarship','financial help','low income','afford'))return "Our scholarship helps cover sports costs for low-income families. You will need one document: WIC, SNAP, Medicaid, a DHS approval letter, or a previous year tax return with the social security number blocked out. Full details are on the Scholarship Application page.";
 if(has('stocking','christmas','toy','holiday','foster'))return "Our 4th Annual Stocking Stuffer Drive with Village to Village runs November 1 to December 18, 2026, gifting 60 to 70 youth in foster care reunited with their families. Drop off toys and toiletries at Team Rehab Ferndale, Gate to Glory Apostolic, or El Bethel Redford.";
 if(has('313'))return "The 313 Day Drawing is Saturday, March 13, 2027. The winner receives $313 toward sports expenses, paid directly to their organization.";
-if(has('pitch','hit','run','baseball','mlb'))return "MLB Pitch, Hit and Run is free for ages 7 to 14 at Forest Park, 1432 E. Canfield St. in Detroit, during the 2026 season.";
-if(has('father'))return "Father's Day at Forest Park is Sunday, June 20, 2027, a family day at 4225 Dequindre in Detroit.";
+if(has('pitch','hit','run','baseball','mlb'))return "MLB Pitch, Hit and Run is free for ages 7 to 14 at Forest Park in Detroit, during the 2026 season.";
+if(has('father'))return "Father's Day at Forest Park is Sunday, June 20, 2027, a family day at Forest Park in Detroit.";
 if(has('event','upcoming','when','schedule','calendar'))return "Coming up: the Stocking Stuffer Drive through December 18, 2026, the 313 Day Drawing on March 13, 2027, MLB Pitch Hit and Run in the 2026 season, and Father's Day at Forest Park on June 20, 2027. See the Events page for details.";
-if(has('forest park','park','location','where','address'))return "Many of our events happen at Forest Park, 1432 E. Canfield St., Detroit, which we adopted and help care for. We serve families across Metro Detroit.";
+if(has('forest park','park','location','where','address'))return "Many of our events happen at Forest Park in Detroit, which we adopted and help care for. We serve families across Metro Detroit.";
 if(has('pistons','neighbors'))return "We are proud to be part of the Pistons Neighbors Program, bringing opportunities and resources to Detroit youth and families.";
 if(has('volunteer','help out','get involved'))return "We love volunteers! Call (313) 858-6052 or email Contact@childsplayfoundation.org and tell us how you would like to help, coaching, events, or mentoring.";
 if(has('partner','business','corporate'))return "Partners make this work possible, from StockX to Village to Village. To partner with us, call (313) 858-6052.";
@@ -576,7 +618,7 @@ if(has('founder','who started','kierra','corey','team','who runs'))return "Child
 if(has('obesity','health','statistics','stats'))return "Did you know? Childhood obesity rates have tripled in the U.S. over three decades. Today 1 in 6 children is obese and 1 in 3 is overweight or obese (CDC, 2021). That is why free, active programs matter.";
 if(has('ein','nonprofit','501','tax'))return "Childs Play Foundation, Inc. is a nonprofit organization, EIN 86-2707543.";
 if(has('cost','free','price','fee','pay'))return "Our programs are free for families. That is the whole point, no child sits out because of money.";
-if(has('age','old','ages'))return "We serve youth ages 3 to 18 across Metro Detroit. Detroit Debate is grades 5 to 12, Tied Together is ages 10 to 18, and Pitch Hit and Run is ages 7 to 14.";
+if(has('age','old','ages'))return "We serve youth ages 3 to 18 across Metro Detroit. Detroit Debate is grades 5 to 12, and Pitch Hit and Run is ages 7 to 14. Call us to confirm current Tied Together eligibility.";
 if(has('contact','phone','call','email','reach'))return "Call us at (313) 858-6052 or email Contact@childsplayfoundation.org. You can also find us on Instagram, Facebook, and LinkedIn.";
 if(has('instagram','facebook','social','follow'))return "Follow us on Instagram at @childsplayfoundation, on Facebook at thechildsplayfoundation, and on LinkedIn under Childs Play Foundation Inc.";
 if(has('hi','hello','hey','good morning','good afternoon'))return "Hello! How can I help you today? Ask me about programs, events, scholarships, volunteering, or donating.";
