@@ -77,7 +77,7 @@ h2{font-size:clamp(1.6rem,3vw,2.3rem);font-weight:900;margin-bottom:10px}
 .step h3{margin:8px 0;font-size:1.15rem}
 .step p{color:#cfdcf5;font-size:.95rem}
 .story{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
-.story img{border-radius:20px;aspect-ratio:4/3;object-fit:cover}
+.story img{border-radius:20px;aspect-ratio:4/3;object-fit:cover}.story img.founders-photo{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;object-position:center}
 .story p{color:#46587c;margin-bottom:14px}
 .events{background:var(--paper)}
 .event-row{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:18px 0;border-bottom:1px solid #eee}
@@ -416,7 +416,7 @@ html{scroll-behavior:smooth}
 </section>
 <section id="story">
   <div class="wrap story">
-    <img loading="lazy" src="img/founders-site.jpg" style="object-position:top" alt="Corey and Kierra Childs, founders of Childs Play Foundation" width="1000" height="943" decoding="async">
+    <img class="founders-photo" loading="lazy" src="img/founders-site.jpg" alt="Corey and Kierra Childs, founders of Childs Play Foundation" width="1000" height="943" decoding="async">
     <div>
       <h2>It started with a pair of cleats</h2>
       <p>Corey and Kierra Childs met in 2017 at the West Side Cubs Youth Organization in Detroit. He was a coach, she was the president. When a child needed cleats, Corey bought a pair. When a family needed a registration fee covered, Kierra handled it.</p>
