@@ -109,7 +109,7 @@ header.cp-header{background:rgba(255,255,255,.97);border-bottom:1px solid #dbe3f
 .cp-nav-links a:hover,.cp-nav-links a[aria-current="page"]{color:#c81e2b;border-bottom-color:#c81e2b}
 .cp-donate{display:inline-flex;align-items:center;justify-content:center;background:#d92332;color:#fff!important;padding:10px 22px;border-radius:999px;font-weight:800;line-height:1;box-shadow:0 6px 16px rgba(217,35,50,.22)}
 .cp-donate:hover{background:#b91c2c;transform:translateY(-1px)}
-.cp-menu-btn{display:none;background:#fff;border:1px solid #cbd5e1;border-radius:10px;width:42px;height:42px;cursor:pointer;align-items:center;justify-content:center;flex:0 0 auto}
+.cp-menu-btn{display:none;background:#fff;border:1px solid #cbd5e1;border-radius:10px;min-width:82px;height:42px;padding:0 12px;gap:8px;cursor:pointer;align-items:center;justify-content:center;flex:0 0 auto;font:inherit;font-weight:800;color:#14213d}
 .cp-menu-btn span{display:block;width:19px;height:2px;background:#14213d;position:relative}
 .cp-menu-btn span::before,.cp-menu-btn span::after{content:"";position:absolute;left:0;width:19px;height:2px;background:#14213d}
 .cp-menu-btn span::before{top:-6px}.cp-menu-btn span::after{top:6px}
@@ -137,7 +137,9 @@ footer.cp-footer{background:#101f42;color:#cbd8f2;padding:56px 24px 0;text-align
 @media(max-width:900px){.cp-foot{grid-template-columns:1fr 1fr;gap:34px}}
 @media(max-width:560px){
  .demo-bar{font-size:.68rem;padding:6px 12px}
- .cp-logo img{height:38px}
+ .cp-nav{padding:10px 12px;gap:10px}
+ .cp-logo img{height:34px}
+ .cp-menu-btn{min-width:74px;padding:0 10px}
  .cp-donate{padding:9px 16px;font-size:.9rem}
  footer.cp-footer{padding:44px 20px 0}
  .cp-foot{grid-template-columns:1fr;gap:30px;padding-bottom:34px}
@@ -180,12 +182,13 @@ html{scroll-behavior:smooth}
 </head><body>
 
 <div class="snow" aria-hidden="true"></div>
-<div class="demo-bar">Concept rebuild by <a href="https://lexissapphirestudio.com/">Lexis Sapphire Studio</a> for portfolio purposes. Not the official Childs Play Foundation website.</div>
+<div class="demo-bar">Preview website made for Childs Play Foundation by <a href="https://lexissapphirestudio.com/">Lexis Sapphire Studio</a>. This is not the official website yet. Call the foundation to confirm before sending private papers.</div>
 <header class="cp-header">
   <div class="cp-nav">
     <a class="cp-logo" href="index.html" aria-label="Childs Play Foundation home"><img src="img/logo.png" alt="Childs Play Foundation, Inc. Detroit"></a>
-    <button class="cp-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" onclick="var n=document.querySelector('.cp-nav-links');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))"><span></span></button>
+    <button class="cp-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" onclick="var n=document.querySelector('.cp-nav-links');n.classList.toggle('open');this.setAttribute('aria-expanded',n.classList.contains('open'))"><span aria-hidden="true"></span>Menu</button>
     <nav class="cp-nav-links" aria-label="Primary">
+      <a href="index.html">Home</a>
       <a href="index.html#programs">Programs</a>
       <a href="events.html">Events</a>
       <a href="tied-together.html">Tied Together</a>
@@ -200,7 +203,7 @@ html{scroll-behavior:smooth}
 <h1>Privacy Policy</h1>
 <div class="card">
 <p>Childs Play Foundation, Inc. respects the privacy of the families we serve. Information you share with us, such as your name, phone number, email address, and details about your child's program needs, is used only to provide services, respond to your messages, and share program updates you ask for.</p>
-<p>We do not sell or rent personal information. Donations are processed securely through PayPal or Give Lively, and we never see or store your full payment card details. Photos and videos of program participants are shared only with permission.</p>
+<p>We do not sell or rent personal information. Donations are handled through PayPal or Give Lively (a donation website for nonprofits), and we never see or store your full payment card details. Photos and videos of program participants are shared only with permission.</p>
 <p>To ask about your information, or to have it corrected or removed, contact us at <a href="tel:+13138586052">(313) 858-6052</a> or <a href="mailto:Contact@childsplayfoundation.org">Contact@childsplayfoundation.org</a>.</p>
 </div>
 </div>
@@ -210,7 +213,7 @@ html{scroll-behavior:smooth}
       <img src="img/logo.png" alt="Childs Play Foundation, Inc. Detroit">
       <h2>Childs Play Foundation, Inc.</h2>
       <p>Free sports, academics, and mental wellness for Metro Detroit youth ages 3 to 18. Founded 2021 by Corey and Kierra Childs.</p>
-      <span class="cp-ein">EIN 86-2707543</span>
+      <span class="cp-ein">Nonprofit tax ID (EIN): 86-2707543</span>
     </div>
     <nav class="cp-foot-links" aria-label="Programs">
       <h3>Programs</h3>
@@ -241,7 +244,7 @@ html{scroll-behavior:smooth}
     </div>
   </div>
   <div class="cp-foot-bottom">
-    <span>&copy; 2026 Childs Play Foundation, Inc. Concept rebuild for portfolio purposes.</span>
+    <span>&copy; 2026 Childs Play Foundation, Inc. Preview website. Not the official website yet.</span>
     <a class="cp-builtby" href="https://lexissapphirestudio.com/">Built by Lexis Sapphire Studio</a>
   </div>
 </footer>
@@ -304,27 +307,27 @@ function has(){for(var i=0;i<arguments.length;i++){if(q.includes(arguments[i]))r
 if(has('quarterback','qb camp','football camp'))return "I AM Quarterback Camp is our free football skills camp for young athletes, with coaching, equipment help, and mentorship. Call (313) 858-6052 to get your child on the list for the next camp.";
 if(has('cheer'))return "I AM Cheer Camp teaches cheer fundamentals, tumbling, and confidence, free for families. Call (313) 858-6052 for the next session.";
 if(has('debate'))return "Detroit Debate is for grades 5 to 12, a 10-week program with free catered breakfast, research and public speaking skills, and a trophy for every participant. See the Detroit Debate page in the menu.";
-if(has('tied','mentor','mental health','symposium','tie a tie'))return "Tied Together is our male mentoring and mental health symposium with Caleb's Kids for young men. Young men learn grooming, how to tie a tie, coping skills from licensed therapists, and workout sessions with professional athletes.";
+if(has('tied','mentor','mental health','symposium','tie a tie'))return "Tied Together is our male mentoring and mental health event with Caleb's Kids for young men. Young men learn grooming, how to tie a tie, coping skills from licensed therapists, and workout sessions with professional athletes.";
 if(has('i am play','after school','multi-sport','multisport'))return "I AM PLAY is our grant-supported multi-sport after-school program, keeping kids active, safe, and learning after the school day ends.";
 if(has('program','camp','sport','activity','activities'))return "We offer free programs for Metro Detroit youth ages 3 to 18: I AM Quarterback Camp, I AM Cheer Camp, Detroit Debate, Tied Together mentoring, and I AM PLAY multi-sport after-school. See the Programs section on our home page.";
 if(has('register','sign up','signup','enroll','join','get started'))return "To get started, call us at (313) 858-6052 or email Contact@childsplayfoundation.org and tell us what your child needs, a registration fee, equipment, a camp, or a first try at something new.";
-if(has('donat','give','contribute','sponsor','support us'))return "Thank you for thinking of our kids! Donate securely with PayPal or Give Lively from the Donate section on our home page. $25 covers a set of cleats, $50 covers equipment, $100 covers a camp registration, and $313 is our signature 313 Day gift.";
+if(has('donat','give','contribute','sponsor','support us'))return "Thank you for thinking of our kids! Donate with PayPal or Give Lively from the Donate section on our home page. Give Lively is a donation website for nonprofits. $25 covers a set of cleats, $50 covers equipment, $100 covers a camp registration, and $313 is our signature 313 Day gift.";
 if(has('cash app','cashapp','zelle','venmo'))return "For Cash App or Zelle giving, please call us at (313) 858-6052 and we will give you the current details so your gift lands safely.";
-if(has('scholarship','financial help','low income','afford'))return "Our scholarship helps cover sports costs for low-income families. You will need one document: WIC, SNAP, Medicaid, a DHS approval letter, or a previous year tax return with the social security number blocked out. Full details are on the Scholarship Application page.";
+if(has('scholarship','financial help','low income','afford'))return "Our scholarship helps cover sports costs for low-income families. You will need one document: WIC, SNAP, Medicaid, a DHS approval letter, or a previous year tax return with the social security number blocked out. You cannot apply on this preview website yet. Call (313) 858-6052 for the safe way to apply, and do not email private papers.";
 if(has('stocking','christmas','toy','holiday','foster'))return "Our 4th Annual Stocking Stuffer Drive with Village to Village runs November 1 to December 18, 2026, gifting 60 to 70 youth in foster care reunited with their families. Drop off toys and toiletries at Team Rehab Ferndale, Gate to Glory Apostolic, or El Bethel Redford.";
 if(has('313'))return "The 313 Day Drawing is Saturday, March 13, 2027. The winner receives $313 toward sports expenses, paid directly to their organization.";
-if(has('pitch','hit','run','baseball','mlb'))return "MLB Pitch, Hit and Run is free for ages 7 to 14 at Forest Park in Detroit, during the 2026 season.";
+if(has('pitch','hit','run','baseball','mlb'))return "MLB Pitch, Hit and Run is free for ages 7 to 14 at Forest Park in Detroit. Call (313) 858-6052 for the date and time.";
 if(has('father'))return "Father's Day at Forest Park is Sunday, June 20, 2027, a family day at Forest Park in Detroit.";
-if(has('event','upcoming','when','schedule','calendar'))return "Coming up: the Stocking Stuffer Drive through December 18, 2026, the 313 Day Drawing on March 13, 2027, MLB Pitch Hit and Run in the 2026 season, and Father's Day at Forest Park on June 20, 2027. See the Events page for details.";
+if(has('event','upcoming','when','schedule','calendar'))return "Coming up: the Stocking Stuffer Drive through December 18, 2026, the 313 Day Drawing on March 13, 2027, MLB Pitch Hit and Run (call for the date and time), and Father's Day at Forest Park on June 20, 2027. See the Events page for details.";
 if(has('forest park','park','location','where','address'))return "Many of our events happen at Forest Park in Detroit, which we adopted and help care for. We serve families across Metro Detroit.";
 if(has('pistons','neighbors'))return "We are proud to be part of the Pistons Neighbors Program, bringing opportunities and resources to Detroit youth and families.";
 if(has('volunteer','help out','get involved'))return "We love volunteers! Call (313) 858-6052 or email Contact@childsplayfoundation.org and tell us how you would like to help, coaching, events, or mentoring.";
 if(has('partner','business','corporate'))return "Partners make this work possible, from StockX to Village to Village. To partner with us, call (313) 858-6052.";
 if(has('founder','who started','kierra','corey','team','who runs'))return "Childs Play Foundation was founded in 2021 by Kierra Childs, our Founder and Executive Director, and Corey Childs, our President, Co-Founder, and COO. They met in 2017 at West Side Cubs Youth Organization right here in Detroit.";
 if(has('obesity','health','statistics','stats'))return "Did you know? Childhood obesity rates have tripled in the U.S. over three decades. Today 1 in 6 children is obese and 1 in 3 is overweight or obese (CDC, 2021). That is why free, active programs matter.";
-if(has('ein','nonprofit','501','tax'))return "Childs Play Foundation, Inc. is a nonprofit organization, EIN 86-2707543.";
+if(has('ein','nonprofit','501','tax'))return "Childs Play Foundation, Inc. is a nonprofit organization. Its nonprofit tax ID (EIN) is 86-2707543.";
 if(has('cost','free','price','fee','pay'))return "Our programs are free for families. That is the whole point, no child sits out because of money.";
-if(has('age','old','ages'))return "We serve youth ages 3 to 18 across Metro Detroit. Detroit Debate is grades 5 to 12, and Pitch Hit and Run is ages 7 to 14. Call us to confirm current Tied Together eligibility.";
+if(has('age','old','ages'))return "We serve youth ages 3 to 18 across Metro Detroit. Detroit Debate is grades 5 to 12, and Pitch Hit and Run is ages 7 to 14. Call us to ask who can join Tied Together and about ages for other programs.";
 if(has('contact','phone','call','email','reach'))return "Call us at (313) 858-6052 or email Contact@childsplayfoundation.org. You can also find us on Instagram, Facebook, and LinkedIn.";
 if(has('instagram','facebook','social','follow'))return "Follow us on Instagram at @childsplayfoundation, on Facebook at thechildsplayfoundation, and on LinkedIn under Childs Play Foundation Inc.";
 if(has('hi','hello','hey','good morning','good afternoon'))return "Hello! How can I help you today? Ask me about programs, events, scholarships, volunteering, or donating.";
