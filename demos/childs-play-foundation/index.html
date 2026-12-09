@@ -51,7 +51,7 @@ header{background:var(--paper);border-bottom:4px solid var(--gold);position:stic
 .hero h1 em{font-style:normal;color:var(--gold)}
 .hero p{margin:18px 0 26px;font-size:1.08rem;color:#dbe7ff;max-width:34rem}
 .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
-.hero img{border-radius:20px;box-shadow:0 24px 50px rgba(0,0,0,.35);aspect-ratio:4/3;object-fit:cover}
+.hero img{width:100%;height:auto;border-radius:20px;box-shadow:0 24px 50px rgba(0,0,0,.35);aspect-ratio:4/3;object-fit:cover;object-position:50% 42%}
 .stats{background:var(--paper);border-bottom:1px solid #eee}
 .stats-inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:28px 20px;text-align:center}
 .stats b{font-size:1.9rem;display:block}
@@ -62,7 +62,7 @@ h2{font-size:clamp(1.6rem,3vw,2.3rem);font-weight:900;margin-bottom:10px}
 .sub{color:#5b6b8c;max-width:44rem;margin-bottom:36px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 .card{background:var(--paper);border-radius:18px;overflow:hidden;box-shadow:0 8px 26px rgba(20,33,61,.08);display:flex;flex-direction:column}
-.card img{aspect-ratio:16/10;object-fit:cover;object-position:top}
+.card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:center}
 .card-body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
 .card h3{font-size:1.2rem;font-weight:800}
 .card p{color:#46587c;font-size:.95rem;flex:1}
@@ -258,7 +258,7 @@ html{scroll-behavior:smooth}
 .car-dots button.on{background:transparent}
 .car-dots button.on::after{background:#b91c1c}
 .yt-facade{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:#101f42;color:#fff}
-.yt-facade img{width:100%;height:100%;object-fit:cover;opacity:.72}
+.yt-facade img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;opacity:.72}
 .yt-facade span{position:absolute;inset:0;display:grid;place-items:center;font:800 1.05rem/1.35 inherit;padding:24px;text-shadow:0 2px 12px #000}
 .donor-help{font-size:.9rem;color:#46587c;margin-top:14px}
 </style>
@@ -315,7 +315,7 @@ html{scroll-behavior:smooth}
     <p class="sub">Sometimes that means helping a child get onto a team they already want to join. Other times it means introducing them to something they have never tried, like debate, cheer, or playing quarterback.</p>
     <div class="cards">
       <article class="card">
-        <img loading="lazy" src="img/cheer2.jpg" style="object-position:bottom" alt="Young quarterback holding a football overhead at I AM Quarterback Camp" width="640" height="640" decoding="async">
+        <img loading="eager" src="img/cheer2.jpg" style="object-position:50% 100%" alt="Young quarterback holding a football overhead at I AM Quarterback Camp" width="640" height="640" decoding="async">
         <div class="card-body">
           <span class="tag tag-sports">SPORTS</span>
           <h3>I AM Quarterback Camp</h3>
@@ -325,7 +325,7 @@ html{scroll-behavior:smooth}
         </div>
       </article>
       <article class="card">
-        <img loading="lazy" src="img/site22.jpg" alt="Cheer athlete tumbling during I AM Cheer Camp" width="1200" height="675" decoding="async">
+        <img loading="eager" src="img/site22.jpg" style="object-position:50% 42%" alt="Cheer athlete tumbling during I AM Cheer Camp" width="1200" height="675" decoding="async">
         <div class="card-body">
           <span class="tag tag-sports">SPORTS</span>
           <h3>I AM Cheer Camp</h3>
@@ -335,7 +335,7 @@ html{scroll-behavior:smooth}
         </div>
       </article>
       <article class="card">
-        <img loading="lazy" src="img/debate3.jpg" alt="Detroit Debate competition, Childs Play Foundation" width="640" height="640" decoding="async">
+        <img loading="eager" src="img/debate3.jpg" style="object-position:50% 4%" alt="Detroit Debate competition, Childs Play Foundation" width="640" height="640" decoding="async">
         <div class="card-body">
           <span class="tag tag-academic">ACADEMICS</span>
           <h3>Detroit Debate</h3>
@@ -345,7 +345,7 @@ html{scroll-behavior:smooth}
         </div>
       </article>
       <article class="card">
-        <img loading="lazy" src="img/site19.jpg" style="object-position:center" alt="Tied Together male mentoring and mental health event" width="675" height="540" decoding="async">
+        <img loading="eager" src="img/site19.jpg" style="object-position:50% 32%" alt="Tied Together male mentoring and mental health event" width="675" height="540" decoding="async">
         <div class="card-body">
           <span class="tag tag-wellness">MENTAL WELLNESS</span>
           <h3>Tied Together</h3>
@@ -355,7 +355,7 @@ html{scroll-behavior:smooth}
         </div>
       </article>
       <article class="card">
-        <img loading="lazy" src="img/play.jpg" style="object-position:center" alt="Young athlete holding a football during an I AM PLAY program" width="576" height="553" decoding="async">
+        <img loading="eager" src="img/play.jpg" style="object-position:62% 18%" alt="Young athlete holding a football during an I AM PLAY program" width="576" height="553" decoding="async">
         <div class="card-body">
           <span class="tag tag-sports">SPORTS</span>
           <h3>I AM PLAY</h3>
@@ -365,7 +365,7 @@ html{scroll-behavior:smooth}
         </div>
       </article>
       <article class="card">
-        <img loading="lazy" src="img/site15.jpg" alt="313 Day with Childs Play Foundation" width="800" height="600" decoding="async">
+        <img loading="eager" src="img/site15.jpg" style="object-position:50% 52%" alt="313 Day with Childs Play Foundation" width="800" height="600" decoding="async">
         <div class="card-body">
           <span class="tag tag-community">COMMUNITY</span>
           <h3>313 Day Drawing</h3>
@@ -431,9 +431,9 @@ html{scroll-behavior:smooth}
 <h2>Watch us in action</h2>
 <p class="sub">Recent moments from camps, debates, and community days.</p>
 <div class="vid-grid">
-<div class="vid-card"><video controls playsinline preload="none" poster="vid/p1.jpg" src="vid/v1.mp4" style="width:100%;display:block;aspect-ratio:9/16;object-fit:cover;background:#000"></video><p>Camp fun, October 2026<br><a href="https://www.instagram.com/reel/DesRhcxCwcx/" target="_blank" rel="noopener">View on Instagram</a></p></div>
-<div class="vid-card"><video controls playsinline preload="none" poster="vid/p2.jpg" src="vid/v2.mp4" style="width:100%;display:block;aspect-ratio:9/16;object-fit:cover;background:#000"></video><p>Tied Together male mentoring and mental health event<br><a href="https://www.instagram.com/reel/DaLC1M5CGoE/" target="_blank" rel="noopener">View on Instagram</a></p></div>
-<div class="vid-card"><video controls playsinline preload="none" poster="vid/p3.jpg" src="vid/v3.mp4" style="width:100%;display:block;aspect-ratio:9/16;object-fit:cover;background:#000"></video><p>2026 Detroit Debate Competition Recap<br><a href="https://www.instagram.com/reel/DZoEr1vsNV7/" target="_blank" rel="noopener">View on Instagram</a></p></div>
+<div class="vid-card"><video controls playsinline preload="none" poster="vid/p1.jpg" src="vid/v1.mp4" style="width:100%;display:block;aspect-ratio:9/16;object-fit:contain;background:#000"></video><p>Camp fun, October 2026<br><a href="https://www.instagram.com/reel/DesRhcxCwcx/" target="_blank" rel="noopener">View on Instagram</a></p></div>
+<div class="vid-card"><video controls playsinline preload="none" poster="vid/p2.jpg" src="vid/v2.mp4" style="width:100%;display:block;aspect-ratio:9/16;object-fit:contain;background:#000"></video><p>Tied Together male mentoring and mental health event<br><a href="https://www.instagram.com/reel/DaLC1M5CGoE/" target="_blank" rel="noopener">View on Instagram</a></p></div>
+<div class="vid-card"><video controls playsinline preload="none" poster="vid/p3.jpg" src="vid/v3.mp4" style="width:100%;display:block;aspect-ratio:9/16;object-fit:contain;background:#000"></video><p>2026 Detroit Debate Competition Recap<br><a href="https://www.instagram.com/reel/DZoEr1vsNV7/" target="_blank" rel="noopener">View on Instagram</a></p></div>
 </div>
 </div>
 </section>
