@@ -13,6 +13,7 @@
 | 7 | 2026-12-05 | The Real Cost of Not Having a Website in 2026 | https://lexissapphirestudio.com/blog/real-cost-of-not-having-a-website.html | 931 |
 | 8 | 2026-12-07 | Website vs. Instagram: Why You Need Both (and How They Work Together) | https://lexissapphirestudio.com/blog/website-vs-instagram.html | 1191 |
 | 9 | 2026-12-09 | 5 Detroit Businesses That Grew With a Real Website | https://lexissapphirestudio.com/blog/detroit-businesses-grew-with-real-website.html | 1160 |
+| 10 | 2026-12-11 | What to Put on Your Homepage (and What to Leave Off) | https://lexissapphirestudio.com/blog/what-to-put-on-your-homepage.html | 1190 |
 
 ## Queued (pre-built, held off-site)
 
