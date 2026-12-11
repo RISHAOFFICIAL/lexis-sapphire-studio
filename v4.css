@@ -119,6 +119,16 @@ h2{font-family:"Space Grotesk",system-ui,sans-serif;font-size:clamp(2rem,4.8vw,4
 .aud a{margin-top:auto;font-family:"Space Grotesk",system-ui,sans-serif;font-weight:600;font-size:15px;color:var(--sapphire);text-decoration:underline;text-underline-offset:6px;display:inline-flex;align-items:center;min-height:44px}
 @media (max-width:768px){.aud-grid{grid-template-columns:1fr}.aud:nth-child(2),.aud:nth-child(4){margin-top:0}}
 
+/* Booking cards */
+.book{background:var(--ivory)}
+.book-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.book{border:1px solid var(--rule-light);background:var(--white);padding:32px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.book h3{font-family:"Space Grotesk",system-ui,sans-serif;font-size:1.6rem;letter-spacing:-0.02em;margin:0;line-height:1.15}
+.book p{color:var(--muted);margin:0;font-size:17px}
+.book .btn-solid{margin-top:auto;justify-content:center;background:var(--sapphire);border-color:var(--sapphire);color:var(--white)}
+.book .btn-solid:hover{background:var(--midnight);border-color:var(--midnight);color:var(--ivory)}
+@media (max-width:960px){.book-grid{grid-template-columns:1fr}}
+
 /* Why LS2 */
 .why{background:var(--midnight);color:var(--ivory)}
 .why-grid{display:grid;grid-template-columns:4fr 8fr;gap:48px;align-items:start}
