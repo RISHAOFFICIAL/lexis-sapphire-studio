@@ -1,6 +1,6 @@
 # Lexis Sapphire Studio Blog — Published Log
 
-30 posts, every other day, Nov 23, 2026 through Jan 20, 2027.
+31 posts, every other day, Nov 23, 2026 through Jan 22, 2027.
 
 | # | Date | Title | URL | Words |
 |---|------|-------|-----|-------|
@@ -14,6 +14,7 @@
 | 8 | 2026-12-07 | Website vs. Instagram: Why You Need Both (and How They Work Together) | https://lexissapphirestudio.com/blog/website-vs-instagram.html | 1191 |
 | 9 | 2026-12-09 | 5 Detroit Businesses That Grew With a Real Website | https://lexissapphirestudio.com/blog/detroit-businesses-grew-with-real-website.html | 1160 |
 | 10 | 2026-12-11 | What to Put on Your Homepage (and What to Leave Off) | https://lexissapphirestudio.com/blog/what-to-put-on-your-homepage.html | 1190 |
+| 11 | 2026-12-13 | How Long Does It Take to Build a Small Business Website? A Detroit Timeline | https://lexissapphirestudio.com/blog/how-long-does-it-take-to-build-a-website.html | 1112 |
 
 ## Queued (pre-built, held off-site)
 
@@ -21,3 +22,5 @@ These posts are written but NOT live. Per Risha (Nov 30, 2026), no post goes out
 
 | # | Date | Title | URL | Words |
 |---|------|-------|-----|-------|
+| 27 | 2027-01-14 | Behind on Your Books? How to Catch Up Before Tax Season Without Panicking | https://lexissapphirestudio.com/blog/catch-up-bookkeeping-before-tax-season.html | 1056 |
+| 31 | 2027-01-22 | What Is a Capability Statement? The One Page Michigan Businesses Need Before They Bid | https://lexissapphirestudio.com/blog/what-is-a-capability-statement.html | 1029 |
