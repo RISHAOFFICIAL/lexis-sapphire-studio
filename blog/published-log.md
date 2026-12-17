@@ -16,6 +16,7 @@
 | 10 | 2026-12-11 | What to Put on Your Homepage (and What to Leave Off) | https://lexissapphirestudio.com/blog/what-to-put-on-your-homepage.html | 1190 |
 | 11 | 2026-12-13 | How Long Does It Take to Build a Small Business Website? A Detroit Timeline | https://lexissapphirestudio.com/blog/how-long-does-it-take-to-build-a-website.html | 1112 |
 | 12 | 2026-12-15 | Mobile-First: Why Your Website Has to Work on Phones | https://lexissapphirestudio.com/blog/mobile-first-website-work-on-phones.html | 1150 |
+| 13 | 2026-12-17 | The Best Time to Launch Your Business Website | https://lexissapphirestudio.com/blog/best-time-to-launch-your-business-website.html | 1118 |
 
 ## Queued (pre-built, held off-site)
 
