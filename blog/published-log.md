@@ -18,6 +18,8 @@
 | 12 | 2026-12-15 | Mobile-First: Why Your Website Has to Work on Phones | https://lexissapphirestudio.com/blog/mobile-first-website-work-on-phones.html | 1150 |
 | 13 | 2026-12-17 | The Best Time to Launch Your Business Website | https://lexissapphirestudio.com/blog/best-time-to-launch-your-business-website.html | 1118 |
 
+| 14 | 2026-12-19 | 10 Questions to Ask Before Hiring a Web Designer | https://lexissapphirestudio.com/blog/questions-to-ask-before-hiring-a-web-designer.html | 1176 |
+
 ## Queued (pre-built, held off-site)
 
 These posts are written but NOT live. Per Risha (Nov 30, 2026), no post goes out before its date. The files wait in ~/workspace/studio-blog-queue/ (outside this repo) with no blog index or sitemap entry. The cron run on each date publishes the post for real: copies the file into blog/, adds the index card and sitemap entry from ~/workspace/studio-blog-queue/publish-notes.md, commits, pushes, verifies live, and moves the post into the table above.
