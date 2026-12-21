@@ -19,6 +19,7 @@
 | 13 | 2026-12-17 | The Best Time to Launch Your Business Website | https://lexissapphirestudio.com/blog/best-time-to-launch-your-business-website.html | 1118 |
 
 | 14 | 2026-12-19 | 10 Questions to Ask Before Hiring a Web Designer | https://lexissapphirestudio.com/blog/questions-to-ask-before-hiring-a-web-designer.html | 1176 |
+| 15 | 2026-12-21 | How a Website Helps You Book Clients While You Sleep | https://lexissapphirestudio.com/blog/website-helps-you-book-clients-while-you-sleep.html | 1179 |
 
 ## Queued (pre-built, held off-site)
 
