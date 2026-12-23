@@ -35,3 +35,9 @@ Lexis Sapphire Studio builds websites, iOS apps, and digital products for organi
 ## Optional
 - [Refer](https://lexissapphirestudio.com/refer/): Refer a business or organization to Lexis Sapphire Studio.
 - [Careers](https://lexissapphirestudio.com/careers/): Careers and collaboration information.
+
+- [Can You Get Sued Over Your Website? ADA Accessibility Explained for Detroit Businesses](https://lexissapphirestudio.com/blog/ada-website-lawsuit-detroit-businesses.html)
+- [Squarespace, Wix, and Shopify Do Not Protect You](https://lexissapphirestudio.com/blog/squarespace-wix-shopify-accessibility-responsibility.html)
+- [WCAG 2.1 AA vs 2.2 AA: Which Standard Does Your Website Need?](https://lexissapphirestudio.com/blog/wcag-21-aa-vs-22-aa-which-standard.html)
+- [The 10 Accessibility Fixes Most Small Business Websites Need First](https://lexissapphirestudio.com/blog/10-website-accessibility-fixes-small-business.html)
+- [How to Check Your Website for Accessibility Free in 15 Minutes](https://lexissapphirestudio.com/blog/check-website-accessibility-free-wave-keyboard-zoom.html)
