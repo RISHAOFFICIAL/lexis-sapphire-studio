@@ -20,6 +20,7 @@
 
 | 14 | 2026-12-19 | 10 Questions to Ask Before Hiring a Web Designer | https://lexissapphirestudio.com/blog/questions-to-ask-before-hiring-a-web-designer.html | 1176 |
 | 15 | 2026-12-21 | How a Website Helps You Book Clients While You Sleep | https://lexissapphirestudio.com/blog/website-helps-you-book-clients-while-you-sleep.html | 1179 |
+| 16 | 2026-12-23 | Holiday Website Checklist: Is Your Site Ready for the Season? | https://lexissapphirestudio.com/blog/holiday-website-checklist.html | 1174 |
 
 ## Queued (pre-built, held off-site)
 
