@@ -22,6 +22,8 @@
 | 15 | 2026-12-21 | How a Website Helps You Book Clients While You Sleep | https://lexissapphirestudio.com/blog/website-helps-you-book-clients-while-you-sleep.html | 1179 |
 | 16 | 2026-12-23 | Holiday Website Checklist: Is Your Site Ready for the Season? | https://lexissapphirestudio.com/blog/holiday-website-checklist.html | 1174 |
 
+| 17 | 2026-12-25 | New Year, New Website: Planning Your 2027 Online Presence | https://lexissapphirestudio.com/blog/new-year-new-website-planning-2027.html | 1149 |
+
 ## Queued (pre-built, held off-site)
 
 These posts are written but NOT live. Per Risha (Nov 30, 2026), no post goes out before its date. The files wait in ~/workspace/studio-blog-queue/ (outside this repo) with no blog index or sitemap entry. The cron run on each date publishes the post for real: copies the file into blog/, adds the index card and sitemap entry from ~/workspace/studio-blog-queue/publish-notes.md, commits, pushes, verifies live, and moves the post into the table above.
