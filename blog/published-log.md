@@ -25,6 +25,7 @@
 | 17 | 2026-12-25 | New Year, New Website: Planning Your 2027 Online Presence | https://lexissapphirestudio.com/blog/new-year-new-website-planning-2027.html | 1149 |
 | 18 | 2026-12-27 | Why Cheap Websites Cost More in the Long Run | https://lexissapphirestudio.com/blog/why-cheap-websites-cost-more.html | 1168 |
 | 19 | 2026-12-29 | The Anatomy of a High-Converting Service Page | https://lexissapphirestudio.com/blog/anatomy-of-a-high-converting-service-page.html | 1138 |
+| 20 | 2026-12-31 | 2026 in Review: What Detroit Businesses Learned About Going Online | https://lexissapphirestudio.com/blog/2026-in-review-detroit-businesses-online.html | 1106 |
 
 ## Queued (pre-built, held off-site)
 
