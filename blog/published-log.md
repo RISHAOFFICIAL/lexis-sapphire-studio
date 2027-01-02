@@ -26,6 +26,7 @@
 | 18 | 2026-12-27 | Why Cheap Websites Cost More in the Long Run | https://lexissapphirestudio.com/blog/why-cheap-websites-cost-more.html | 1168 |
 | 19 | 2026-12-29 | The Anatomy of a High-Converting Service Page | https://lexissapphirestudio.com/blog/anatomy-of-a-high-converting-service-page.html | 1138 |
 | 20 | 2026-12-31 | 2026 in Review: What Detroit Businesses Learned About Going Online | https://lexissapphirestudio.com/blog/2026-in-review-detroit-businesses-online.html | 1106 |
+| 21 | 2027-01-02 | How to Write Website Copy That Actually Sells | https://lexissapphirestudio.com/blog/how-to-write-website-copy-that-sells.html | 1144 |
 
 ## Queued (pre-built, held off-site)
 
